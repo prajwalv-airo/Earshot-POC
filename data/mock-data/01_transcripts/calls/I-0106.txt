@@ -1,0 +1,17 @@
+interaction_id: I-0106
+---
+1 | 00:00:00 | 00:00:06 | R-04 | Thanks for calling Cedarline, my name's David. This call is recorded for quality and training.
+2 | 00:00:08 | 00:00:16 | CUSTOMER | Hi, I'm looking at the Platinum plan. I'm comparing Gold and Platinum and the therapy cover is the main difference for me.
+3 | 00:00:17 | 00:00:25 | R-04 | Happy to help. Can I take your full name and date of birth so I can give you an exact price?
+4 | 00:00:27 | 00:00:29 | CUSTOMER | Desmond Vance, April 21, 1960.
+5 | 00:00:30 | 00:00:45 | R-04 | Thanks Desmond. Platinum is $229 a month with a 12-month minimum term. If you cancel inside those 12 months there's an early cancellation fee of $200, except in your first 14 days, when you can cancel for a full refund.
+6 | 00:00:47 | 00:00:51 | CUSTOMER | Is there a wait before I can use the therapy benefit?
+7 | 00:00:52 | 00:00:56 | R-04 | No, outpatient therapy is covered from day one, there's no waiting period.
+8 | 00:00:58 | 00:01:00 | CUSTOMER | Great. Anything else I should know?
+9 | 00:01:01 | 00:01:07 | R-04 | Pre-existing conditions have a 90-day waiting period. Everything else is covered from your start date.
+10 | 00:01:09 | 00:01:10 | CUSTOMER | Okay. Let's do it.
+11 | 00:01:11 | 00:01:14 | R-04 | Lovely. I'll take the payment details now.
+12 | 00:01:16 | 00:01:18 | CUSTOMER | Sure, I'll use my debit card.
+13 | 00:02:13 | 00:02:23 | R-04 | That's all set up. Your documents are being emailed today, and you've got 14 days from receiving them to change your mind for a full refund.
+14 | 00:02:25 | 00:02:26 | CUSTOMER | Perfect, thank you.
+15 | 00:02:27 | 00:02:29 | R-04 | Thanks Desmond, have a great day.

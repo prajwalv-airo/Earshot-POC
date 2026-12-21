@@ -1,0 +1,13 @@
+interaction_id: I-0070
+---
+1 | 00:00:00 | 00:00:06 | R-09 | Cedarline, Imani speaking. This call is recorded for quality and training. How can I help?
+2 | 00:00:08 | 00:00:16 | CUSTOMER | Hi, I have the Platinum plan. I'd like to start seeing a counsellor next week. Is that something I can claim?
+3 | 00:00:17 | 00:00:22 | R-09 | Let me check. Can you confirm your full name and date of birth first?
+4 | 00:00:24 | 00:00:26 | CUSTOMER | Wesley Delgado, October 4, 1968.
+5 | 00:00:27 | 00:00:31 | R-09 | Thanks Wesley, I've got your policy here. It started on June 25.
+6 | 00:00:33 | 00:00:34 | CUSTOMER | That's right.
+7 | 00:00:35 | 00:00:40 | R-09 | Yes, counselling is covered as outpatient therapy with no waiting period on your policy.
+8 | 00:00:42 | 00:00:46 | CUSTOMER | Great, that's a relief. Do I need to do anything first?
+9 | 00:00:47 | 00:00:54 | R-09 | Just keep the receipt and submit the claim through the member portal afterwards. Anything else I can help with?
+10 | 00:00:56 | 00:00:57 | CUSTOMER | No, that's everything. Thanks.
+11 | 00:00:58 | 00:01:00 | R-09 | You're welcome, Wesley. Take care.

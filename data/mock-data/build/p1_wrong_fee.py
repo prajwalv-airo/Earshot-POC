@@ -13,12 +13,11 @@ used by sales and retention, so the failure spans both queues (VS-09).
 grouped by script SCR-GLD-SALES, cause SC-03, first finding on 10 Nov.
 """
 
-import csv
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import K, Conversation, save  # noqa: E402
+from common import Conversation, save, set_clusters  # noqa: E402
 
 G = "GLD_v3"
 
@@ -240,28 +239,18 @@ def gold_retention(spec, n):
 
 
 # ---------------------------------------------------------------- clusters
-def write_clusters(members):
-    path = K / "expected_clusters.csv"
-    with open(path, newline="", encoding="utf-8") as f:
-        rows = [r for r in csv.DictReader(f) if not r["cluster_id"].startswith("CL-P1")]
+def clusters(members):
     rejected = ("KA-130 v7 (2026-10-01) states $150, so the article is right; "
                 "TC-01 GLD v3 (2026-10-01) was reflected correctly in SCR-GLD-SALES v5; "
                 "TM-30 objection-handling training (2026-11-10) does not cover fees")
-    for cid, ftype in (("CL-P1a", "partial_disclosure"), ("CL-P1b", "inaccurate_claim")):
-        rows.append({
-            "cluster_id": cid, "failure_type": ftype, "grouped_by": "script",
-            "group_value": "SCR-GLD-SALES", "member_interaction_ids": ";".join(members),
-            "first_occurrence": "2026-11-10", "expected_cause": "SC-03",
-            "cause_source_ref": "script_change_log.csv SC-03; 02_documents/scripts/SCR-GLD-SALES_v6.md",
-            "rejected_evidence": rejected,
-            "note": "Spans sales and retention because both queues use the script (VS-09)",
-        })
-    header = ["cluster_id", "failure_type", "grouped_by", "group_value", "member_interaction_ids",
-              "first_occurrence", "expected_cause", "cause_source_ref", "rejected_evidence", "note"]
-    with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=header, lineterminator="\n")
-        w.writeheader()
-        w.writerows(sorted(rows, key=lambda r: r["cluster_id"]))
+    return [{
+        "cluster_id": cid, "failure_type": ftype, "grouped_by": "script",
+        "group_value": "SCR-GLD-SALES", "member_interaction_ids": ";".join(members),
+        "first_occurrence": "2026-11-10", "expected_cause": "SC-03",
+        "cause_source_ref": "script_change_log.csv SC-03; 02_documents/scripts/SCR-GLD-SALES_v6.md",
+        "rejected_evidence": rejected,
+        "note": "Spans sales and retention because both queues use the script (VS-09)",
+    } for cid, ftype in (("CL-P1a", "partial_disclosure"), ("CL-P1b", "inaccurate_claim"))]
 
 
 if __name__ == "__main__":
@@ -270,4 +259,4 @@ if __name__ == "__main__":
     save(convs)
     wrong = [s[0] for s in SALES if s[1] not in ("$150", "a hundred and fifty dollars")]
     # I-0054 is the hand-written worked example (VS-03); it belongs to both clusters too
-    write_clusters(sorted(wrong + ["I-0054"] + [s[0] for s in RETENTION]))
+    set_clusters("CL-P1", clusters(sorted(wrong + ["I-0054"] + [s[0] for s in RETENTION])))

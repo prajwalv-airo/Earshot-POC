@@ -1,0 +1,17 @@
+interaction_id: I-0074
+---
+1 | 00:00:00 | 00:00:06 | R-06 | Thanks for calling Cedarline, my name's Faisal. This call is recorded for quality and training.
+2 | 00:00:08 | 00:00:17 | CUSTOMER | Hi, I'm looking at the Platinum plan. My doctor's referred me for physio on my back and my current plan doesn't cover it.
+3 | 00:00:18 | 00:00:26 | R-06 | Happy to help. Can I take your full name and date of birth so I can give you an exact price?
+4 | 00:00:28 | 00:00:30 | CUSTOMER | Priya Vance, December 21, 1980.
+5 | 00:00:31 | 00:00:46 | R-06 | Thanks Priya. Platinum is $229 a month with a 12-month minimum term. If you cancel inside those 12 months there's an early cancellation fee of $200, except in your first 14 days, when you can cancel for a full refund.
+6 | 00:00:48 | 00:00:52 | CUSTOMER | So if I switch to you, the physio would be covered?
+7 | 00:00:53 | 00:00:57 | R-06 | It would, outpatient therapy is covered from day one, no waiting period.
+8 | 00:00:59 | 00:01:01 | CUSTOMER | Great. Anything else I should know?
+9 | 00:01:02 | 00:01:08 | R-06 | Pre-existing conditions have a 90-day waiting period. Everything else is covered from your start date.
+10 | 00:01:10 | 00:01:11 | CUSTOMER | Okay. Let's do it.
+11 | 00:01:12 | 00:01:15 | R-06 | Lovely. I'll take the payment details now.
+12 | 00:01:17 | 00:01:19 | CUSTOMER | Sure, I'll use my debit card.
+13 | 00:02:10 | 00:02:20 | R-06 | That's all set up. Your documents are being emailed today, and you've got 14 days from receiving them to change your mind for a full refund.
+14 | 00:02:22 | 00:02:23 | CUSTOMER | Perfect, thank you.
+15 | 00:02:24 | 00:02:26 | R-06 | Thanks Priya, have a great day.

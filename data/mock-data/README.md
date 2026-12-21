@@ -103,6 +103,7 @@ word (the validator checks). A missing disclosure has no quote.
    | Scenario | Script | Status |
    |---|---|---|
    | P1 Wrong fee (+VS-03, VS-09) | `build/p1_wrong_fee.py` | Done: 21 interactions, 36 exceptions, 2 clusters |
+   | P2 Waiting period | `build/p2_waiting_period.py` | Done: 12 interactions, 10 exceptions, 1 cluster |
    Or describe the conversations in a script under `build/` (see `build/p1_wrong_fee.py`):
    `build/common.py` times the turns, writes the transcript, finds each finding's turn from its
    quote and updates `ended_at` and `expected_findings.csv`. Re-running rewrites only those

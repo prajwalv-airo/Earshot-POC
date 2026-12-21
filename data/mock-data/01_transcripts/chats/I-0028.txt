@@ -1,0 +1,13 @@
+interaction_id: I-0028
+---
+1 | 11:11:41 | 11:11:41 | R-08 | Hi, you're chatting with Hector at Cedarline. This chat is recorded for quality and training. What can I do for you?
+2 | 11:12:15 | 11:12:15 | CUSTOMER | Hi, I'm on Platinum and my GP wants me to see a counsellor. If I book for next week, will Platinum pay for it?
+3 | 11:12:51 | 11:12:51 | R-08 | I can check that. First, can you confirm your full name and date of birth?
+4 | 11:13:29 | 11:13:29 | CUSTOMER | Imogen Ferreira, June 5, 1959.
+5 | 11:14:18 | 11:14:18 | R-08 | Thanks Imogen, I've got your policy here. It started on October 29.
+6 | 11:15:09 | 11:15:09 | CUSTOMER | That's right.
+7 | 11:15:33 | 11:15:33 | R-08 | Yes, counselling is outpatient therapy and it's covered from day one, no waiting period.
+8 | 11:16:02 | 11:16:02 | CUSTOMER | Great, that's a relief. Do I need to do anything first?
+9 | 11:16:42 | 11:16:42 | R-08 | Just keep the receipt and submit the claim through the member portal afterwards. Anything else I can help with?
+10 | 11:17:22 | 11:17:22 | CUSTOMER | No, that's everything. Thanks.
+11 | 11:18:09 | 11:18:09 | R-08 | You're welcome, Imogen. Take care.

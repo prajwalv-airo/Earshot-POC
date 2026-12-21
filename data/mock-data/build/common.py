@@ -143,3 +143,14 @@ def save(conversations):
               "quote", "source_ref", "severity", "note"]
     _write(path, sorted(keep + new_rows, key=lambda r: r["finding_id"]), header)
     print(f"wrote {len(conversations)} transcripts and {len(new_rows)} expected findings")
+
+
+CLUSTER_HEADER = ["cluster_id", "failure_type", "grouped_by", "group_value", "member_interaction_ids",
+                  "first_occurrence", "expected_cause", "cause_source_ref", "rejected_evidence", "note"]
+
+
+def set_clusters(prefix, clusters):
+    """Replace every expected cluster whose id starts with `prefix` by `clusters` (list of dicts)."""
+    path = K / "expected_clusters.csv"
+    rows = [r for r in _read(path) if not r["cluster_id"].startswith(prefix)] + clusters
+    _write(path, sorted(rows, key=lambda r: r["cluster_id"]), CLUSTER_HEADER)
