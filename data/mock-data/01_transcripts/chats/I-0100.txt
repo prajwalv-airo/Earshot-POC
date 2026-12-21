@@ -1,0 +1,13 @@
+interaction_id: I-0100
+---
+1 | 11:12:57 | 11:12:57 | R-16 | Hi, this is Pavel from Cedarline. This chat is recorded for quality and training. How can I help?
+2 | 11:13:30 | 11:13:30 | CUSTOMER | Hi. I want to cancel my Gold policy. My partner added me to their family plan, so I have two policies now.
+3 | 11:14:10 | 11:14:10 | R-16 | Sorry to hear you're thinking of leaving. Before I look at the account, can you confirm your full name and date of birth?
+4 | 11:14:48 | 11:14:48 | CUSTOMER | Tobias Vance, September 11, 1957.
+5 | 11:15:46 | 11:15:46 | R-16 | Thank you, Tobias. I can see your cover started on October 21, so you're still inside the 12-month minimum term. If you cancel now, there's an early cancellation fee of $100.
+6 | 11:16:40 | 11:16:40 | CUSTOMER | Right. Is there anything else I should know?
+7 | 11:17:08 | 11:17:08 | R-16 | Just that once it's cancelled your cover stops the same day. Is there anything that would make you want to stay with us?
+8 | 11:17:38 | 11:17:38 | CUSTOMER | That's fine, I'd rather pay it once than keep paying twice. Please cancel.
+9 | 11:18:20 | 11:18:20 | R-16 | Done. Your policy is cancelled from today and the fee will be on your final bill. You'll get a confirmation email shortly.
+10 | 11:18:58 | 11:18:58 | CUSTOMER | Thanks.
+11 | 11:19:45 | 11:19:45 | R-16 | You're welcome, Tobias. Take care.

@@ -1,0 +1,17 @@
+interaction_id: I-0056
+---
+1 | 00:00:00 | 00:00:06 | R-03 | Thanks for calling Cedarline, you're speaking with Chloe. This call is recorded for quality and training.
+2 | 00:00:08 | 00:00:15 | CUSTOMER | Hi, I'm interested in the Gold plan. I'm turning 35 and figured it's time I had proper cover.
+3 | 00:00:16 | 00:00:24 | R-03 | I can help with that. To get you an exact quote, can I take your full name and date of birth?
+4 | 00:00:26 | 00:00:28 | CUSTOMER | Imogen Petrov, September 25, 1992.
+5 | 00:00:29 | 00:00:33 | R-03 | Thanks Imogen. And the cover would just be for you?
+6 | 00:00:35 | 00:00:36 | CUSTOMER | Just me, yes.
+7 | 00:00:37 | 00:00:52 | R-03 | So Gold is $149 a month with a 12-month minimum term. If you cancel inside those 12 months there's an early cancellation fee of one hundred dollars, except in your first 14 days, when you can cancel for a full refund.
+8 | 00:00:54 | 00:01:00 | CUSTOMER | Is there a wait on anything? I'd like to get a check-up at the dentist.
+9 | 00:01:01 | 00:01:10 | R-03 | Dental has a 90-day waiting period from your start date, and pre-existing conditions have 180 days. Everything else is covered from day one.
+10 | 00:01:12 | 00:01:15 | CUSTOMER | Okay, that makes sense. Let's go ahead.
+11 | 00:01:16 | 00:01:21 | R-03 | Great. I'll just need a card or bank details for the monthly payment.
+12 | 00:01:23 | 00:01:24 | CUSTOMER | Card is fine.
+13 | 00:02:10 | 00:02:20 | R-03 | All done. You'll get an email with the documents shortly, and you've got 14 days from getting them to change your mind for a full refund.
+14 | 00:02:22 | 00:02:23 | CUSTOMER | Thanks for your help.
+15 | 00:02:24 | 00:02:27 | R-03 | You're welcome, Imogen. Have a good day.

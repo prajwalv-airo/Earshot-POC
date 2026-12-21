@@ -99,6 +99,14 @@ word (the validator checks). A missing disclosure has no quote.
 3. **Per interaction:** read the brief, write the `expected_findings.csv` rows, write the
    transcript, set `ended_at` in `interactions.csv` to match the transcript's length, run the
    validator. I-0054 is the model to copy.
+
+   | Scenario | Script | Status |
+   |---|---|---|
+   | P1 Wrong fee (+VS-03, VS-09) | `build/p1_wrong_fee.py` | Done: 21 interactions, 36 exceptions, 2 clusters |
+   Or describe the conversations in a script under `build/` (see `build/p1_wrong_fee.py`):
+   `build/common.py` times the turns, writes the transcript, finds each finding's turn from its
+   quote and updates `ended_at` and `expected_findings.csv`. Re-running rewrites only those
+   interactions.
 4. **Hand-write ~20 first** (one or two per scenario), check them, then generate the rest with a
    model from the briefs, with the validator in the loop.
 5. **Done** when `validate.py --strict` passes and someone has read a sample.
