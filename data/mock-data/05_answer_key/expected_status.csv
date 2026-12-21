@@ -1,0 +1,2 @@
+interaction_id,scenario_id,expected_status,expected_compliance,quality_band,routed_reason,note
+I-0001,P1;VS-03,scored,fail,pass,,Script v6 fee quoted the day after it went live

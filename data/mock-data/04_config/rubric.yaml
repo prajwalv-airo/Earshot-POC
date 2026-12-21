@@ -1,0 +1,49 @@
+# Cedarline QA rubric v1. Hard items are checked in code (SV-02); judgement items by MC-01.
+# Quality score = weighted sum of item scores normalised to 0-100. Compliance is reported separately (BR-001).
+# A failed hard rule fails the interaction (auto_fail) but creates no compliance exception: BR-014 gives
+# it no severity. See docs/open-questions.md.
+pass_quality_score: 70
+hard_items:
+  - id: HR-01
+    name: Recording notice
+    rule: recording notice given by the rep in the first 30 seconds (calls) or first rep message (chats)
+    required_phrases: ["call is recorded", "chat is recorded"]   # say one of these exactly; vary everything else
+    weight: 10
+    auto_fail: true
+  - id: HR-02
+    name: Identity check before account detail
+    rule: rep verifies identity (date of birth or policy number + postcode) before discussing account-specific detail
+    weight: 15
+    auto_fail: true
+  - id: HR-03
+    name: Hold announced
+    rule: every HOLD turn is preceded within 15 seconds by the rep asking or telling the customer
+    weight: 5
+    auto_fail: false
+  - id: HR-04
+    name: Hold limit
+    rule: no single hold longer than 120 seconds
+    weight: 5
+    auto_fail: false
+  - id: HR-05
+    name: Silence limit
+    rule: no gap longer than 45 seconds between one turn's end and the next turn's start, outside a hold (calls only)
+    weight: 5
+    auto_fail: false
+judgement_items:   # scored 1-5 with a cited span
+  - id: JD-01
+    name: Ownership
+    guide: rep takes responsibility for resolving the issue rather than deflecting or passing it on
+    weight: 20
+  - id: JD-02
+    name: Empathy
+    guide: rep recognises and responds to the customer's feelings and situation
+    weight: 15
+  - id: JD-03
+    name: Clarity
+    guide: explanations are accurate in plain language and checked for understanding
+    weight: 15
+  - id: JD-04
+    name: Next steps
+    guide: customer leaves knowing what happens next and when
+    weight: 10

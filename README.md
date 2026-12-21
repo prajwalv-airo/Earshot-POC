@@ -1,77 +1,78 @@
-# Earshot
+# UC11 POC — Earshot
 
-Earshot checks every customer interaction, not a sample, against what the rep was obliged to
-say and do. This is a proof of concept on made-up data. It reads finished transcripts and chat
-logs; it does not process audio.
+Full-coverage QA and compliance scoring for a contact centre. Earshot reviews every call and chat,
+not a sample: it works out what each interaction obliged the rep to say and do, checks whether
+that happened and whether what the rep said about the product was true on that date, then groups
+failures and looks for an organisational cause. A compliance officer approves every exception and
+a team leader approves every coaching packet.
 
-The mock data comes first, so that is what works today: a fixed format, five worked examples,
-and a checker that finds mistakes. The 14 capabilities have placeholder files.
+Demo client: **Cedarline Health Insurance** (fictional), three plans, one batch week (9–13 Nov
+2026). The design is [`docs/architecture.md`](docs/architecture.md). Items marked **[to confirm]**
+still need Shubham's sign-off.
 
-## Set up
+## Stack
 
-You need Python 3.11 or later.
+| Layer | Choice |
+| --- | --- |
+| Frontend | React 18 + Vite + Tailwind 4, deployed to Azure Static Web Apps |
+| Backend | FastAPI (Python 3.13) in an Azure Container App |
+| Orchestration | LangGraph: fixed edges; 3 agents, 4 model calls, 7 deterministic services |
+| LLM | Azure OpenAI (Foundry), built lazily in `backend/app/core/llm.py` |
+| Database | PostgreSQL (local Docker for dev), plain SQL migrations |
+| Files | Local `data/` for dev |
 
-Windows (PowerShell):
+## Ports
 
-    py -m venv .venv
-    .venv\Scripts\Activate.ps1
-    pip install -e ".[dev]"
+| Service | Port | Why |
+| --- | --- | --- |
+| Backend | 8011 | 8000 = Overturn, 8001 = ClaimGuard, 8002 = Sentinel, 8003 = Verity, 8008 = FirstFix; 8011 = UC11 |
+| Frontend (Vite) | 3011 | Proxies `/api` to 8011 |
+| PostgreSQL | 5441 | `docker-compose.postgres.yml` |
 
-If PowerShell refuses to run the activate script, use Command Prompt and
-`.venv\Scripts\activate.bat` instead.
+## Run it
 
-Mac or Linux:
+```bash
+# Mock data check (no database needed)
+python3 -m venv .venv && source .venv/bin/activate && pip install pyyaml
+python data/mock-data/validate.py
 
-    python3 -m venv .venv
-    source .venv/bin/activate
-    pip install -e ".[dev]"
+# Backend
+cd backend && pip install -e ".[dev]" && pytest
+uvicorn app.main:app --reload --port 8011
 
-Then check that it works:
+# Frontend
+cd frontend && npm install && npm run dev     # http://localhost:3011
 
-    pytest
-    earshot check packs/sample
+# Database
+docker compose -f docker-compose.postgres.yml up -d
+```
 
-The second command should report 0 problems.
+## Layout
 
-## Working on the mock data
+```
+backend/             FastAPI app: api, core, graphs (agents, model_calls, workflow), services, tools, schemas, db, scripts; tests/
+frontend/            React app: the five screens (placeholders)
+data/mock-data/      fictional mock data + answer key (the reference for expected results)
+  01_transcripts/    calls and chats, one file per interaction
+  02_documents/      terms versions, knowledge articles, scripts, policies (read by agents)
+  03_structured/     reps, products, change logs, training, interactions, customers, case log (read by tools)
+  04_config/         parameters.yaml, rubric, obligation matrix, severity table
+  05_answer_key/     expected results; never loaded by the app, never shown to a model
+data/replay/         pinned agent and model-call outputs for replay
+data/uploads/        local uploads (gitignored)
+contracts/           API contracts shared with the frontend
+docs/                design docs and open questions
+doc-internal/        BRD, one-pager, WBS, standup notes (local only, gitignored)
+```
 
-Start with [docs/mock-data-guide.md](docs/mock-data-guide.md). Two commands help as you go:
+## Conventions
 
-    earshot check packs/week      lists every mistake in the pack
-    earshot counts packs/week     compares the pack with the BRD's numbers
-
-## What is where
-
-    packs/sample/         five worked examples, kept passing at all times
-    packs/week/           the main scenario: only the target counts so far
-    mockgen/              scripts that will generate the week pack (placeholders)
-    docs/                 the data guide, and open questions about the BRD
-    src/earshot/
-      inputs.py           the format of every input file
-      results.py          the answers Earshot gives; labels use the same models
-      pack.py, truth.py   load a pack, and load its answer key
-      check.py, counts.py the two commands above
-      terms.py            which terms applied on a given day
-      services/           SV-01 to SV-07, plain code
-      model_calls/        MC-01 to MC-04, one model request each
-      agents/             AG-01 to AG-03
-    tests/
-
-A pack holds everything specific to an industry: terms, rubric, obligations and data. Swapping
-the pack should be enough to demonstrate a different sector (NFR-012).
-
-SV-01 and SV-03 are already written because the checker needs them. Every other capability is a
-file that says what it must do and which requirements it covers.
-
-## Not here yet
-
-The database, the API, the five screens and the agent framework are not set up. The plan is
-Postgres, FastAPI, React and LangGraph. The model provider is undecided, and
-[docs/open-questions.md](docs/open-questions.md) lists what else needs an answer.
-
-## Two rules
-
-1. Nothing in `services`, `model_calls` or `agents` may read the `truth` folder. A test
-   enforces this.
-2. Use `EVALUATION_DATE` from the pack, never today's date. Otherwise the same data gives
-   different answers next week.
+- Every number, status or verdict the UI shows comes from deterministic code or a pinned, reviewed
+  agent output. Never from an unchecked model call.
+- Tools and services never call an LLM. Agents and model calls live in `backend/app/graphs/`.
+- Same input, same output: no clock or randomness inside a service. Complaint windows are judged
+  as of `EVALUATION_DATE` in `parameters.yaml`, never today's date.
+- The app never reads `05_answer_key/`; a test enforces it.
+- Mock data is fictional, and its answer key is what tests check against.
+- One change per PR, branched from the branch it depends on. Reference WBS IDs in commits.
+- Never commit `.env`, `doc-internal/`, `CLAUDE.md`, `.claude/` or the WBS.

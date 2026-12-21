@@ -1,0 +1,4 @@
+change_id,product_code,from_version,to_version,effective_from,published_on,change_summary
+TC-01,GLD,v2,v3,2026-10-01,2026-09-01,Early cancellation fee increased from $100 to $150
+TC-02,PLT,v1,v2,2026-10-19,2026-09-18,30-day waiting period added to outpatient therapy benefit for new policies
+TC-03,STD,v2,v3,2026-11-12,2026-10-12,Monthly premium increased from $89 to $94

@@ -1,0 +1,26 @@
+# Earshot demo parameters. BRD section 10 names the owner of each value but gives none,
+# so every value here is ours (proposed) until the owner confirms it.
+
+# QA analyst
+MIN_TRANSCRIPT_QUALITY: 0.70   # calls only; exactly 0.70 is scored (BR-011)
+COMPLAINT_CONFIDENCE: 0.75     # exactly 0.75 stands without review (BR-009)
+HISTORY_WINDOW: 90             # days of prior contacts AG-02 retrieves
+CLUSTER_MIN: 5                 # exactly 5 forms a cluster (BR-012)
+CLUSTER_WINDOW: 5              # calendar days
+LOW_ITEM_SCORE: 2              # a judgement item scored at or below this is a finding (ours)
+
+# Client compliance
+LOG_WINDOW: 2                  # business days from the contact (CP-02)
+ACK_WINDOW: 3                  # business days from logging (CP-02)
+FIRST_CONTACT_EXEMPT: true     # resolved-at-contact complaints need logging, not acknowledgement
+
+# Team leader
+COACH_MIN: 3                   # findings per rep in the batch (BR-015)
+
+# Batch (ours)
+BATCH_START: 2026-11-09        # Monday, D1
+BATCH_END: 2026-11-13          # Friday, D5
+BATCH_MODE: daily              # one run per day after 17:00 local
+EVALUATION_DATE: 2026-11-23    # complaint windows are judged as of this day, never today's date
+TIMEZONE: America/Chicago
+HOLIDAYS: 03_structured/holidays.csv

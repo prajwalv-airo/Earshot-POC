@@ -1,0 +1,2 @@
+customer_id,first_name,last_name,date_of_birth,state,product_code,terms_version_at_start,cover_start_date,policy_status
+C-0001,Ruth,Adams,1961-03-04,IL,GLD,v3,2026-11-11,active

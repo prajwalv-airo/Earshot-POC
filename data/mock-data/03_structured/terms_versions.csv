@@ -1,0 +1,7 @@
+product_code,version,effective_from,effective_to,monthly_premium,early_cancellation_fee,free_look_days,waiting_periods,document
+STD,v2,2026-03-01,2026-11-11,89,0,14,dental:180d;pre-existing:365d,02_documents/terms/STD_v2.md
+STD,v3,2026-11-12,,94,0,14,dental:180d;pre-existing:365d,02_documents/terms/STD_v3.md
+GLD,v2,2026-03-01,2026-09-30,149,100,14,dental:90d;pre-existing:180d,02_documents/terms/GLD_v2.md
+GLD,v3,2026-10-01,,149,150,14,dental:90d;pre-existing:180d,02_documents/terms/GLD_v3.md
+PLT,v1,2026-03-01,2026-10-18,229,200,14,pre-existing:90d,02_documents/terms/PLT_v1.md
+PLT,v2,2026-10-19,,229,200,14,pre-existing:90d;outpatient-therapy:30d,02_documents/terms/PLT_v2.md

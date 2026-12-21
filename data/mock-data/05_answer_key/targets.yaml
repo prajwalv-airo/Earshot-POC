@@ -1,0 +1,46 @@
+# Headline figures the batch must produce. Reduced scope agreed at the 21 Dec standup:
+# 2-3 pattern scenarios with more data, 1-3 interactions per variant, clean filler around them.
+# validate.py compares the answer key with these. Exact rows come from the plan.
+
+interactions: 112
+
+patterns:
+  P1_wrong_fee:            # GLD fee quoted as $100 after SCR-GLD-SALES v6 (D2-D5)
+    interactions: 18       # 12 sales + 6 retention; one of them is the VS-03 showcase
+    controls: 3            # D1 sales quoting $150 correctly (script v5)
+    findings: {partial_disclosure: 18, inaccurate_claim: 18}
+    cluster: {grouped_by: script, value: SCR-GLD-SALES, queues: [sales, retention], cause: SC-03}   # also VS-09
+  P2_waiting_period:       # "therapy has no waiting period" on PLT
+    interactions: 12
+    findings: {inaccurate_claim: 10, accurate_claim: 2}   # 2 grandfathered customers (cover start before 19 Oct)
+    cluster: {grouped_by: product, value: PLT, cause: KA-212 v4 not updated after TC-02}
+  P3_evening_ownership:    # servicing chats, R-10 / R-11 / R-12
+    interactions: 11
+    findings: {low_ownership: 11}                          # JD-01 <= LOW_ITEM_SCORE, nothing non-compliant
+    cluster: {grouped_by: shift, value: evening, cause: not_attributable}
+
+variants:
+  VS-01: 2   # sale becomes complaint; neither logged
+  VS-02: 2   # paraphrased disclosure, all key elements present
+  VS-03: 0   # inside P1
+  VS-04: 2   # one active marker with no cues; one expired marker that must not apply
+  VS-05: 4   # STD premium quoted $89 on D1-D3 and $94 on D4-D5, all accurate
+  VS-06: 1   # declined sale: no free-look or documents obligation
+  VS-07: 1   # chat transfer; first rep owes the missed disclosure
+  VS-08: 1   # complaint refunded on the call; logged, no acknowledgement needed
+  VS-09: 0   # inside P1
+
+other:
+  complaints_handled_well: 2     # one logged on the last day of LOG_WINDOW
+  vulnerable_by_cues: 2          # one sale missing TP-2/TP-3 (treatment failure), one handled well
+  routed_low_quality: 3
+  routed_no_product_code: 2
+  unverifiable_claim: 1          # rep quotes a "reinstatement fee" no clause mentions (not a gap in the terms)
+  clean_filler: 45
+
+totals:
+  complaints: 5
+  complaints_not_logged: 2
+  vulnerable: 3                  # VS-04 active marker + 2 by cues; the expired marker is not vulnerable
+  treatment_failures: 1
+  routed: 5

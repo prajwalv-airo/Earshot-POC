@@ -1,3 +1,0 @@
-change_id,product_code,from_version,to_version,effective_from,summary
-TC-001,ADDON,v1,v2,2026-11-09,Added a 30-day waiting period
-TC-002,PREM,v1,v2,2026-12-03,Raised the early exit fee from $90 to $120

@@ -1,0 +1,2 @@
+interaction_id,channel,rep_id,queue,shift,interaction_type,product_code,customer_id,disposition,started_at,ended_at,transcript_quality,transfer_rep_ids,transcript_path
+I-0001,call,R-04,sales,day,sale,GLD,C-0001,sale,2026-11-11T10:42:05-06:00,2026-11-11T10:43:57-06:00,0.93,,01_transcripts/calls/I-0001.txt

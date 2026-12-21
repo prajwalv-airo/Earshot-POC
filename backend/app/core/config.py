@@ -1,0 +1,25 @@
+"""Settings from environment variables (see .env.example)."""
+
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    data_dir: Path = REPO_ROOT / "data" / "mock-data"
+    replay_dir: Path = REPO_ROOT / "data" / "replay"
+    database_url: str = "postgresql://poc:poc@localhost:5441/poc"
+
+    # replay: pinned outputs only, no model calls (NFR-002). live: call Azure OpenAI.
+    llm_mode: str = "replay"
+    azure_openai_endpoint: str = ""
+    azure_openai_api_key: str = ""
+    azure_openai_api_version: str = "2024-10-21"
+    azure_openai_deployment: str = ""
+
+
+settings = Settings()
