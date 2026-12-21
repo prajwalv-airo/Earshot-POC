@@ -1,0 +1,6 @@
+interaction_id,channel,queue,rep_id,product_code,customer_id,disposition,started_at,ended_at
+INT-0001,call,sales,REP-001,PREM,CUST-0001,no_sale,2026-12-01T10:02:00,2026-12-01T10:04:10
+INT-0002,call,sales,REP-002,PREM,CUST-0002,sale,2026-12-04T14:20:00,2026-12-04T14:22:30
+INT-0003,chat,sales,REP-003,ADDON,CUST-0003,sale,2026-12-03T18:40:00,2026-12-03T18:47:00
+INT-0004,call,servicing,REP-005,,CUST-0004,serviced,2026-11-30T09:15:00,2026-11-30T09:16:15
+INT-0005,call,servicing,REP-005,STD,CUST-0005,serviced,2026-12-02T11:30:00,2026-12-02T11:32:20

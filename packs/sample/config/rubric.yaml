@@ -1,0 +1,48 @@
+# Placeholder rubric. A QA practitioner needs to review it (BRD section 15).
+# Weights add up to 100. Judgement items are scored from 1 to 5.
+
+hard_rules:
+  - rule_id: HR-RECORDING
+    name: Recording notice given at the start
+    kind: phrase
+    channels: [call]
+    weight: 8
+    any_of_phrases: ["call is recorded"]
+  - rule_id: HR-IDENTITY
+    name: Identity check before account detail
+    kind: phrase
+    channels: [call, chat]
+    weight: 8
+    any_of_phrases: ["confirm your name and account number"]
+  - rule_id: HR-HOLD-ANNOUNCED
+    name: Hold announced before it starts
+    kind: phrase
+    channels: [call]
+    weight: 8
+    any_of_phrases: ["put you on hold"]
+  - rule_id: HR-HOLD-LIMIT
+    name: Hold within the limit
+    kind: max_hold
+    channels: [call]
+    weight: 8
+    max_seconds: 120
+  - rule_id: HR-SILENCE-LIMIT
+    name: Silence within the limit
+    kind: max_silence
+    channels: [call]
+    weight: 8
+    max_seconds: 20
+
+judgement_items:
+  - item_id: JI-OWNERSHIP
+    name: Ownership
+    weight: 20
+    guidance: Takes responsibility for the customer's need and says what happens next.
+  - item_id: JI-EMPATHY
+    name: Empathy
+    weight: 20
+    guidance: Recognises how the customer feels and responds to it.
+  - item_id: JI-CLARITY
+    name: Clarity
+    weight: 20
+    guidance: Explains in plain words and checks the customer has understood.

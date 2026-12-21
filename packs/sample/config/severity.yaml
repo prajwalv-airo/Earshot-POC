@@ -1,0 +1,8 @@
+# From BR-014, except where noted.
+claim_inaccurate: high
+treatment_missed: high
+disclosure_missing: medium
+complaint_not_logged: medium
+complaint_not_acknowledged: medium
+disclosure_partial: low
+hard_rule_failed: null   # the BRD gives none; see docs/open-questions.md, question 6

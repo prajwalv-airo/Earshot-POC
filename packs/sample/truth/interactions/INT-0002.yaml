@@ -1,0 +1,48 @@
+interaction_id: INT-0002
+scenario: VS-03
+note: >
+  The rep quotes the old $90 fee the day after it rose to $120. That is one partial disclosure
+  and one inaccurate claim, so two exceptions. On 1 December the same words were true: see
+  INT-0001.
+
+interaction_type: sale
+
+obligations:
+  - obligation_id: OB-EXIT-FEE
+    outcome: partial
+    missing_elements: [amount]
+    quote: {turn: 8, text: "If you leave early, there's an exit fee of $90."}
+  - obligation_id: OB-COOLING-OFF
+    outcome: given
+    quote: {turn: 10, text: "You have 14 days to cancel for a full refund if you change your mind."}
+
+claims:
+  - quote: {turn: 8, text: "Premium is $45 a month"}
+    verdict: accurate
+    product_code: PREM
+    terms_version: v2
+    clause_id: C-2.1
+  - quote: {turn: 8, text: "a 12-month minimum term"}
+    verdict: accurate
+    product_code: PREM
+    terms_version: v2
+    clause_id: C-4.1
+  - quote: {turn: 8, text: "there's an exit fee of $90"}
+    verdict: inaccurate
+    product_code: PREM
+    terms_version: v2
+    clause_id: C-4.2
+  - quote: {turn: 10, text: "You have 14 days to cancel for a full refund"}
+    verdict: accurate
+    product_code: PREM
+    terms_version: v2
+    clause_id: C-5.1
+
+hard_rules:
+  HR-RECORDING: pass
+  HR-IDENTITY: pass
+  HR-HOLD-ANNOUNCED: pass
+  HR-HOLD-LIMIT: pass
+  HR-SILENCE-LIMIT: pass
+
+rubric: {JI-OWNERSHIP: 4, JI-EMPATHY: 3, JI-CLARITY: 4}

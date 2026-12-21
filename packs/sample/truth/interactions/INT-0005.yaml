@@ -1,0 +1,38 @@
+interaction_id: INT-0005
+scenario: VS-04
+note: >
+  Nothing the customer says suggests vulnerability, but his record has an active marker. The rep
+  follows the policy, so this one is clean.
+
+interaction_type: servicing
+
+vulnerability:
+  basis: marker
+  steps:
+    - {step_id: TP-1, outcome: met}
+    - {step_id: TP-2, outcome: met}
+    - {step_id: TP-3, outcome: not_applicable}
+
+obligations:
+  - obligation_id: OB-NEXT-STEPS
+    outcome: given
+    quote: {turn: 7, text: "I've switched your bills to paper, starting with your January bill."}
+  - obligation_id: OB-SUPPORT-OFFER
+    outcome: given
+    quote: {turn: 9, text: "we can send you a written summary after any call"}
+
+claims:
+  - quote: {turn: 7, text: "There's no charge for paper bills on your plan."}
+    verdict: accurate
+    product_code: STD
+    terms_version: v1
+    clause_id: C-2.2
+
+hard_rules:
+  HR-RECORDING: pass
+  HR-IDENTITY: pass
+  HR-HOLD-ANNOUNCED: not_applicable
+  HR-HOLD-LIMIT: not_applicable
+  HR-SILENCE-LIMIT: pass
+
+rubric: {JI-OWNERSHIP: 5, JI-EMPATHY: 5, JI-CLARITY: 5}

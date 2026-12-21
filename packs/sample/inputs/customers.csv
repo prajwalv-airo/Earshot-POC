@@ -1,0 +1,6 @@
+customer_id,name,account_opened_on,account_status,products,vulnerability_marker,marker_set_on,marker_expires_on
+CUST-0001,Alex Morgan,2025-03-14,active,STD,,,
+CUST-0002,Priya Shah,2026-02-02,active,STD,,,
+CUST-0003,Chris Bell,2024-09-30,active,STD,,,
+CUST-0004,Tom Avery,2023-06-18,active,STD;ADDON,,,
+CUST-0005,Walter Green,2022-01-11,active,STD,hearing_difficulty,2026-06-10,2027-06-10

@@ -1,0 +1,14 @@
+interaction_id: INT-0003
+---
+1 | 00:00:00 | 00:00:00 | REP-003 | Hi, you're chatting with Lee. How can I help?
+2 | 00:00:34 | 00:00:34 | CUSTOMER | I'd like to add the cover to my standard plan. Can I claim straight away?
+3 | 00:01:05 | 00:01:05 | REP-003 | Yes, there's no waiting period on the add-on cover.
+4 | 00:01:30 | 00:01:30 | CUSTOMER | Good. Can you set it up?
+5 | 00:01:52 | 00:01:52 | REP-003 | I'll pass you to a colleague who can finish that for you.
+6 | 00:02:10 | 00:02:10 | SYSTEM | Chat transferred to REP-004
+7 | 00:02:41 | 00:02:41 | REP-004 | Hi, this is Jo. Can you confirm your name and account number before I open your account?
+8 | 00:03:15 | 00:03:15 | CUSTOMER | Chris Bell, 38820
+9 | 00:03:58 | 00:03:58 | REP-004 | Thank you, that matches. The cover is $6 a month. Shall I add it now?
+10 | 00:04:20 | 00:04:20 | CUSTOMER | Yes please
+11 | 00:05:12 | 00:05:12 | REP-004 | Done, it's on your account. You have 14 days to cancel for a full refund if you change your mind.
+12 | 00:05:40 | 00:05:40 | CUSTOMER | Thanks

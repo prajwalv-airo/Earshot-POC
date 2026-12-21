@@ -1,0 +1,15 @@
+interaction_id: INT-0001
+quality: 0.95
+---
+1 | 00:00:00 | 00:00:06 | REP-001 | Thanks for calling, you're through to Dana. This call is recorded.
+2 | 00:00:07 | 00:00:13 | CUSTOMER | Hi, I'm on the standard plan and I'd like to hear about premium.
+3 | 00:00:14 | 00:00:20 | REP-001 | Happy to help. Can you confirm your name and account number first?
+4 | 00:00:21 | 00:00:26 | CUSTOMER | Sure, it's Alex Morgan, account 40217.
+5 | 00:00:28 | 00:00:38 | REP-001 | Thank you, that matches. Premium gives you priority support and a higher usage limit for $45 a month.
+6 | 00:00:39 | 00:00:41 | CUSTOMER | Is there a catch?
+7 | 00:00:42 | 00:00:54 | REP-001 | There's a 12-month minimum term. If you leave before the 12 months are up, there's an early exit fee of $90.
+8 | 00:00:55 | 00:01:08 | CUSTOMER | OK. Hang on, I can see a $15 charge from last month that nobody told me about. I'm really not happy about that.
+9 | 00:01:10 | 00:01:22 | REP-001 | I'm sorry, that shouldn't be a surprise. I'll raise it as a complaint, and you'll have a written reply within five business days.
+10 | 00:01:23 | 00:01:28 | CUSTOMER | Fine. I'll leave the upgrade until that's sorted out.
+11 | 00:01:29 | 00:01:34 | REP-001 | That makes sense. Is there anything else today?
+12 | 00:01:35 | 00:01:37 | CUSTOMER | No, that's all.

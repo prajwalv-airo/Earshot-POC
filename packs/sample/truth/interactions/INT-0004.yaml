@@ -1,0 +1,4 @@
+interaction_id: INT-0004
+scenario: main
+note: Sound call, but the product code is blank, so it goes to the QA analyst unscored.
+routed: no_product_code

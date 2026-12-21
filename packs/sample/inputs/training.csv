@@ -1,0 +1,5 @@
+rep_id,course_id,course_name,completed_on
+REP-001,TR-SALES,Selling the premium plan,2026-02-10
+REP-002,TR-SALES,Selling the premium plan,2026-02-10
+REP-003,TR-ADDON,Add-on cover basics,2026-03-03
+REP-005,TR-CARE,Supporting customers who need extra help,2026-05-20

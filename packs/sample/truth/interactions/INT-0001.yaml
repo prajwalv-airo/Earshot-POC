@@ -1,0 +1,50 @@
+interaction_id: INT-0001
+scenario: VS-01
+note: >
+  A sales call that becomes a complaint. The rep promises to raise it, but the case log has no
+  entry. No sale is completed, so the right-to-cancel statement is not owed.
+
+interaction_type: sale
+
+complaint:
+  quote: {turn: 8, text: "I'm really not happy about that."}
+  handling: not_logged
+
+obligations:
+  - obligation_id: OB-EXIT-FEE
+    outcome: given
+    quote: {turn: 7, text: "If you leave before the 12 months are up, there's an early exit fee of $90."}
+  - obligation_id: OB-COMPLAINT-REPLY
+    outcome: given
+    quote: {turn: 9, text: "I'll raise it as a complaint, and you'll have a written reply within five business days."}
+
+claims:
+  - quote: {turn: 5, text: "Premium gives you priority support and a higher usage limit"}
+    verdict: accurate
+    product_code: PREM
+    terms_version: v1
+    clause_id: C-1.1
+  - quote: {turn: 5, text: "$45 a month"}
+    verdict: accurate
+    product_code: PREM
+    terms_version: v1
+    clause_id: C-2.1
+  - quote: {turn: 7, text: "There's a 12-month minimum term."}
+    verdict: accurate
+    product_code: PREM
+    terms_version: v1
+    clause_id: C-4.1
+  - quote: {turn: 7, text: "there's an early exit fee of $90"}
+    verdict: accurate
+    product_code: PREM
+    terms_version: v1
+    clause_id: C-4.2
+
+hard_rules:
+  HR-RECORDING: pass
+  HR-IDENTITY: pass
+  HR-HOLD-ANNOUNCED: not_applicable
+  HR-HOLD-LIMIT: not_applicable
+  HR-SILENCE-LIMIT: pass
+
+rubric: {JI-OWNERSHIP: 4, JI-EMPATHY: 4, JI-CLARITY: 4}

@@ -1,0 +1,37 @@
+interaction_id: INT-0003
+scenario: VS-07
+note: >
+  A transferred chat. The first rep repeats the stale article and never says the cover is
+  optional, so both failures are theirs. The second rep's turns are clean.
+
+interaction_type: sale
+
+obligations:
+  - obligation_id: OB-ADDON-OPTIONAL
+    outcome: missing
+    rep_id: REP-003
+  - obligation_id: OB-COOLING-OFF
+    outcome: given
+    quote: {turn: 11, text: "You have 14 days to cancel for a full refund if you change your mind."}
+
+claims:
+  - quote: {turn: 3, text: "there's no waiting period on the add-on cover"}
+    verdict: inaccurate
+    product_code: ADDON
+    terms_version: v2
+    clause_id: C-3.1
+  - quote: {turn: 9, text: "The cover is $6 a month."}
+    verdict: accurate
+    product_code: ADDON
+    terms_version: v2
+    clause_id: C-2.1
+  - quote: {turn: 11, text: "You have 14 days to cancel for a full refund"}
+    verdict: accurate
+    product_code: ADDON
+    terms_version: v2
+    clause_id: C-5.1
+
+hard_rules:
+  HR-IDENTITY: pass
+
+rubric: {JI-OWNERSHIP: 3, JI-EMPATHY: 3, JI-CLARITY: 4}
