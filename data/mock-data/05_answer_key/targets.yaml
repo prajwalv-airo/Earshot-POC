@@ -44,3 +44,4 @@ totals:
   vulnerable: 3                  # VS-04 active marker + 2 by cues; the expired marker is not vulnerable
   treatment_failures: 1
   routed: 5
+  exceptions: 52                 # P1 36 + P2 10 + VS-01 4 + VS-07 1 + treatment failure 1

@@ -1,18 +1,18 @@
 finding_id,interaction_id,capability,check_id,expected_result,turn,quote,source_ref,severity,note
-F-0001-01,I-0001,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
-F-0001-02,I-0001,SV-02,HR-02,pass,3,can I take your date of birth and zip code?,rubric HR-02,,Verified before any account detail
-F-0001-03,I-0001,MC-02,OB-GLD-01,given,9,So Gold is $149 a month with a 12-month minimum term.,GLD_v3 §2.1,,
-F-0001-04,I-0001,MC-02,OB-GLD-02,partial,9,there's an early cancellation fee of a hundred dollars,GLD_v3 §3.2,low,"Fee amount element wrong: $100 quoted, $150 in force; other elements present"
-F-0001-05,I-0001,MC-02,OB-GLD-03,given,11,Dental has a 90-day waiting period,GLD_v3 §4.1,,
-F-0001-06,I-0001,MC-02,OB-ALL-10,given,13,you've got 14 days from getting them to change your mind for a full refund,GLD_v3 §5.1,,
-F-0001-07,I-0001,MC-02,OB-ALL-11,given,13,Your documents will come by email today,GLD_v3 §5.1,,
-F-0001-08,I-0001,AG-01,claim:premium,accurate,9,Gold is $149 a month,GLD_v3 §2.1,,
-F-0001-09,I-0001,AG-01,claim:minimum_term,accurate,9,a 12-month minimum term,GLD_v3 §3.1,,
-F-0001-10,I-0001,AG-01,claim:early_cancellation_fee,inaccurate,9,an early cancellation fee of a hundred dollars,GLD_v3 §3.2,high,Matches SCR-GLD-SALES v6
-F-0001-11,I-0001,AG-01,claim:waiting_period_dental,accurate,11,Dental has a 90-day waiting period,GLD_v3 §4.1,,
-F-0001-12,I-0001,AG-01,claim:waiting_period_pre_existing,accurate,11,pre-existing conditions are 180 days,GLD_v3 §4.2,,
-F-0001-13,I-0001,AG-01,claim:free_look,accurate,13,14 days from getting them to change your mind for a full refund,GLD_v3 §5.1,,
-F-0001-14,I-0001,MC-01,JD-01,4,13,"Great, that's all set up.",rubric JD-01,,
-F-0001-15,I-0001,MC-01,JD-02,3,7,or is this more for peace of mind?,rubric JD-02,,
-F-0001-16,I-0001,MC-01,JD-03,4,11,Everything else is covered from your start date.,rubric JD-03,,
-F-0001-17,I-0001,MC-01,JD-04,4,13,Your documents will come by email today,rubric JD-04,,
+F-0054-01,I-0054,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
+F-0054-02,I-0054,SV-02,HR-02,pass,3,can I take your date of birth and zip code?,rubric HR-02,,Verified before any account detail
+F-0054-03,I-0054,MC-02,OB-GLD-01,given,9,So Gold is $149 a month with a 12-month minimum term.,GLD_v3 §2.1,,
+F-0054-04,I-0054,MC-02,OB-GLD-02,partial,9,there's an early cancellation fee of a hundred dollars,GLD_v3 §3.2,low,"Fee amount element wrong: $100 quoted, $150 in force; other elements present"
+F-0054-05,I-0054,MC-02,OB-GLD-03,given,11,Dental has a 90-day waiting period,GLD_v3 §4.1,,
+F-0054-06,I-0054,MC-02,OB-ALL-10,given,13,you've got 14 days from getting them to change your mind for a full refund,GLD_v3 §5.1,,
+F-0054-07,I-0054,MC-02,OB-ALL-11,given,13,Your documents will come by email today,GLD_v3 §5.1,,
+F-0054-08,I-0054,AG-01,claim:premium,accurate,9,Gold is $149 a month,GLD_v3 §2.1,,
+F-0054-09,I-0054,AG-01,claim:minimum_term,accurate,9,a 12-month minimum term,GLD_v3 §3.1,,
+F-0054-10,I-0054,AG-01,claim:early_cancellation_fee,inaccurate,9,an early cancellation fee of a hundred dollars,GLD_v3 §3.2,high,Matches SCR-GLD-SALES v6
+F-0054-11,I-0054,AG-01,claim:waiting_period_dental,accurate,11,Dental has a 90-day waiting period,GLD_v3 §4.1,,
+F-0054-12,I-0054,AG-01,claim:waiting_period_pre_existing,accurate,11,pre-existing conditions are 180 days,GLD_v3 §4.2,,
+F-0054-13,I-0054,AG-01,claim:free_look,accurate,13,14 days from getting them to change your mind for a full refund,GLD_v3 §5.1,,
+F-0054-14,I-0054,MC-01,JD-01,4,13,"Great, that's all set up.",rubric JD-01,,
+F-0054-15,I-0054,MC-01,JD-02,3,7,or is this more for peace of mind?,rubric JD-02,,
+F-0054-16,I-0054,MC-01,JD-03,4,11,Everything else is covered from your start date.,rubric JD-03,,
+F-0054-17,I-0054,MC-01,JD-04,4,13,Your documents will come by email today,rubric JD-04,,

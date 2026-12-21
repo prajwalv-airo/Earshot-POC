@@ -133,7 +133,7 @@ def secs(hms):
 def load_transcript(iid, row):
     path = ROOT / row["transcript_path"]
     if not path.exists():
-        err(f"{iid}: transcript not found at {row['transcript_path']}")
+        (err if STRICT else warn)(f"{iid}: transcript not written yet ({row['transcript_path']})")
         return
     lines = path.read_text(encoding="utf-8").splitlines()
     if len(lines) < 3 or lines[0] != f"interaction_id: {iid}" or lines[1] != "---":
@@ -179,6 +179,8 @@ for iid, r in inter.items():
             err(f"{iid}: unknown transfer rep {t}")
     if r["channel"] not in ("call", "chat"):
         err(f"{iid}: channel must be call or chat")
+    if r["disposition"] not in ("sale", "no_sale", "serviced", "retained", "cancelled"):
+        err(f"{iid}: disposition must be sale, no_sale, serviced, retained or cancelled")
     if r["interaction_type"] not in ("sale", "servicing", "retention"):
         err(f"{iid}: interaction_type must be sale, servicing or retention")
     if r["customer_id"] not in cust:
@@ -260,6 +262,7 @@ have = {
     **{v: tags[v] for v in targets["variants"]},
     "complaints": sum(1 for f in findings if f["check_id"] == "complaint" and f["expected_result"] == "detected"),
     "routed": sum(1 for r in status.values() if r["expected_status"] == "routed"),
+    "exceptions": sum(1 for f in findings if f["severity"]),
 }
 want = {
     "interactions": targets["interactions"],
@@ -267,6 +270,7 @@ want = {
     **{v: n for v, n in targets["variants"].items() if n},
     "complaints": targets["totals"]["complaints"],
     "routed": targets["totals"]["routed"],
+    "exceptions": targets["totals"]["exceptions"],
 }
 
 print(f"Earshot mock data: {len(inter)} interactions, {len(findings)} expected findings, {len(clusters)} clusters")
@@ -276,8 +280,12 @@ for k, w in want.items():
     print(f"  {k:28s} {have.get(k, 0):5d} {w:7d}{mark}")
     if have.get(k, 0) != w:
         (err if STRICT else warn)(f"{k}: {have.get(k, 0)} of {w}")
+pending = [w for w in warnings if "not written yet" in w]
+if pending:
+    print(f"  transcripts still to write: {len(pending)}")
 for w in warnings:
-    print("WARN ", w)
+    if "not written yet" not in w:
+        print("WARN ", w)
 for e in errors:
     print("ERROR", e)
 print(f"{len(errors)} errors, {len(warnings)} warnings")

@@ -6,6 +6,7 @@ standup: three pattern scenarios with more data, one to four interactions per va
 filler around them, about 112 interactions in total (`05_answer_key/targets.yaml`).
 
 ```
+python data/mock-data/plan.py                # already run; only re-run before transcripts exist
 python data/mock-data/validate.py            # 0 errors before every commit
 python data/mock-data/validate.py --strict   # also fails on any shortfall against the targets
 ```
@@ -50,7 +51,7 @@ R-12, TL-3). That is deliberate: P3 must come out **not attributable**. Do not f
 
 | ID | What happens | Count |
 |---|---|---|
-| P1 Wrong fee | GLD fee quoted as $100 on D2–D5 (sales and retention). Each gives a partial disclosure (low) and an inaccurate claim (high). Plus 3 correct D1 controls. I-0001 is the worked example and the VS-03 showcase | 18 + 3 |
+| P1 Wrong fee | GLD fee quoted as $100 on D2–D5 (sales and retention). Each gives a partial disclosure (low) and an inaccurate claim (high). Plus 3 correct D1 controls. I-0054 is the worked example and the VS-03 showcase | 18 + 3 |
 | P2 Waiting period | "Therapy has no waiting period" on PLT. 10 inaccurate; 2 true for grandfathered customers (cover start before 19 Oct), which AG-01 can only tell from the account record | 12 |
 | P3 Evening ownership | Servicing chats with ownership scored 2 or less, nothing non-compliant | 11 |
 | VS-01 | Sale becomes a complaint; no case logged | 2 |
@@ -68,7 +69,7 @@ R-12, TL-3). That is deliberate: P3 must come out **not attributable**. Do not f
 **Transcript** (calls and chats alike; chats use clock time and start = end):
 
 ```
-interaction_id: I-0001
+interaction_id: I-0054
 ---
 1 | 00:00:00 | 00:00:07 | R-04 | Thanks for calling Cedarline, my name is David. This call is recorded for quality and training.
 2 | 00:00:08 | 00:00:12 | CUSTOMER | Hi, I'm looking at the Gold plan, I saw it online.
@@ -85,6 +86,22 @@ is `[inaudible]` in the words and `transcript_quality` below 0.70.
 word (the validator checks). A missing disclosure has no quote.
 
 **IDs**: `I-0042`, `C-0042`, `CS-0042`, `VM-0042`, `CH-0042`, findings `F-0042-01`.
+
+## How the batch is built
+
+1. **The plan (done).** `plan.py` decided all 112 interactions from a fixed seed: ID, rep, customer,
+   time, product, what goes wrong. It wrote the batch tables in `03_structured/`,
+   `05_answer_key/expected_status.csv`, and `05_answer_key/plan.csv`, which holds one brief per
+   interaction: the terms in force, what the transcript must contain, and the expected findings.
+   It refuses to run again once a transcript exists, because IDs would move.
+2. **Split by scenario.** Fill in the `owner` column of `plan.csv` (e.g. sort by `scenario_id`).
+   Everyone writes into the same folders; IDs never clash because the plan assigned them.
+3. **Per interaction:** read the brief, write the `expected_findings.csv` rows, write the
+   transcript, set `ended_at` in `interactions.csv` to match the transcript's length, run the
+   validator. I-0054 is the model to copy.
+4. **Hand-write ~20 first** (one or two per scenario), check them, then generate the rest with a
+   model from the briefs, with the validator in the loop.
+5. **Done** when `validate.py --strict` passes and someone has read a sample.
 
 ## Rules for writing data
 
