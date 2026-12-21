@@ -1,0 +1,15 @@
+interaction_id: I-0097
+---
+1 | 00:00:00 | 00:00:06 | R-05 | Thanks for calling Cedarline, this is Ella. This call is recorded for quality and training.
+2 | 00:00:08 | 00:00:12 | CUSTOMER | Hi. I'd like to set up the Standard plan for myself, please.
+3 | 00:00:13 | 00:00:19 | R-05 | Sure. Can I take your full name and date of birth to get you a quote?
+4 | 00:00:21 | 00:00:23 | CUSTOMER | Mateo Whitaker, November 26, 1996.
+5 | 00:00:24 | 00:00:34 | R-05 | Thanks Mateo. Standard is $94 a month. There's no minimum term and no cancellation fee. If you want to leave, you just give us 30 days' notice.
+6 | 00:00:36 | 00:00:38 | CUSTOMER | And what about waiting periods?
+7 | 00:00:39 | 00:00:46 | R-05 | Dental has a 180-day waiting period and pre-existing conditions have 365 days. Everything else is covered from your start date.
+8 | 00:00:48 | 00:00:50 | CUSTOMER | That's fine. Let's set it up.
+9 | 00:00:51 | 00:00:53 | R-05 | Great, I'll take your payment details.
+10 | 00:00:55 | 00:00:56 | CUSTOMER | Here's my card.
+11 | 00:01:44 | 00:01:54 | R-05 | All done. Your documents are on their way by email today, and you've got 14 days from receiving them to change your mind for a full refund.
+12 | 00:01:56 | 00:01:57 | CUSTOMER | Thanks very much.
+13 | 00:01:58 | 00:02:00 | R-05 | You're welcome, Mateo. Bye now.
