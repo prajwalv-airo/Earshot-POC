@@ -1,0 +1,19 @@
+interaction_id: I-0083
+---
+1 | 00:00:00 | 00:00:05 | R-03 | Good afternoon, Cedarline, you've got Chloe. This call is recorded for quality and training.
+2 | 00:00:07 | 00:00:11 | CUSTOMER | Hi, I'm thinking about Platinum. I'd mainly want it for counselling.
+3 | 00:00:12 | 00:00:17 | R-03 | Okay, let's see if it fits. What's your full name and date of birth?
+4 | 00:00:19 | 00:00:21 | CUSTOMER | Lena Fairley, May 27, 1971.
+5 | 00:00:22 | 00:00:27 | R-03 | Thanks Lena. Platinum's 229 a month and you're in for a year minimum.
+6 | 00:00:29 | 00:00:31 | CUSTOMER | What if it doesn't work out?
+7 | 00:00:32 | 00:00:43 | R-03 | Walk away before the year's out and there's a 200 dollar charge, unless you do it in the first fortnight after you get your documents, in which case it's free.
+8 | 00:00:45 | 00:00:47 | CUSTOMER | And counselling, when could I start?
+9 | 00:00:48 | 00:00:57 | R-03 | Therapy like physio and counselling has a 30-day wait for new policies, so you could claim from a month after your start date.
+10 | 00:00:59 | 00:01:03 | CUSTOMER | That's fine, I wasn't going to start before January anyway.
+11 | 00:01:04 | 00:01:13 | R-03 | Then you're fine. Anything you already had before you join, we start paying for after 90 days. Everything else works from day one.
+12 | 00:01:15 | 00:01:16 | CUSTOMER | Okay. Let's go ahead.
+13 | 00:01:17 | 00:01:19 | R-03 | Brilliant. I'll take your card details.
+14 | 00:01:21 | 00:01:22 | CUSTOMER | Sure.
+15 | 00:02:00 | 00:02:09 | R-03 | You're all set. Documents arrive by email this afternoon. If you change your mind within two weeks of getting them, you get the lot refunded.
+16 | 00:02:11 | 00:02:12 | CUSTOMER | Thank you so much.
+17 | 00:02:13 | 00:02:15 | R-03 | No problem, Lena. Bye for now.

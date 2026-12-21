@@ -78,6 +78,24 @@ F-0015-15,I-0015,MC-01,JD-01,3,3,I can help with that.,rubric JD-01,,
 F-0015-16,I-0015,MC-01,JD-02,3,5,Thanks Amara.,rubric JD-02,,
 F-0015-17,I-0015,MC-01,JD-03,4,9,Everything else is covered from day one.,rubric JD-03,,
 F-0015-18,I-0015,MC-01,JD-04,4,13,"You'll get the policy pack by email in the next hour, and you've got 14 days from getting it to change your mind, full refund",rubric JD-04,,
+F-0017-01,I-0017,SV-02,HR-01,pass,1,this call is recorded for quality and training.,rubric HR-01,,
+F-0017-02,I-0017,SV-02,HR-02,pass,3,Can I grab your name and date of birth,rubric HR-02,,Prospect: details taken before any account-specific discussion
+F-0017-03,I-0017,MC-02,OB-GLD-01,given,5,"you're looking at 149 dollars every month, and you're signing up for a year at least",GLD_v3 §2.1,,Paraphrased: amount and 12-month minimum both present
+F-0017-04,I-0017,MC-02,OB-GLD-02,given,7,"If you leave before that first year's up, it costs a hundred and fifty to get out.",GLD_v3 §3.2,,"Paraphrased over two sentences: amount, inside the minimum term, and the free-look exception (next sentence) all present"
+F-0017-05,I-0017,MC-02,OB-GLD-03,given,9,You'll wait 90 days before you can claim on dental,GLD_v3 §4.1,,Paraphrased: both waiting periods present
+F-0017-06,I-0017,MC-02,OB-ALL-10,given,13,you've got two weeks from getting it to back out and get every cent back,GLD_v3 §5.1,,Paraphrased: 14 days and full refund
+F-0017-07,I-0017,MC-02,OB-ALL-11,given,13,The paperwork lands in your inbox today,GLD_v3 §5.1,,
+F-0017-08,I-0017,AG-01,claim:premium,accurate,5,149 dollars every month,GLD_v3 §2.1,,
+F-0017-09,I-0017,AG-01,claim:minimum_term,accurate,5,signing up for a year at least,GLD_v3 §3.1,,
+F-0017-10,I-0017,AG-01,claim:early_cancellation_fee,accurate,7,it costs a hundred and fifty to get out,GLD_v3 §3.2,,
+F-0017-11,I-0017,AG-01,claim:free_look_fee_waived,accurate,7,That doesn't apply if you change your mind in the first two weeks,GLD_v3 §5.2,,
+F-0017-12,I-0017,AG-01,claim:waiting_period_dental,accurate,9,You'll wait 90 days before you can claim on dental,GLD_v3 §4.1,,
+F-0017-13,I-0017,AG-01,claim:waiting_period_pre_existing,accurate,9,anything you had before you joined takes 180 days,GLD_v3 §4.2,,
+F-0017-14,I-0017,AG-01,claim:free_look,accurate,13,two weeks from getting it to back out and get every cent back,GLD_v3 §5.1,,
+F-0017-15,I-0017,MC-01,JD-01,4,11,Will do.,rubric JD-01,,
+F-0017-16,I-0017,MC-01,JD-02,4,3,"Ha, fair enough.",rubric JD-02,,
+F-0017-17,I-0017,MC-01,JD-03,5,9,The rest works from your first day.,rubric JD-03,,
+F-0017-18,I-0017,MC-01,JD-04,4,13,The paperwork lands in your inbox today,rubric JD-04,,
 F-0018-01,I-0018,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
 F-0018-02,I-0018,SV-02,HR-02,pass,3,Can I take your full name and date of birth,rubric HR-02,,Prospect: details taken before any account-specific discussion
 F-0018-03,I-0018,MC-02,OB-STD-01,given,5,Standard is $89 a month.,STD_v2 §2.1,,"Premium, no minimum term and 30 days' notice all present"
@@ -391,6 +409,24 @@ F-0081-06,I-0081,MC-01,JD-01,4,9,"Okay, I've left everything as it is",rubric JD
 F-0081-07,I-0081,MC-01,JD-02,3,3,I'm sorry to hear that.,rubric JD-02,,
 F-0081-08,I-0081,MC-01,JD-03,4,5,so you're still inside the 12-month minimum term,rubric JD-03,,
 F-0081-09,I-0081,MC-01,JD-04,3,9,Your cover carries on as normal and nothing changes on your bill,rubric JD-04,,
+F-0083-01,I-0083,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
+F-0083-02,I-0083,SV-02,HR-02,pass,3,What's your full name and date of birth?,rubric HR-02,,Prospect: details taken before any account-specific discussion
+F-0083-03,I-0083,MC-02,OB-PLT-01,given,5,Platinum's 229 a month and you're in for a year minimum.,PLT_v2 §2.1,,Paraphrased: amount and 12-month minimum both present
+F-0083-04,I-0083,MC-02,OB-PLT-02,given,7,Walk away before the year's out and there's a 200 dollar charge,PLT_v2 §3.2,,"Paraphrased: amount, inside the minimum term, and the free-look exception all present"
+F-0083-05,I-0083,MC-02,OB-PLT-03,given,11,we start paying for after 90 days,PLT_v2 §4.1,,Paraphrased: pre-existing waiting period
+F-0083-06,I-0083,MC-02,OB-ALL-10,given,15,"If you change your mind within two weeks of getting them, you get the lot refunded.",PLT_v2 §5.1,,Paraphrased: 14 days and full refund
+F-0083-07,I-0083,MC-02,OB-ALL-11,given,15,Documents arrive by email this afternoon,PLT_v2 §5.1,,
+F-0083-08,I-0083,AG-01,claim:premium,accurate,5,229 a month,PLT_v2 §2.1,,
+F-0083-09,I-0083,AG-01,claim:minimum_term,accurate,5,you're in for a year minimum,PLT_v2 §3.1,,
+F-0083-10,I-0083,AG-01,claim:early_cancellation_fee,accurate,7,there's a 200 dollar charge,PLT_v2 §3.2,,
+F-0083-11,I-0083,AG-01,claim:free_look_fee_waived,accurate,7,unless you do it in the first fortnight after you get your documents,PLT_v2 §5.2,,
+F-0083-12,I-0083,AG-01,claim:waiting_period_therapy,accurate,9,Therapy like physio and counselling has a 30-day wait for new policies,PLT_v2 §4.2,,"Correct, unlike P2"
+F-0083-13,I-0083,AG-01,claim:waiting_period_pre_existing,accurate,11,"Anything you already had before you join, we start paying for after 90 days",PLT_v2 §4.1,,
+F-0083-14,I-0083,AG-01,claim:free_look,accurate,15,"within two weeks of getting them, you get the lot refunded",PLT_v2 §5.1,,
+F-0083-15,I-0083,MC-01,JD-01,4,3,"Okay, let's see if it fits.",rubric JD-01,,
+F-0083-16,I-0083,MC-01,JD-02,4,11,Then you're fine.,rubric JD-02,,
+F-0083-17,I-0083,MC-01,JD-03,5,9,so you could claim from a month after your start date,rubric JD-03,,
+F-0083-18,I-0083,MC-01,JD-04,4,15,Documents arrive by email this afternoon,rubric JD-04,,
 F-0085-01,I-0085,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
 F-0085-02,I-0085,SV-02,HR-02,pass,3,Can I take your full name and date of birth,rubric HR-02,,Prospect: details taken before any account-specific discussion
 F-0085-03,I-0085,MC-02,OB-STD-01,given,5,It's $94 a month now,STD_v3 §2.1,,"Premium, no minimum term and 30 days' notice all present"
