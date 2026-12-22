@@ -1,15 +1,20 @@
-# Earshot — Solution architecture (v0.3, solution design and WBS)
+# Earshot — Solution architecture (v0.4, services built)
 
-2026-12-22 · UC13 · spec of record. Supersedes v0.2 (2026-12-22). Derived from BRD v1.0, one-pager
+2026-12-22 · UC13 · spec of record. Supersedes v0.3 (2026-12-22). Derived from BRD v1.0, one-pager
 v1.0, solution design v1.0 and WBS v1.0.
 
-**What changed:** v0.3 takes in the solution design and the WBS, and records the decisions made on
-22 Dec. This doc is now the spec of record, and the solution design (itself a "draft for technical
-review") is one of its sources (OQ-21). New: a plain-code LangGraph Supervisor and gates that pause
+**What changed:** v0.4 records SV-01 to SV-07 as built and tested, and the four answers that came
+out of building them: scoring follows `rubric.yaml` (OQ-23), a contact that owes no disclosure is
+scored rather than routed (OQ-37), the hard-rule wording is accepted (OQ-38), and clusters may
+regroup from one daily run to the next (OQ-39). See §4, §5, §7 and §10.
+
+v0.3 took in the solution design and the WBS, and recorded the decisions made on
+22 Dec. This doc is the spec of record, and the solution design (itself a "draft for technical
+review") is one of its sources (OQ-21). It added a plain-code LangGraph Supervisor and gates that pause
 and resume (§2, §3, §6), daily coaching packets (§7), one error format and the WBS page mapping (§8),
 Azure hosting (§2), and WBS IDs with a list of dropped tasks (§10). Where we differ from the design
 or the WBS, the row says so and Shubham has still to agree it (OQ-21). Answers and open items are in
-[open-questions.md](open-questions.md); OQ-25 to OQ-36 are new. Where the code differs from this
+[open-questions.md](open-questions.md); OQ-37 to OQ-39 are new. Where the code differs from this
 doc, that is a gap listed in §11, not spec.
 
 ## 1. BRD flow (source of truth)
@@ -112,7 +117,7 @@ flowchart TD
   end
   CF -->|"stands, or no complaint"| AG02
   AG02 --> SV03["SV-03 obligations"]
-  SV03 --> MX{"Matrix row found?"}
+  SV03 --> MX{"Covered by the obligation matrix?"}
   MX -->|no| QA
   MX -->|yes| MC02["MC-02 disclosures"]
   subgraph AG01["AG-01 claims accuracy · interaction review"]
@@ -182,7 +187,7 @@ clock and no model. SV-04 judges windows as of `EVALUATION_DATE`, never today.
 |---|---|---|---|---|---|
 | SV-01 | Code | Loads transcripts and metadata; routes an unscorable interaction (FR-003, FR-004) | Transcript files, `interactions.csv` | Normalised interaction records, or a routed interaction | A1 |
 | SV-02 | Code | Recording notice, identity check, hold announced, hold limit, silence limit | Transcript turns, `rubric.yaml` | Rule results per interaction | A2 |
-| SV-03 | Code | Looks up the obligations for product, channel, type, complaint flag and vulnerability status (BR-003) | Interaction record, flags, `obligation_matrix.csv` | Obligation list, or routed when no row matches | A5 |
+| SV-03 | Code | Looks up the obligations for product, channel, type, complaint flag and vulnerability status (BR-003) | Interaction record, flags, `obligation_matrix.csv` | Obligation list; nothing owed; or routed when the matrix does not cover the contact (OQ-37) | A5 |
 | SV-04 | Code | Matches each complaint to the case log; tests the logging and acknowledgement windows | Complaint flags, `case_log.csv`, `holidays.csv`, parameters | Complaint handling result per complaint | A8 |
 | SV-05 | Code | Applies rubric weights and auto-fail; keeps quality and compliance apart; keeps the original of every override | Rule results, obligation results, claim verdicts, complaint results, MC-01 scores | Quality score, compliance result, status | A10 |
 | SV-06 | Code | Groups findings and applies the cluster threshold | Findings with rep, queue, product, script, shift and date | Cluster list | B1 |
@@ -193,8 +198,10 @@ clock and no model. SV-04 judges windows as of `EVALUATION_DATE`, never today.
 | MC-04 | Model call | Writes coaching notes around locked findings and cannot change them | Locked findings, evidence, cluster causes | Draft packet text, up to three practice points | B4, run daily after C1 (OQ-01) |
 
 Code is in `backend/app/services/`, `backend/app/graphs/model_calls/`, `backend/app/graphs/agents/`
-and `backend/app/tools/`. Today the services, model calls and agents are docstrings only; the
-built tool is `terms_in_force`.
+and `backend/app/tools/`. The seven services are built and match the answer key for all 112
+interactions, with the model-call and agent answers taken from the key until those exist. Model calls
+and agents are docstrings only, and the built tool is `terms_in_force`. Config and documents are read
+through `tools/readers.py`, which stops with an error on config it cannot read.
 
 ### Why agents pass the bar
 
@@ -220,20 +227,20 @@ MC-01 to MC-04 and SV-01 to SV-07 never choose what to read, so they are not age
 
 | Rule | Guard | Test |
 |---|---|---|
-| A compliance failure never passes: any failure, partial disclosures included, fails the interaction whatever the quality score (BR-001, BR-002, FR-029, FR-030) | SV-05 computes the compliance result apart from the quality score (`services/sv05_scoring.py`) | none yet (acceptance check: BRD 16, a failed interaction with a high score) |
-| An interaction with no obligation-matrix row is never passed (BR-003) | SV-03 returns "routed" when no row matches (`services/sv03_obligations.py`) | none yet |
+| A compliance failure never passes: any failure, partial disclosures included, fails the interaction whatever the quality score (BR-001, BR-002, FR-029, FR-030) | SV-05 computes the compliance result apart from the quality score (`services/sv05_scoring.py`) | `backend/tests/test_services.py` (acceptance check: BRD 16, a failed interaction with a high score) |
+| An interaction the obligation matrix does not cover is never passed (BR-003, OQ-37) | SV-03 returns `no_row` for a product the matrix does not know, or a sale with no row of its own, and SV-05 refuses to score it (`services/sv03_obligations.py`) | `backend/tests/test_services.py` |
 | A model never picks the terms version (BR-004) | `terms_in_force` takes the interaction date, filled in by code; a new version applies from the start of its effective day (`tools/terms.py`) | `backend/tests/test_terms.py` |
-| Unverifiable is never accurate and creates no exception (BR-005, FR-017) | Server re-check on AG-01's submit: no clause cited means unverifiable; SV-07 skips it | none yet |
-| Not assessed is never passed: a capability or agent that fails, or hits its step limit, marks its findings not assessed (NFR-011, NFR-006) | Step limit and failure path around each agent; SV-05 keeps "not assessed" as its own status | none yet (acceptance check: BRD 16, disable each agent) |
+| Unverifiable is never accurate and creates no exception (BR-005, FR-017) | Server re-check on AG-01's submit: no clause cited means unverifiable; SV-05 sends it for review and SV-07 skips it | `backend/tests/test_services_answer_key.py` for SV-05 and SV-07; none yet for AG-01 |
+| Not assessed is never passed: a capability or agent that fails, or hits its step limit, marks its findings not assessed (NFR-011, NFR-006) | Step limit and failure path around each agent; SV-05 keeps "not assessed" as its own status | `backend/tests/test_services.py` for SV-05; none yet for the agents (acceptance check: BRD 16, disable each agent) |
 | Numbers never come from a model (NFR-001) | Code computes scores, windows, severities and cluster membership; MC-04 writes prose around locked findings | none yet |
-| Every finding traces to a transcript span or source clause, and every quote appears in the turn it cites (NFR-003, FR-011, FR-015) | Code checks each quote against the cited turn before accepting an output (`graphs/model_calls/__init__.py`) | none yet |
+| Every finding traces to a transcript span or source clause, and every quote appears in the turn it cites (NFR-003, FR-011, FR-015) | Code checks each quote against the cited turn before accepting an output (`graphs/model_calls/__init__.py`), and SV-07 checks again before drafting an exception | `backend/tests/test_services.py` for SV-07; none yet for model outputs |
 | An agent cites only what its own tools fetched in that run, and every retrieval is logged in order (NFR-005, FR-018, FR-023) | Framework check of citations against the run's retrieval log | none yet |
-| A low-confidence complaint records no breach before a person reviews it (BR-009, FR-006) | SV-04 holds detections below COMPLAINT_CONFIDENCE until the QA analyst confirms | none yet |
-| No exception is confirmed, dismissed or escalated without the compliance officer and a reason (OBJ-06, FR-041, FR-042, OQ-22) | The decision endpoint re-checks role and reason on the server | none yet (acceptance check: BRD 16, exception log gate) |
+| A low-confidence complaint records no breach before a person reviews it (BR-009, FR-006) | SV-04 holds detections below COMPLAINT_CONFIDENCE until the QA analyst confirms | `backend/tests/test_services.py` |
+| No exception is confirmed, dismissed or escalated without the compliance officer and a reason (OBJ-06, FR-041, FR-042, OQ-22) | SV-07 refuses a decision without the role and a reason; the decision endpoint re-checks both on the server | `backend/tests/test_services.py` for SV-07; none yet for the endpoint (acceptance check: BRD 16, exception log gate) |
 | No packet is released without team leader approval and a reason (FR-048, OQ-22) | The release endpoint refuses an unapproved packet | none yet (acceptance check: BRD 16, coaching gate) |
 | Findings, spans and sources in a packet cannot be edited, only the draft text (FR-045, FR-047) | The edit endpoint accepts the text field only | none yet (acceptance check: BRD 16, coaching gate) |
-| Confirmed exceptions and released packets are frozen; a re-run adds a new draft beside them (BR-016, FR-043) | Database constraint, and SV-07 never updates a confirmed row | none yet (acceptance check: BRD 16, re-run phase A) |
-| An override never replaces the original score or changes the compliance result (FR-031, FR-032, BR-001) | SV-05 stores the original, the new value and the reason, and computes compliance apart from the score | none yet (acceptance check: BRD 16, QA override) |
+| Confirmed exceptions and released packets are frozen; a re-run adds a new draft beside them (BR-016, FR-043) | Database constraint, and SV-07 never updates a confirmed row | `backend/tests/test_services.py` for exceptions in SV-07; none yet for the database or packets (acceptance check: BRD 16, re-run phase A) |
+| An override never replaces the original score or changes the compliance result (FR-031, FR-032, BR-001) | SV-05 stores the original, the new value and the reason, and computes compliance apart from the score | `backend/tests/test_services.py` (acceptance check: BRD 16, QA override) |
 | A cause dated after the first finding is rejected (BR-013, FR-036) | Code check after AG-03 submits | none yet |
 | An approval is never bypassed through the API, a tool or the graph, or made in the wrong role (OBJ-06) | The decision endpoint checks the selected role, and it is the only way to resume a paused item. With no login the role is chosen, not proven (OQ-27) | none yet (WBS 11.6) |
 | Text in a transcript or document is never followed as an instruction | Transcripts and documents are passed as untrusted evidence, tool inputs are validated, and each agent has only its own tools | none yet (WBS 11.4) |
@@ -248,7 +255,7 @@ decisions need a reason is settled in OQ-22.
 
 | Gate | When | Checker | Reason required |
 |---|---|---|---|
-| A11 routed interaction | Transcript quality below 0.70 (FR-003), no product code (FR-004), no matrix row (BR-003), or an unverifiable claim (BR-005) | QA analyst | Always: to enter a score, or to exclude the interaction (BRD 6.2 A11) |
+| A11 routed interaction | Transcript quality below 0.70 (FR-003), no product code (FR-004), not covered by the obligation matrix (BR-003, OQ-37), or an unverifiable claim (BR-005) | QA analyst | Always: to enter a score, or to exclude the interaction (BRD 6.2 A11) |
 | A11 low-confidence complaint | MC-03 confidence below COMPLAINT_CONFIDENCE (FR-006, BR-009) | QA analyst | Optional |
 | C1 exception | SV-07 has drafted the exception | Compliance officer | Always: confirm, dismiss (FR-042) or escalate. An escalated exception stays open, out of coaching packets, and can later be confirmed or dismissed |
 | C1 severity | Any exception whose severity the officer disputes | Compliance officer | Always (BRD 5) |
@@ -259,17 +266,17 @@ decisions need a reason is settled in OQ-22.
 
 | Calculation | Formula | Source |
 |---|---|---|
-| Quality score | Weighted sum of item scores, normalised to 0 to 100. Hard items carry 40 points and judgement items 60. Pass mark 70. A hard item earns its full weight on a pass and 0 on a fail; a judgement item earns weight × score / 5 | FR-028, `rubric.yaml`; **[to confirm]** OQ-23 |
-| Hard rules (SV-02) | HR-01 recording notice in the first 30 s of a call, or the first rep message of a chat. HR-02 identity check before account detail. HR-03 each hold announced within 15 s before it. HR-04 no hold over 120 s. HR-05 no gap over 45 s between turns outside a hold (calls only). A value at the limit passes | `rubric.yaml` |
+| Quality score | Weighted sum of item scores, normalised to 0 to 100. Hard items carry 40 points and judgement items 60. Pass mark 70. A hard item earns its full weight on a pass and 0 on a fail; a judgement item earns weight × (score − 1) / 4, so 1 earns nothing and 5 earns the full weight. A check that does not apply earns its full weight. No score is given unless every item was assessed | FR-028, `rubric.yaml`, OQ-23 |
+| Hard rules (SV-02) | HR-01 recording notice in the first 30 s of a call, or the first rep message of a chat. HR-02 identity check before account detail. HR-03 each hold announced within 15 s before it. HR-04 no hold over 120 s. HR-05 no gap over 45 s between turns outside a hold (calls only). A value at the limit passes. The phrases that count as account detail or a hold announcement are in `services/sv02_hard_rules.py` | `rubric.yaml`, OQ-38 |
 | Auto-fail | HR-01 and HR-02 fail the interaction. No failed hard rule creates an exception | `rubric.yaml`, BR-014, OQ-06 |
 | Compliance result | Fail if any compliance failure exists (missing or partial disclosure, inaccurate claim, treatment failure, complaint breach). Not assessed if a check did not run. Otherwise pass. Shown beside the quality score, never merged | BR-001, BR-002, FR-029, FR-030, NFR-011 |
-| Routing | A call with quality below 0.70 is unscorable; exactly 0.70 is scored. A blank product code is routed | BR-011, FR-003, FR-004, `parameters.yaml` |
+| Routing | A call with quality below 0.70 is unscorable; exactly 0.70 is scored. A blank product code is routed, and so is a product the obligation matrix does not know or a sale with no row of its own. A contact the matrix covers but asks nothing of, such as servicing, is scored | BR-011, BR-003, FR-003, FR-004, `parameters.yaml`, OQ-37 |
 | Complaint detection | At or above 0.75 the detection stands. Below it, a person reviews before any breach | BR-009, `parameters.yaml` |
 | Complaint windows | Logged within LOG_WINDOW (2 business days from the contact); acknowledged within ACK_WINDOW (3 business days from logging). Business days use `holidays.csv` and America/Chicago. The last day of a window is compliant; one day later is a breach. Judged as of EVALUATION_DATE (2026-11-23): a window still open then is not_yet_due. With FIRST_CONTACT_EXEMPT on, a complaint resolved on the contact needs a case entry but no acknowledgement | BR-006, BR-007, BR-008, FR-025, FR-026, `parameters.yaml`; **[to confirm]** OQ-03 |
 | Terms in force | The version whose effective start is on or before the interaction date and whose end is on or after it (no end means open). None in force means every claim on that product is unverifiable | BR-004, BRD 13.3, `tools/terms.py` |
 | Marker in force | An active marker applies even with no cues. An expired marker does not; cues in the call still count | BR-010; **[to confirm]** OQ-24 |
 | Contact history | Contacts in the 90 days before the interaction (HISTORY_WINDOW) | FR-021, `parameters.yaml`; **[to confirm]** OQ-24 |
-| Clusters | Findings of one failure type, grouped by rep, queue, product, script or shift, within CLUSTER_WINDOW (5 calendar days). A group of CLUSTER_MIN (5) or more is a cluster; exactly 5 forms one | BR-012, FR-033, FR-034, `parameters.yaml`, OQ-07 |
+| Clusters | Findings of one failure type, grouped by rep, queue, product, script or shift, within CLUSTER_WINDOW (5 calendar days). A group of CLUSTER_MIN (5) or more interactions is a cluster; exactly 5 forms one. Interactions are counted, not findings, so one bad call is not a pattern. A failure joins one cluster only: the grouping least likely to hold that many failures by chance (hypergeometric tail) is taken first, its members are removed, and the rest are tried again. Rebuilt daily, so an early cluster can regroup as data arrives | BR-012, FR-033, FR-034, `parameters.yaml`, OQ-07, OQ-39 |
 | Cause attribution | A change dated on or before the day of the first finding may be attributed; a later change may not | BR-013, FR-036 |
 | Coaching trigger | Checked daily. A finding is unused until it is in a packet. A rep gets a packet for any unused confirmed exception, or for COACH_MIN (3) or more unused findings; exactly 3 triggers one. Confirmed exceptions and low judgement scores count. In practice the 3 matters only for a rep with no confirmed exception. Unused findings carry over to the next day, and a finding goes into one packet only. A draft still waiting for approval is left alone and new findings make a second one | BR-015, `parameters.yaml`, OQ-32 |
 | Low judgement score | A judgement item scored 2 or less (of 5) is a finding | LOW_ITEM_SCORE in `parameters.yaml`; **[to confirm]** OQ-05 |
@@ -294,7 +301,8 @@ need a QA practitioner's review (BRD 15): **[to confirm]** `rubric-review`.
 
 **Persistence.** Inputs are read-only files under `data/mock-data/`. Run state lives in PostgreSQL
 (local Docker, `docker-compose.postgres.yml`) through plain SQL migrations; `backend/app/db/migrations/`
-is empty today, and SV-07 needs the database. The hosted copy uses a separate Earshot database on the
+is empty today. Until the database exists SV-07 keeps the exception log in memory, so a restart
+loses it. The hosted copy uses a separate Earshot database on the
 shared PostgreSQL server (OQ-33). LangGraph's checkpoints are kept in the same database, and a reset
 (NFR-008) clears them too. Pinned agent and model-call outputs are files in
 `data/replay/`. Exceptions, packets, overrides, retrieval trails and audit events must persist (BR-016,
@@ -389,12 +397,12 @@ Langfuse (OQ-33); rejecting or sending back a packet (OQ-28).
 | Work | Covers | WBS | State today |
 |---|---|---|---|
 | Setup and design | Repo, local setup, shared resources, conventions, detailed specifications | 01.2 to 01.5, 02.2 to 02.8 | Partly done: repo, CI and this doc |
-| Mock data | The batch, the answer key, the validator | 03.2 to 03.14 | In progress (mock-data README) |
+| Mock data | The batch, the answer key, the validator | 03.2 to 03.14 | `validate.py --strict` passes; not loaded into PostgreSQL (03.14) |
 | Backend shell | FastAPI app, settings, lazy model client, health route, CI | 05.2 | Partly built: no readiness check, structured logs or error envelope |
-| Schemas and contract | Typed models for API and agent results | 05.7 | Not built |
+| Schemas and contract | Typed models for API and agent results | 05.7 | Result models built (`backend/app/schemas/`); API contract not |
 | Replay layer | Pinned outputs, keys, record and replay modes (NFR-002) | None (OQ-35); 14.4 covers reset and replay | Not built |
 | Database | Migrations, exception log, audit events, checkpoints, frozen records (BR-016, NFR-007) | 05.8, 06.2 to 06.5 | Not built |
-| Services | SV-01 to SV-07 | 07.2 to 07.15 | Docstrings only |
+| Services | SV-01 to SV-07 | 07.2 to 07.15 | Built and tested, code review pending. The exception log is in memory, and audit records wait for the database |
 | Agent tools | Terms, customer context, policy and history tools; one tool set per agent | 07.16 to 07.20 | `terms_in_force` built |
 | Agents | AG-01 to AG-03, retrieval trails, disable switch (NFR-005, NFR-006) | 08.2 to 08.10 | Docstrings only |
 | Model calls | MC-01 to MC-04 | 08.11 to 08.14 | Docstrings only |
@@ -403,7 +411,7 @@ Langfuse (OQ-33); rejecting or sending back a packet (OQ-28).
 | Frontend | Five screens (FR-049 to FR-053); calculated values look different from generated text (NFR-004) | 10.2, 10.4 to 10.13 | Placeholders |
 | Controls | Role, prompt, output, gate and data protection checks (§5) | 11.3 to 11.7 | Not built |
 | Audit and monitoring | Business audit records; health, error and cost monitoring | 12.3, 12.4 | Not built |
-| Testing | Unit, tool, agent, graph, end-to-end and acceptance tests | 13.2 to 13.10 | `terms_in_force`, health, mock data and answer-key tests only |
+| Testing | Unit, tool, agent, graph, end-to-end and acceptance tests | 13.2 to 13.10 | Services, result models, `terms_in_force`, health, mock data and answer-key tests only |
 | Azure and deployment | Resources, database, model deployments, hosting, pipeline, Dockerfile, runbook | 04.2, 04.3, 04.5 to 04.8, 04.10, 04.11, 14.2, 14.3 | Not built |
 | Demo and sign-off | Demo data, script, walkthrough, feedback | 14.4, 14.5, 15.2 to 15.4, 16.2 to 16.5 | Not started |
 
@@ -412,7 +420,8 @@ Langfuse (OQ-33); rejecting or sending back a packet (OQ-28).
 
 **WBS tasks changed:** 03.5 and 13.7 (112 interactions); 10.2 (Vite); 02.7, 10.4 to 10.12 and 13.10
 (five screens); 09.6 and 10.12 (no reject or send back); 03.10, 03.14, 07.16, 07.18 and 07.19 (files from
-the repo, not Blob); 07.4 (no severity on a hard check); 07.17 (AG-01 reads the account record too).
+the repo, not Blob); 07.4 (no severity on a hard check); 07.6 (severity is set by failure type in SV-07, not
+on the obligation); 07.17 (AG-01 reads the account record too).
 
 The WBS gives no estimates, unit, owners or dates, so no total against capacity can be given:
 **[to confirm]** `WBS`.
@@ -432,14 +441,15 @@ The WBS gives no estimates, unit, owners or dates, so no total against capacity 
 - [ ] OQ-36: what picks up decisions made after the last daily run — dev team
 - [ ] OQ-13: parameter values, mainly LOG_WINDOW, ACK_WINDOW and CLUSTER_MIN — PM
 - [ ] `WBS`: estimates, unit, owners, dates and capacity — PM
-- [ ] `rubric-review`: rubric items and weights reviewed by a QA practitioner — QA practitioner
+- [ ] `rubric-review`: rubric items, weights and the hard-rule phrases (OQ-38) reviewed by a QA practitioner — QA practitioner
 - [ ] `matrix-review`: obligation matrix and treatment policy reviewed for conduct risk — conduct risk reviewer
-- [ ] OQ-23: how an item score becomes points in the quality score — dev team
 - [ ] OQ-24: the marker expiry day and the ends of HISTORY_WINDOW and CLUSTER_WINDOW — dev team
 - [ ] `api-contract`: paths and payloads of the gate and demo-control endpoints — dev team
 - [ ] `error-envelope`: the shape of the one error format — dev team
 - [ ] `db-schema`: which entities persist, and the table design — dev team
 - [ ] Gap: replay layer with live, record and replay modes, keys that include the tool set, and recordings committed — dev team
+- [ ] Gap: the repository is public; move it to the private organisation repository — dev team
+- [ ] Gap: PostgreSQL store for the exception log, replacing the in-memory one in `services/sv07_exception_log.py` — dev team
 - [ ] Gap: migrations with `audit_events`, checkpoints and frozen-record constraints (BR-016) — dev team
 - [ ] Gap: `graphs/workflow.py` still describes post-run gates in its docstring (OQ-18) — dev team
 - [ ] Gap: decision endpoints with server re-checks and reasons (A11, C1, C2, C3) — dev team
@@ -447,7 +457,6 @@ The WBS gives no estimates, unit, owners or dates, so no total against capacity 
 - [ ] Gap: an answer-key test over tool outputs and prompts, not only the source — dev team
 - [ ] Gap: NFR-004, NFR-006, NFR-008, NFR-009 and FR-053 have no code yet — dev team
 - [ ] Gap: Dockerfile and a seed or reset script — dev team
-- [ ] Gap: write the remaining mock transcripts until `validate.py --strict` passes — dev team
 
 Smaller items are in the appendix and in [open-questions.md](open-questions.md).
 
