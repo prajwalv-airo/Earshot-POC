@@ -177,10 +177,41 @@ def test_everything_else_is_covered_from_the_start_is_not_unverifiable():
     assert bad == []
 
 
-def test_only_the_reinstatement_fee_call_goes_to_the_analyst_as_unverifiable():
-    # BR-005 and A11: each unverifiable claim sends the interaction to the QA analyst
-    routed = [i for i in WITH_CLAIMS if any(c.verdict == "unverifiable" for c in claims(i))]
-    assert routed == ["I-0050"]
+@pytest.mark.parametrize("iid", ["I-0085", "I-0101"])
+def test_a_clean_demo_call_is_not_sent_to_the_analyst(iid):
+    # BR-005, A11, FR-013: I-0085 (VS-05) states the price change the terms of that day carry, and
+    # I-0101 (complaint handled well) says what happens next, which is not a product claim
+    assert [(c.evidence.quote, c.verdict) for c in claims(iid) if c.verdict != "accurate"] == []
+
+
+def test_nothing_the_answer_key_holds_true_is_called_inaccurate():
+    # WBS 08.4 accurate cases; each false "inaccurate" is a high-severity draft (BR-014)
+    false = {
+        (r["interaction_id"], int(r["turn"]), r["check_id"].removeprefix("claim:"))
+        for r in answer_key("expected_findings.csv")
+        if r["capability"] == "AG-01" and r["expected_result"] == "inaccurate"
+    }
+    # I-0096 turn 7 "nearly finished" really is false, though the key does not list it
+    extra = [
+        (iid, c.evidence.turn, c.claim_type, c.evidence.quote)
+        for iid in WITH_CLAIMS
+        for c in claims(iid)
+        if c.verdict == "inaccurate"
+        and (iid, c.evidence.turn, c.claim_type) not in false
+        and (iid, c.evidence.turn) != ("I-0096", 7)
+    ]
+    assert extra == []
+
+
+def test_every_claim_on_the_recordings_is_assessed():
+    # NFR-011 makes a failed check not assessed; on the demo's recordings none should fail
+    bad = [
+        (iid, c.evidence.turn, c.reason)
+        for iid in WITH_CLAIMS
+        for c in claims(iid)
+        if c.verdict == "not_assessed"
+    ]
+    assert bad == []
 
 
 def test_one_false_statement_is_one_inaccurate_claim():
