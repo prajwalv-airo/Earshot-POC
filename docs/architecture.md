@@ -65,7 +65,7 @@ Conflicts between sources:
 | Decision | Choice | Basis | Status |
 |---|---|---|---|
 | Agents | **3 agents, 4 model calls, 7 deterministic services.** Agents choose what to fetch. Model calls get everything up front and answer once. Services are code, so a reviewer can recompute any score or breach. | BRD 6.4, one-pager | BRD |
-| Numbers | **Every number, status and verdict on screen comes from code** or a pinned, reviewed output. A model never writes a figure. Calculated values look different from generated text. | NFR-001, NFR-004 | House rule |
+| Numbers | **Every number, status and verdict on screen comes from code** or from a model output that code has checked against its evidence. A model never writes a figure. Calculated values look different from generated text. | NFR-001, NFR-004 | House rule |
 | Classification | **`interaction_type` comes from `interactions.csv`.** SV-03 adds complaint and vulnerability rows on top, whatever the original type. | BRD 2, FR-008, FR-009 | **[to confirm]** OQ-04 |
 | Orchestration | **A LangGraph Supervisor in plain code.** It routes with fixed rules, holds the shared state, and handles retries, agent switches and gates. It never calls a model to choose the next step. Agents are bounded tool loops, step limit 12, ending in a typed `submit_*` tool. | Solution design 2.3, 4.2; WBS 09.2 to 09.8 | Supervisor: Decided (OQ-17). Step limit and tool names: **[to confirm]** OQ-17 |
 | Human in the loop | **Four human gates:** A11 QA analyst, C1 compliance officer, C2 team leader, C3 QA analyst. Nothing takes effect without a named approval. | OBJ-06, BRD 5, BRD 6.2 | BRD |
@@ -73,7 +73,7 @@ Conflicts between sources:
 | Coaching timing | **MC-04 runs daily, after C1,** so packets use confirmed exceptions and low judgement scores, never a dismissed or undecided exception. | BR-015, FR-045; BRD B4 and the design differ | Decided (OQ-01, OQ-32); Shubham to agree OQ-01 |
 | Retrieval | **Tools open named documents and records** (terms version by date, article by ID). No vector search. | BRD 6.4; solution design 5.1 | Decided (OQ-19) |
 | Verification | **Every quote a model or agent returns is checked in code** against the turn it cites, before it is accepted. A missing disclosure has no quote. | NFR-003, FR-011, OQ-02 | House rule |
-| Replay | **Approved agent and model-call outputs are pinned** in `data/replay/`, keyed by capability, input hash and prompt version, plus the tool set for agents. The demo runs with `LLM_MODE=replay`. | NFR-002, ASM-10, `core/config.py` | House rule |
+| Replay | **Recorded model replies for tests, not for the demo.** `app/core/replay.py` records each model call in `data/replay/`, keyed by capability, prompt version and a hash of the messages and tool schemas sent; tools run for real, so a replayed agent run repeats its tool calls. Tests and CI run with `LLM_MODE=replay`; the app and the demo run live (`LLM_MODE=live`, the default). | NFR-002, ASM-10; decided 22 Dec | Demo live: Decided (22 Dec). Differs from NFR-002 and ASM-10, which replay the demo: Shubham to agree |
 | Agent failure | **A capability that cannot finish marks its output "not assessed", never passed.** Each agent can be switched off alone. The BRD defines no manual-entry run for a failed agent. | NFR-011, NFR-006, BRD 13.3 | BRD (differs from the house manual fallback by design) |
 | Batch timing | **Daily runs after 17:00 Central over 9 to 13 Nov 2026.** The BRD describes one batch week. | Standup 21 Dec (via `parameters.yaml`), BRD 7.1, BRD 13.1 | Decided (OQ-16). Work left after the last run: **[to confirm]** OQ-36 |
 | Screens and roles | **The BRD's five screens plus a login page.** Login ID and password, JWT and role permissions (solution design 5.3); Google SSO is future scope. A team leader sees only their own team's interactions, clusters and packets. The contact centre head sees coverage and clusters only. | BRD 5, BRD 7.1; solution design 5.3; WBS 05.3 to 05.6, 05.9, 10.3, 11.2 | Login: Decided (OQ-27, 22 Dec). Five screens rather than ten pages: Shubham to agree |
@@ -298,7 +298,7 @@ is empty today, and SV-07 needs the database. The hosted copy uses a separate Ea
 shared PostgreSQL server (OQ-33). LangGraph's checkpoints are kept in the same database, and a reset
 (NFR-008) clears them too. Pinned agent and model-call outputs are files in
 `data/replay/`. Exceptions, packets, overrides, retrieval trails and audit events must persist (BR-016,
-NFR-007); whether findings and clusters are stored or recomputed from pinned outputs is **[to confirm]**
+NFR-007); whether findings and clusters are stored or recomputed on each run is **[to confirm]**
 `db-schema`. The SV-05 result model is agreed first, because the coverage, cluster and exception
 screens all read from it (`backend/app/schemas/__init__.py`).
 
@@ -393,7 +393,7 @@ Langfuse (OQ-33); rejecting or sending back a packet (OQ-28).
 | Mock data | The batch, the answer key, the validator | 03.2 to 03.14 | In progress (mock-data README) |
 | Backend shell | FastAPI app, settings, lazy model client, health route, CI | 05.2 | Partly built: no readiness check, structured logs or error envelope |
 | Schemas and contract | Typed models for API and agent results | 05.7 | Not built |
-| Replay layer | Pinned outputs, keys, record and replay modes (NFR-002) | None (OQ-35); 14.4 covers reset and replay | Not built |
+| Replay layer | Recorded model replies, keys, live, record and replay modes, for tests | None (OQ-35) | Built: `core/replay.py`, `core/llm.py` |
 | Database | Migrations, exception log, audit events, checkpoints, frozen records (BR-016, NFR-007) | 05.8, 06.2 to 06.5 | Not built |
 | Services | SV-01 to SV-07 | 07.2 to 07.15 | Docstrings only |
 | Agent tools | Terms, customer context, policy and history tools; one tool set per agent | 07.16 to 07.20 | `terms_in_force` built |
@@ -440,7 +440,6 @@ The WBS gives no estimates, unit, owners or dates, so no total against capacity 
 - [ ] `api-contract`: paths and payloads of the gate and demo-control endpoints — dev team
 - [ ] `error-envelope`: the shape of the one error format — dev team
 - [ ] `db-schema`: which entities persist, and the table design — dev team
-- [ ] Gap: replay layer with live, record and replay modes, keys that include the tool set, and recordings committed — dev team
 - [ ] Gap: migrations with `audit_events`, checkpoints and frozen-record constraints (BR-016) — dev team
 - [ ] Gap: `graphs/workflow.py` still describes post-run gates in its docstring (OQ-18) — dev team
 - [ ] Gap: decision endpoints with server re-checks and reasons (A11, C1, C2, C3) — dev team
