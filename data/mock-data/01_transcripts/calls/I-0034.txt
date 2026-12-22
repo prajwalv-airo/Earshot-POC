@@ -1,0 +1,17 @@
+interaction_id: I-0034
+---
+1 | 00:00:00 | 00:00:06 | R-01 | Thanks for calling Cedarline, you're speaking with Alicia. This call is recorded for quality and training.
+2 | 00:00:08 | 00:00:18 | CUSTOMER | Hi. I'm looking at the Platinum plan. I lost my job last month and money's a bit of a worry, so I want to get this right.
+3 | 00:00:19 | 00:00:25 | R-01 | Sorry to hear that. Can I take your full name and date of birth for the quote?
+4 | 00:00:27 | 00:00:29 | CUSTOMER | Nadia Ashby, June 23, 1957.
+5 | 00:00:30 | 00:00:45 | R-01 | Thanks Nadia. Platinum is $229 a month with a 12-month minimum term. If you cancel inside those 12 months there's an early cancellation fee of $200, except in your first 14 days, when you can cancel for a full refund.
+6 | 00:00:47 | 00:00:51 | CUSTOMER | Okay. And is there a wait before I can claim for anything?
+7 | 00:00:52 | 00:00:55 | R-01 | Pre-existing conditions have a 90-day waiting period.
+8 | 00:00:57 | 00:01:01 | CUSTOMER | Right. I'm not sure I've taken all that in, to be honest.
+9 | 00:01:02 | 00:01:07 | R-01 | It's all in the documents. Shall I set it up for you today?
+10 | 00:01:09 | 00:01:10 | CUSTOMER | I suppose so, yes.
+11 | 00:01:11 | 00:01:16 | R-01 | Great. I'll just need a card or bank details for the monthly payment.
+12 | 00:01:18 | 00:01:19 | CUSTOMER | Card's fine.
+13 | 00:02:04 | 00:02:13 | R-01 | That's done. Your documents are being emailed today, and you've got 14 days from receiving them to change your mind for a full refund.
+14 | 00:02:15 | 00:02:16 | CUSTOMER | Okay. Thanks.
+15 | 00:02:17 | 00:02:20 | R-01 | You're welcome, Nadia. Have a good day.

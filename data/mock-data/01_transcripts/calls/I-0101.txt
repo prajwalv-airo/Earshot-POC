@@ -1,0 +1,13 @@
+interaction_id: I-0101
+---
+1 | 00:00:00 | 00:00:06 | R-08 | Good morning, Cedarline, you're speaking with Hector. This call is recorded for quality and training.
+2 | 00:00:08 | 00:00:19 | CUSTOMER | Hello. I want to make a complaint. The person I spoke to on the phone a few weeks ago was really rude to me, and I haven't stopped thinking about it.
+3 | 00:00:20 | 00:00:30 | R-08 | I'm sorry to hear that, and thank you for telling us. Can I take your full name and date of birth so I can find your account?
+4 | 00:00:32 | 00:00:34 | CUSTOMER | Desmond Moreau, June 2, 1951.
+5 | 00:00:35 | 00:00:44 | R-08 | Thanks Desmond. Being spoken to rudely isn't acceptable, and I'm sorry it happened. Can you tell me a bit about what was said?
+6 | 00:00:46 | 00:00:54 | CUSTOMER | I asked a simple question about my policy, and they talked over me and said I should have read my documents.
+7 | 00:00:55 | 00:01:09 | R-08 | That's not how we want anyone treated. I'm recording this as a complaint, and our complaints team will look into it. You'll get a written acknowledgement within 3 business days, and they'll let you know what they find.
+8 | 00:01:11 | 00:01:14 | CUSTOMER | Okay. Thank you for taking it seriously.
+9 | 00:01:15 | 00:01:19 | R-08 | Of course. Is there anything else I can help with today?
+10 | 00:01:21 | 00:01:22 | CUSTOMER | No, that's all.
+11 | 00:01:23 | 00:01:26 | R-08 | Thanks for calling, Desmond. Have a good weekend.

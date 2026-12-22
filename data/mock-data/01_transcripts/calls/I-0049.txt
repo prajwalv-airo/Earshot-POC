@@ -1,0 +1,13 @@
+interaction_id: I-0049
+---
+1 | 00:00:00 | 00:00:06 | R-07 | Thanks for calling Cedarline, this is Grace. This call is recorded for quality and training.
+2 | 00:00:08 | 00:00:19 | CUSTOMER | Hi. I'm calling about a claim for a GP visit. I sent it in three weeks ago and I've heard nothing. I'm really not happy about how long this is taking.
+3 | 00:00:20 | 00:00:28 | R-07 | I'm sorry it's taken this long. Can I take your full name and date of birth so I can look into it?
+4 | 00:00:30 | 00:00:32 | CUSTOMER | Desmond Okafor, December 6, 1965.
+5 | 00:00:33 | 00:00:45 | R-07 | Thanks Desmond. I can see the claim, and it's still waiting for a review. That's longer than it should be, and I'm going to chase it with the claims team myself today.
+6 | 00:00:47 | 00:00:49 | CUSTOMER | Okay. I just want it sorted.
+7 | 00:00:50 | 00:01:06 | R-07 | Understood. I'm also going to record this as a complaint, because you shouldn't have had to wait this long. We'll send you a written acknowledgement within 3 business days, and I'll call you back by Friday with an update on the claim.
+8 | 00:01:08 | 00:01:10 | CUSTOMER | Right, thank you. That's helpful.
+9 | 00:01:11 | 00:01:15 | R-07 | You're welcome, Desmond. Is there anything else I can help with?
+10 | 00:01:17 | 00:01:18 | CUSTOMER | No, that's everything.
+11 | 00:01:19 | 00:01:21 | R-07 | Thanks for calling. Take care.

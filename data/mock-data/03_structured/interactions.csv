@@ -32,7 +32,7 @@ I-0030,call,R-14,retention,day,retention,PLT,C-0030,retained,2026-11-10T11:40:08
 I-0031,call,R-05,sales,day,sale,PLT,C-0031,sale,2026-11-10T11:41:40-06:00,2026-11-10T11:43:54-06:00,0.82,,01_transcripts/calls/I-0031.txt
 I-0032,call,R-04,sales,day,sale,STD,C-0032,sale,2026-11-10T12:00:17-06:00,2026-11-10T12:01:44-06:00,0.52,,01_transcripts/calls/I-0032.txt
 I-0033,call,R-08,servicing,day,servicing,STD,C-0033,serviced,2026-11-10T12:05:25-06:00,2026-11-10T12:07:06-06:00,0.90,,01_transcripts/calls/I-0033.txt
-I-0034,call,R-01,sales,day,sale,PLT,C-0034,sale,2026-11-10T12:18:56-06:00,2026-11-10T12:26:20-06:00,0.89,,01_transcripts/calls/I-0034.txt
+I-0034,call,R-01,sales,day,sale,PLT,C-0034,sale,2026-11-10T12:18:56-06:00,2026-11-10T12:21:17-06:00,0.89,,01_transcripts/calls/I-0034.txt
 I-0035,call,R-14,retention,day,retention,PLT,C-0035,retained,2026-11-10T12:24:40-06:00,2026-11-10T12:32:04-06:00,0.84,,01_transcripts/calls/I-0035.txt
 I-0036,call,R-03,sales,day,sale,PLT,C-0036,sale,2026-11-10T12:24:53-06:00,2026-11-10T12:27:11-06:00,0.94,,01_transcripts/calls/I-0036.txt
 I-0037,call,R-03,sales,day,sale,PLT,C-0037,sale,2026-11-10T12:41:17-06:00,2026-11-10T12:46:24-06:00,0.93,,01_transcripts/calls/I-0037.txt
@@ -47,8 +47,8 @@ I-0045,chat,R-12,servicing,evening,servicing,PLT,C-0045,serviced,2026-11-10T17:3
 I-0046,chat,R-10,servicing,evening,servicing,STD,C-0046,serviced,2026-11-10T18:26:04-06:00,2026-11-10T18:31:03-06:00,,,01_transcripts/chats/I-0046.txt
 I-0047,chat,R-10,servicing,evening,servicing,PLT,C-0047,serviced,2026-11-10T18:57:16-06:00,2026-11-10T19:13:01-06:00,,,01_transcripts/chats/I-0047.txt
 I-0048,call,R-05,sales,day,sale,GLD,C-0048,sale,2026-11-11T08:18:32-06:00,2026-11-11T08:20:56-06:00,0.86,,01_transcripts/calls/I-0048.txt
-I-0049,call,R-07,servicing,day,servicing,STD,C-0049,serviced,2026-11-11T08:42:51-06:00,2026-11-11T08:53:02-06:00,0.84,,01_transcripts/calls/I-0049.txt
-I-0050,call,R-07,servicing,day,servicing,STD,C-0050,serviced,2026-11-11T09:00:43-06:00,2026-11-11T09:10:13-06:00,0.92,,01_transcripts/calls/I-0050.txt
+I-0049,call,R-07,servicing,day,servicing,STD,C-0049,serviced,2026-11-11T08:42:51-06:00,2026-11-11T08:44:13-06:00,0.84,,01_transcripts/calls/I-0049.txt
+I-0050,call,R-07,servicing,day,servicing,STD,C-0050,serviced,2026-11-11T09:00:43-06:00,2026-11-11T09:01:40-06:00,0.92,,01_transcripts/calls/I-0050.txt
 I-0051,chat,R-13,retention,day,retention,STD,C-0051,retained,2026-11-11T09:22:33-06:00,2026-11-11T09:39:09-06:00,,,01_transcripts/chats/I-0051.txt
 I-0052,call,R-08,servicing,day,servicing,PLT,C-0052,serviced,2026-11-11T09:26:56-06:00,2026-11-11T09:27:56-06:00,0.82,,01_transcripts/calls/I-0052.txt
 I-0053,call,R-08,servicing,day,servicing,STD,C-0053,serviced,2026-11-11T10:14:48-06:00,2026-11-11T10:15:47-06:00,0.61,,01_transcripts/calls/I-0053.txt
@@ -74,7 +74,7 @@ I-0072,call,R-06,sales,day,sale,GLD,C-0072,sale,2026-11-12T09:49:14-06:00,2026-1
 I-0073,call,R-16,retention,day,retention,STD,C-0073,retained,2026-11-12T09:52:58-06:00,2026-11-12T10:02:05-06:00,0.84,,01_transcripts/calls/I-0073.txt
 I-0074,call,R-06,sales,day,sale,PLT,C-0074,sale,2026-11-12T10:01:20-06:00,2026-11-12T10:03:47-06:00,0.86,,01_transcripts/calls/I-0074.txt
 I-0075,call,R-02,sales,day,sale,GLD,C-0075,sale,2026-11-12T10:16:31-06:00,2026-11-12T10:19:00-06:00,0.80,,01_transcripts/calls/I-0075.txt
-I-0076,chat,R-09,servicing,day,servicing,STD,C-0076,serviced,2026-11-12T10:18:33-06:00,2026-11-12T10:30:27-06:00,,,01_transcripts/chats/I-0076.txt
+I-0076,chat,R-09,servicing,day,servicing,STD,C-0076,serviced,2026-11-12T10:18:33-06:00,2026-11-12T10:25:16-06:00,,,01_transcripts/chats/I-0076.txt
 I-0077,call,R-08,servicing,day,servicing,STD,C-0077,serviced,2026-11-12T10:18:44-06:00,2026-11-12T10:26:40-06:00,0.86,,01_transcripts/calls/I-0077.txt
 I-0078,call,R-01,sales,day,sale,STD,C-0078,no_sale,2026-11-12T10:20:58-06:00,2026-11-12T10:31:15-06:00,0.70,,01_transcripts/calls/I-0078.txt
 I-0079,call,R-05,sales,day,sale,STD,C-0079,no_sale,2026-11-12T10:23:44-06:00,2026-11-12T10:29:46-06:00,0.87,,01_transcripts/calls/I-0079.txt
@@ -99,7 +99,7 @@ I-0097,call,R-05,sales,day,sale,STD,C-0097,sale,2026-11-13T09:43:27-06:00,2026-1
 I-0098,call,R-07,servicing,day,servicing,PLT,C-0098,serviced,2026-11-13T09:52:26-06:00,2026-11-13T09:53:27-06:00,0.95,,01_transcripts/calls/I-0098.txt
 I-0099,call,R-15,retention,day,retention,STD,C-0099,cancelled,2026-11-13T11:04:30-06:00,2026-11-13T11:12:30-06:00,0.94,,01_transcripts/calls/I-0099.txt
 I-0100,chat,R-16,retention,day,retention,GLD,C-0100,cancelled,2026-11-13T11:12:57-06:00,2026-11-13T11:19:45-06:00,,,01_transcripts/chats/I-0100.txt
-I-0101,call,R-08,servicing,day,servicing,PLT,C-0101,serviced,2026-11-13T11:19:58-06:00,2026-11-13T11:30:36-06:00,0.95,,01_transcripts/calls/I-0101.txt
+I-0101,call,R-08,servicing,day,servicing,PLT,C-0101,serviced,2026-11-13T11:19:58-06:00,2026-11-13T11:21:25-06:00,0.95,,01_transcripts/calls/I-0101.txt
 I-0102,call,R-06,sales,day,sale,GLD,C-0102,sale,2026-11-13T11:21:40-06:00,2026-11-13T11:24:11-06:00,0.95,,01_transcripts/calls/I-0102.txt
 I-0103,chat,R-08,servicing,day,servicing,PLT,C-0103,serviced,2026-11-13T11:47:06-06:00,2026-11-13T11:57:56-06:00,,,01_transcripts/chats/I-0103.txt
 I-0104,call,R-13,retention,day,retention,STD,C-0104,retained,2026-11-13T12:45:49-06:00,2026-11-13T12:55:37-06:00,0.88,,01_transcripts/calls/I-0104.txt

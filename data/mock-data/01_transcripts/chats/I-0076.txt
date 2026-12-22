@@ -1,0 +1,13 @@
+interaction_id: I-0076
+---
+1 | 10:18:33 | 10:18:33 | R-09 | Hi, you're through to Imani at Cedarline. This chat is recorded for quality and training. How can I help?
+2 | 10:19:09 | 10:19:09 | CUSTOMER | Hi. My mum passed away last week. She always dealt with our paperwork, so I'm sorting things out myself now. Can I update the email address on my policy?
+3 | 10:19:50 | 10:19:50 | R-09 | I'm so sorry about your mum. Of course, I can do that for you. Can you confirm your full name and date of birth first?
+4 | 10:20:28 | 10:20:28 | CUSTOMER | Bianca Sato, March 7, 1961
+5 | 10:21:15 | 10:21:15 | R-09 | Thank you, Bianca. What's the new email address?
+6 | 10:22:06 | 10:22:06 | CUSTOMER | It's bianca.sato@example.com
+7 | 10:22:42 | 10:22:42 | R-09 | That's updated, and anything we send from now on goes to that address. Would you like me to add a note to your account, so you don't have to explain any of this again if you get in touch?
+8 | 10:23:08 | 10:23:08 | CUSTOMER | Yes please, that would help.
+9 | 10:23:50 | 10:23:50 | R-09 | Done. The note is on your account now. Take all the time you need, and if anything else comes up we're here.
+10 | 10:24:30 | 10:24:30 | CUSTOMER | Thank you, that's kind.
+11 | 10:25:16 | 10:25:16 | R-09 | Take care, Bianca.

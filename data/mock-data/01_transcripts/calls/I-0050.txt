@@ -1,0 +1,11 @@
+interaction_id: I-0050
+---
+1 | 00:00:00 | 00:00:06 | R-07 | Thanks for calling Cedarline, you're through to Grace. This call is recorded for quality and training.
+2 | 00:00:08 | 00:00:15 | CUSTOMER | Hi, quick question. I'm changing banks next month. What happens if one of my payments gets missed in the switch?
+3 | 00:00:16 | 00:00:21 | R-07 | Happy to help. Can I take your full name and date of birth first?
+4 | 00:00:23 | 00:00:25 | CUSTOMER | Imogen Moreau, May 9, 1983.
+5 | 00:00:26 | 00:00:35 | R-07 | Thanks Imogen. Your Standard plan is $89 a month. If a payment's missed and the policy has to be restarted, there's a $25 reinstatement fee.
+6 | 00:00:37 | 00:00:43 | CUSTOMER | Oh, okay. Good to know. Can I give you the new bank details when I have them?
+7 | 00:00:44 | 00:00:49 | R-07 | Yes, just call us once the new account is open and we'll update it.
+8 | 00:00:51 | 00:00:52 | CUSTOMER | Great, thanks.
+9 | 00:00:53 | 00:00:56 | R-07 | You're welcome, Imogen. Have a good day.
