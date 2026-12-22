@@ -45,7 +45,7 @@ def standard_sale(spec, n):
     c.rep("Great, I'll take your payment details.")
     c.cust("Here's my card.", gap=2)
     c.rep("All done. Your documents are on their way by email today, and you've got 14 days from receiving them to change your mind for a full refund.",
-          gap=30 + n * 6)
+          gap=24 + n * 5)  # payment pause, under the 45 s silence limit (HR-05)
     c.cust("Thanks very much.")
     c.rep(f"You're welcome, {first}. Bye now.")
 

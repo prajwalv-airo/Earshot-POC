@@ -12,6 +12,6 @@ interaction_id: I-0056
 10 | 00:01:12 | 00:01:15 | CUSTOMER | Okay, that makes sense. Let's go ahead.
 11 | 00:01:16 | 00:01:21 | R-03 | Great. I'll just need a card or bank details for the monthly payment.
 12 | 00:01:23 | 00:01:24 | CUSTOMER | Card is fine.
-13 | 00:02:10 | 00:02:20 | R-03 | All done. You'll get an email with the documents shortly, and you've got 14 days from getting them to change your mind for a full refund.
-14 | 00:02:22 | 00:02:23 | CUSTOMER | Thanks for your help.
-15 | 00:02:24 | 00:02:27 | R-03 | You're welcome, Imogen. Have a good day.
+13 | 00:01:50 | 00:02:00 | R-03 | All done. You'll get an email with the documents shortly, and you've got 14 days from getting them to change your mind for a full refund.
+14 | 00:02:02 | 00:02:03 | CUSTOMER | Thanks for your help.
+15 | 00:02:04 | 00:02:07 | R-03 | You're welcome, Imogen. Have a good day.

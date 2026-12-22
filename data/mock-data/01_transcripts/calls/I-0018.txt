@@ -10,6 +10,6 @@ interaction_id: I-0018
 8 | 00:00:47 | 00:00:49 | CUSTOMER | That's fine. Let's set it up.
 9 | 00:00:50 | 00:00:52 | R-01 | Great, I'll take your payment details.
 10 | 00:00:54 | 00:00:55 | CUSTOMER | Here's my card.
-11 | 00:01:25 | 00:01:35 | R-01 | All done. Your documents are on their way by email today, and you've got 14 days from receiving them to change your mind for a full refund.
-12 | 00:01:37 | 00:01:38 | CUSTOMER | Thanks very much.
-13 | 00:01:39 | 00:01:41 | R-01 | You're welcome, Priya. Bye now.
+11 | 00:01:19 | 00:01:29 | R-01 | All done. Your documents are on their way by email today, and you've got 14 days from receiving them to change your mind for a full refund.
+12 | 00:01:31 | 00:01:32 | CUSTOMER | Thanks very much.
+13 | 00:01:33 | 00:01:35 | R-01 | You're welcome, Priya. Bye now.

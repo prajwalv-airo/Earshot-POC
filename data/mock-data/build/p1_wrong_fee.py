@@ -124,7 +124,7 @@ def gold_sale(spec, n):
     c.cust("Okay, that makes sense. Let's go ahead.")
     c.rep("Great. I'll just need a card or bank details for the monthly payment.")
     c.cust("Card is fine.", gap=2)
-    c.rep(close, gap=40 + n % 20)
+    c.rep(close, gap=20 + n % 20)  # payment pause, under the 45 s silence limit (HR-05)
     c.cust("Thanks for your help.")
     c.rep(f"You're welcome, {first}. Have a good day.")
 

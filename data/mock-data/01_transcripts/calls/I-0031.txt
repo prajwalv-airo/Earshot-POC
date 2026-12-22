@@ -12,6 +12,6 @@ interaction_id: I-0031
 10 | 00:01:09 | 00:01:10 | CUSTOMER | Okay. Let's do it.
 11 | 00:01:11 | 00:01:14 | R-05 | Lovely. I'll take the payment details now.
 12 | 00:01:16 | 00:01:18 | CUSTOMER | Sure, I'll use my debit card.
-13 | 00:01:57 | 00:02:07 | R-05 | That's all set up. Your documents are being emailed today, and you've got 14 days from receiving them to change your mind for a full refund.
-14 | 00:02:09 | 00:02:10 | CUSTOMER | Perfect, thank you.
-15 | 00:02:11 | 00:02:13 | R-05 | Thanks Felix, have a great day.
+13 | 00:01:45 | 00:01:55 | R-05 | That's all set up. Your documents are being emailed today, and you've got 14 days from receiving them to change your mind for a full refund.
+14 | 00:01:57 | 00:01:58 | CUSTOMER | Perfect, thank you.
+15 | 00:01:59 | 00:02:01 | R-05 | Thanks Felix, have a great day.

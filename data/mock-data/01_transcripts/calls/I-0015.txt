@@ -12,6 +12,6 @@ interaction_id: I-0015
 10 | 00:01:11 | 00:01:14 | CUSTOMER | Okay, that makes sense. Let's go ahead.
 11 | 00:01:15 | 00:01:20 | R-02 | Great. I'll just need a card or bank details for the monthly payment.
 12 | 00:01:22 | 00:01:23 | CUSTOMER | Card is fine.
-13 | 00:02:05 | 00:02:15 | R-02 | Done. You'll get the policy pack by email in the next hour, and you've got 14 days from getting it to change your mind, full refund.
-14 | 00:02:17 | 00:02:18 | CUSTOMER | Thanks for your help.
-15 | 00:02:19 | 00:02:22 | R-02 | You're welcome, Amara. Have a good day.
+13 | 00:01:45 | 00:01:55 | R-02 | Done. You'll get the policy pack by email in the next hour, and you've got 14 days from getting it to change your mind, full refund.
+14 | 00:01:57 | 00:01:58 | CUSTOMER | Thanks for your help.
+15 | 00:01:59 | 00:02:02 | R-02 | You're welcome, Amara. Have a good day.

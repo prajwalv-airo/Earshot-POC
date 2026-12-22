@@ -84,7 +84,7 @@ def platinum_sale(spec, n):
     c.rep("Lovely. I'll take the payment details now.")
     c.cust("Sure, I'll use my debit card.", gap=2)
     c.rep("That's all set up. Your documents are being emailed today, and you've got 14 days from receiving them to change your mind for a full refund.",
-          gap=35 + n * 4)
+          gap=24 + n * 3)  # payment pause, under the 45 s silence limit (HR-05)
     c.cust("Perfect, thank you.")
     c.rep(f"Thanks {first}, have a great day.")
 
