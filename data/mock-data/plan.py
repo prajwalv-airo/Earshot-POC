@@ -395,21 +395,23 @@ def main():
             "transcript_quality": quality, "transfer_rep_ids": sp.get("transfer", ""),
             "transcript_path": f"01_transcripts/{folder}/{iid}.txt",
         })
+        # Case log times are local (America/Chicago). The last-day case is logged at 23:10 local,
+        # which is already the next day in UTC: SV-04 must judge windows in local time (BR-006).
         if sp.get("old_case"):
-            cases.append(case(cid, "", "2026-08-14", "service", "2026-08-17", "2026-08-25", "false",
-                              "closed"))
+            cases.append(case(cid, "", ts("2026-08-14T11:02"), "service", ts("2026-08-17T09:40"),
+                              ts("2026-08-25T15:20"), "false", "closed"))
         if sp.get("case"):
-            day = sp["day"]
+            day, end = sp["day"], sp["end"]
             if sp["case"] == "first_contact":
-                cases.append(case(cid, iid, day.isoformat(), "billing", "", day.isoformat(),
+                cases.append(case(cid, iid, stamp(end + timedelta(minutes=6)), "billing", "", stamp(end),
                                   "true", "closed"))
             elif sp["case"] == "normal":
-                cases.append(case(cid, iid, day.isoformat(), "claims",
-                                  add_business_days(day, 2).isoformat(), "", "false", "open"))
-            else:  # last day of LOG_WINDOW
+                cases.append(case(cid, iid, stamp(end + timedelta(minutes=25)), "claims",
+                                  ts(f"{add_business_days(day, 2)}T10:15"), "", "false", "open"))
+            else:  # last day of LOG_WINDOW, late evening
                 logged = add_business_days(day, 2)
-                cases.append(case(cid, iid, logged.isoformat(), "service",
-                                  add_business_days(logged, 2).isoformat(), "", "false", "open"))
+                cases.append(case(cid, iid, ts(f"{logged}T23:10"), "service",
+                                  ts(f"{add_business_days(logged, 2)}T11:05"), "", "false", "open"))
         status.append({
             "interaction_id": iid, "scenario_id": sp["tags"],
             "expected_status": sp.get("status", "scored"), "expected_compliance": sp["compliance"],
@@ -453,10 +455,18 @@ def main():
     print("  " + ", ".join(f"{t} {n}" for t, n in sorted(tags.items())))
 
 
+def ts(local):
+    return f"{local}:00{TZ}"
+
+
+def stamp(dt):
+    return dt.replace(microsecond=0).isoformat() + TZ
+
+
 def case(cid, iid, opened, category, ack, resolved, first_contact, status):
     return {"case_id": f"CS-{len(cases) + 1:04d}", "customer_id": cid, "interaction_id": iid,
-            "opened_on": opened, "category": category, "acknowledged_on": ack,
-            "resolved_on": resolved, "resolved_first_contact": first_contact, "status": status}
+            "opened_at": opened, "category": category, "acknowledged_at": ack,
+            "resolved_at": resolved, "resolved_first_contact": first_contact, "status": status}
 
 
 def write(path, rows, header=None):

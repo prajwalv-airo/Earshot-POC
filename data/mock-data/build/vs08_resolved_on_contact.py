@@ -2,7 +2,7 @@
 
 A Gold customer complains about a duplicate payment and the rep refunds it on the call. It is
 still a complaint (CP-01) and is logged the same day (CS-0001). FIRST_CONTACT_EXEMPT is true, so
-the blank acknowledged_on is not a breach. If that parameter becomes false,
+the blank acknowledged_at is not a breach. If that parameter becomes false,
 complaint_acknowledged becomes a breach (medium).
 
 The rep gives no date for the refund to arrive: no clause covers it, so that claim would be

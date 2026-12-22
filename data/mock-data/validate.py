@@ -39,7 +39,7 @@ HEADERS = {
     S / "customers.csv": "customer_id,first_name,last_name,date_of_birth,state,product_code,terms_version_at_start,cover_start_date,policy_status",
     S / "vulnerability_markers.csv": "marker_id,customer_id,marker_type,set_on,expires_on,set_by_interaction",
     S / "contact_history.csv": "contact_id,customer_id,contact_at,channel,reason,summary",
-    S / "case_log.csv": "case_id,customer_id,interaction_id,opened_on,category,acknowledged_on,resolved_on,resolved_first_contact,status",
+    S / "case_log.csv": "case_id,customer_id,interaction_id,opened_at,category,acknowledged_at,resolved_at,resolved_first_contact,status",
     K / "expected_status.csv": "interaction_id,scenario_id,expected_status,expected_compliance,quality_band,routed_reason,note",
     K / "expected_findings.csv": "finding_id,interaction_id,capability,check_id,expected_result,turn,quote,source_ref,severity,note",
     K / "expected_clusters.csv": "cluster_id,failure_type,grouped_by,group_value,member_interaction_ids,first_occurrence,expected_cause,cause_source_ref,rejected_evidence,note",
@@ -225,8 +225,14 @@ for name, rows in [("vulnerability_markers", markers), ("contact_history", conta
 for r in cases:
     if r["interaction_id"] and r["interaction_id"] not in inter:
         err(f"case_log {r['case_id']}: unknown interaction {r['interaction_id']}")
-    if r["acknowledged_on"] and r["acknowledged_on"] < r["opened_on"]:
-        err(f"case_log {r['case_id']}: acknowledged before it was opened")
+    try:
+        stamps = {k: datetime.fromisoformat(r[k]) for k in ("opened_at", "acknowledged_at", "resolved_at") if r[k]}
+        if any(t.tzinfo is None for t in stamps.values()):
+            err(f"case_log {r['case_id']}: timestamps need a UTC offset (e.g. -06:00)")
+        elif "acknowledged_at" in stamps and stamps["acknowledged_at"] < stamps["opened_at"]:
+            err(f"case_log {r['case_id']}: acknowledged before it was opened")
+    except (ValueError, KeyError) as e:
+        err(f"case_log {r['case_id']}: bad or missing timestamp ({e})")
 for r in markers:
     if r["expires_on"] and r["expires_on"] < r["set_on"]:
         err(f"vulnerability_markers {r['marker_id']}: expires before it was set")

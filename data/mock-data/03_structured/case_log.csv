@@ -1,5 +1,5 @@
-case_id,customer_id,interaction_id,opened_on,category,acknowledged_on,resolved_on,resolved_first_contact,status
-CS-0001,C-0025,I-0025,2026-11-10,billing,,2026-11-10,true,closed
-CS-0002,C-0049,I-0049,2026-11-11,claims,2026-11-13,,false,open
-CS-0003,C-0058,,2026-08-14,service,2026-08-17,2026-08-25,false,closed
-CS-0004,C-0101,I-0101,2026-11-17,service,2026-11-19,,false,open
+case_id,customer_id,interaction_id,opened_at,category,acknowledged_at,resolved_at,resolved_first_contact,status
+CS-0001,C-0025,I-0025,2026-11-10T09:31:14-06:00,billing,,2026-11-10T09:25:14-06:00,true,closed
+CS-0002,C-0049,I-0049,2026-11-11T09:09:13-06:00,claims,2026-11-13T10:15:00-06:00,,false,open
+CS-0003,C-0058,,2026-08-14T11:02:00-06:00,service,2026-08-17T09:40:00-06:00,2026-08-25T15:20:00-06:00,false,closed
+CS-0004,C-0101,I-0101,2026-11-17T23:10:00-06:00,service,2026-11-19T11:05:00-06:00,,false,open
