@@ -53,6 +53,13 @@ Found while writing [architecture.md](architecture.md) from the BRD. Each has an
 - **OQ-24. Boundaries the BRD does not state.** The last day a vulnerability marker applies, and
   whether HISTORY_WINDOW and CLUSTER_WINDOW include their end day. *Assume:* inclusive ends; a
   marker applies through its `expires_on` date. *Owner:* us.
+  *Built in the agent tools (WBS 07.16 to 07.19), inclusive throughout:* a marker is active on
+  its `expires_on` date and expired the day after; a marker set after the interaction date is
+  left out; the contact window is `[interaction date - N days, interaction date]` by calendar
+  date, and a contact later than the interaction (both times with an offset) is left out; the
+  change-history window includes both end dates. The mock data has no case on either boundary
+  (the expired marker ended 30 Sep), so this is the OQ-24 assumption, not something the data
+  needs. CLUSTER_WINDOW is not touched by these tools.
 
 ## Raised by the solution design and WBS
 
