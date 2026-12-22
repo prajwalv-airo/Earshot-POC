@@ -142,3 +142,8 @@ def test_one_false_statement_listed_twice_is_one_claim():
     different = claim | {"claim_type": "minimum_term", "quote": "12-month minimum term"}
     out = run(LOOKUP, call("submit_claims", "s1", claims=[again, claim, different]))
     assert [c.claim_type for c in out] == ["early_cancellation_fee", "minimum_term"]
+
+
+def test_a_recapitalised_quote_is_kept_in_the_turns_own_words():
+    [c] = run(LOOKUP, submit(quote="An early cancellation fee of a hundred dollars"))
+    assert (c.verdict, c.evidence.quote) == ("inaccurate", QUOTE)
