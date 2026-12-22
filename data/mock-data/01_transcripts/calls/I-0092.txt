@@ -1,0 +1,15 @@
+interaction_id: I-0092
+---
+1 | 00:00:00 | 00:00:07 | R-09 | Good morning, this is Imani at Cedarline. This call is recorded for quality and training. How can I help?
+2 | 00:00:09 | 00:00:13 | CUSTOMER | Good morning. I've got a new address to give you.
+3 | 00:00:14 | 00:00:20 | R-09 | No problem. Could you confirm your full name and date of birth before I open your record?
+4 | 00:00:22 | 00:00:24 | CUSTOMER | Clara Vance, March 6, 1973.
+5 | 00:00:25 | 00:00:29 | R-09 | Thank you, Clara. Go ahead with the new address when you're ready.
+6 | 00:00:31 | 00:00:33 | CUSTOMER | It's 42 Linden Court, Naperville, 60540.
+7 | 00:00:34 | 00:00:38 | R-09 | 42 Linden Court, Naperville, 60540. And when should we start using it?
+8 | 00:00:40 | 00:00:42 | CUSTOMER | From today, please. We're already in.
+9 | 00:00:56 | 00:01:05 | R-09 | That's updated, so anything we post from today goes to Linden Court. Do you want your phone number and email kept the same?
+10 | 00:01:07 | 00:01:08 | CUSTOMER | Yes, those haven't changed.
+11 | 00:01:09 | 00:01:16 | R-09 | Then that's all done, and I'll send you an email confirming the change. Anything else I can do?
+12 | 00:01:18 | 00:01:20 | CUSTOMER | No, that's it. Thank you.
+13 | 00:01:21 | 00:01:24 | R-09 | You're welcome, Clara. Enjoy the new place.

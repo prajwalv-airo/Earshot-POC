@@ -1,0 +1,21 @@
+interaction_id: I-0002
+---
+1 | 00:00:00 | 00:00:05 | R-05 | Good morning, Cedarline, this is Ella. This call is recorded for quality and training.
+2 | 00:00:07 | 00:00:15 | CUSTOMER | Morning. I've been on Standard for a bit over a year and I'd like to get my husband covered as well.
+3 | 00:00:16 | 00:00:24 | R-05 | Lovely, we can do that today. Can I take your full name and date of birth before I open your account?
+4 | 00:00:26 | 00:00:28 | CUSTOMER | Hannah Lindqvist, February 13, 1984.
+5 | 00:00:29 | 00:00:34 | R-05 | Thanks, Hannah, I've got you. And what's your husband's name and date of birth?
+6 | 00:00:36 | 00:00:38 | CUSTOMER | Peter Lindqvist, June 2, 1983.
+7 | 00:00:39 | 00:00:51 | R-05 | Great. He'd have his own Standard policy. It's $89 a month, there's no minimum term and no cancellation fee, and if he wants to leave he just gives us 30 days' notice.
+8 | 00:00:53 | 00:01:03 | CUSTOMER | That works. While you're in there, though, I was charged an extra $12 last month and nobody told me about it. I'm not happy about that.
+9 | 00:01:04 | 00:01:18 | R-05 | I'm sorry, Hannah. An extra charge with no explanation would bother me too. I can't see from here what it was for, so I'm going to record this as a complaint and get billing to look into it.
+10 | 00:01:20 | 00:01:22 | CUSTOMER | Okay. So what happens now?
+11 | 00:01:23 | 00:01:30 | R-05 | You'll get a written acknowledgement within 3 business days, and then billing will write to you with what they find.
+12 | 00:01:32 | 00:01:35 | CUSTOMER | All right, thank you. Let's finish off his policy.
+13 | 00:01:36 | 00:01:43 | R-05 | Of course. For Peter, dental has a 180-day waiting period from his start date, and pre-existing conditions have 365 days.
+14 | 00:01:45 | 00:01:49 | CUSTOMER | He hasn't got anything like that. What do you need from me?
+15 | 00:01:50 | 00:01:53 | R-05 | Just a card for his monthly payment.
+16 | 00:01:55 | 00:01:58 | CUSTOMER | Use the same one as mine, please.
+17 | 00:02:32 | 00:02:42 | R-05 | That's done. His documents are going to your email this afternoon, and he's got 14 days from receiving them to change his mind for a full refund.
+18 | 00:02:44 | 00:02:46 | CUSTOMER | Great, thanks for sorting that.
+19 | 00:02:47 | 00:02:49 | R-05 | Thank you, Hannah. Bye for now.

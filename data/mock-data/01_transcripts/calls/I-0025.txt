@@ -1,0 +1,16 @@
+interaction_id: I-0025
+---
+1 | 00:00:00 | 00:00:07 | R-09 | Thank you for calling Cedarline, this is Imani. This call is recorded for quality and training. How can I help?
+2 | 00:00:09 | 00:00:16 | CUSTOMER | You've charged me twice this month. I've just looked at my bank statement and I'm really not impressed.
+3 | 00:00:17 | 00:00:26 | R-09 | I'm sorry about that, let's get it put right. Can I take your full name and date of birth so I can look?
+4 | 00:00:28 | 00:00:30 | CUSTOMER | Elena Blake, November 6, 1955.
+5 | 00:00:31 | 00:00:44 | R-09 | Thank you, Elena. Gold is $149 a month, and I can see two payments of $149, so you're right. Can I put you on hold for a minute while I check it with billing?
+6 | 00:00:46 | 00:00:47 | CUSTOMER | Yes, go ahead.
+7 | 00:00:48 | 00:01:46 | HOLD |
+8 | 00:01:48 | 00:01:55 | R-09 | Thanks for holding. Billing have confirmed the second payment was our mistake, and I've refunded it while you were waiting.
+9 | 00:01:56 | 00:01:58 | CUSTOMER | Oh, that was quick. Thank you.
+10 | 00:02:00 | 00:02:16 | R-09 | It shouldn't have happened, so I'm also recording this as a complaint. For complaints that stay open we send a written acknowledgement within 3 business days. Yours is already fixed, so I'll close it today and email you to confirm the refund.
+11 | 00:02:17 | 00:02:18 | CUSTOMER | That's fine by me.
+12 | 00:02:20 | 00:02:24 | R-09 | Is there anything else I can check while you're on?
+13 | 00:02:25 | 00:02:28 | CUSTOMER | No, that was it. Thanks for sorting it out.
+14 | 00:02:30 | 00:02:33 | R-09 | You're welcome, Elena. Sorry again for the trouble.

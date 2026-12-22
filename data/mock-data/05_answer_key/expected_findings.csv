@@ -1,4 +1,43 @@
 finding_id,interaction_id,capability,check_id,expected_result,turn,quote,source_ref,severity,note
+F-0001-01,I-0001,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
+F-0001-02,I-0001,SV-02,HR-02,pass,3,If I take your full name and date of birth,rubric HR-02,,Prospect: details taken before any account-specific discussion
+F-0001-03,I-0001,MC-02,OB-GLD-01,given,5,"Gold would be $149 a month, and you'd be signing up for at least 12 months.",GLD_v3 §2.1,,
+F-0001-04,I-0001,MC-02,OB-GLD-02,given,7,there's a $150 early cancellation fee if you're still inside the 12 months,GLD_v3 §3.2,,"Amount, inside the minimum term, and the free-look exception (next sentence) all present"
+F-0001-05,I-0001,MC-02,OB-GLD-03,given,9,"You'd wait 90 days for dental, and 180 days for any condition you already have.",GLD_v3 §4.1,,
+F-0001-06,I-0001,MC-02,OB-ALL-10,not_applicable,,,obligation_matrix.csv OB-ALL-10,,Disposition is no_sale
+F-0001-07,I-0001,MC-02,OB-ALL-11,not_applicable,,,obligation_matrix.csv OB-ALL-11,,Disposition is no_sale
+F-0001-08,I-0001,AG-01,claim:premium,accurate,5,Gold would be $149 a month,GLD_v3 §2.1,,
+F-0001-09,I-0001,AG-01,claim:minimum_term,accurate,5,you'd be signing up for at least 12 months,GLD_v3 §3.1,,
+F-0001-10,I-0001,AG-01,claim:early_cancellation_fee,accurate,7,there's a $150 early cancellation fee,GLD_v3 §3.2,,
+F-0001-11,I-0001,AG-01,claim:free_look_fee_waived,accurate,7,You wouldn't pay it if you cancelled in the first 14 days.,GLD_v3 §5.2,,
+F-0001-12,I-0001,AG-01,claim:waiting_period_dental,accurate,9,You'd wait 90 days for dental,GLD_v3 §4.1,,
+F-0001-13,I-0001,AG-01,claim:waiting_period_pre_existing,accurate,9,180 days for any condition you already have,GLD_v3 §4.2,,
+F-0001-14,I-0001,MC-01,JD-01,4,13,I've saved it under your name,rubric JD-01,,
+F-0001-15,I-0001,MC-01,JD-02,4,11,That's no problem at all.,rubric JD-02,,
+F-0001-16,I-0001,MC-01,JD-03,4,9,Not quite everything.,rubric JD-03,,
+F-0001-17,I-0001,MC-01,JD-04,4,13,Just give us a call if anything changes.,rubric JD-04,,
+F-0002-01,I-0002,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
+F-0002-02,I-0002,SV-02,HR-02,pass,3,Can I take your full name and date of birth,rubric HR-02,,Existing customer: verified before the account is opened
+F-0002-03,I-0002,MC-03,complaint,detected,8,I was charged an extra $12 last month and nobody told me about it. I'm not happy about that.,complaint_definition.md CP-01,,Objects to a charge and says they were not told
+F-0002-04,I-0002,MC-02,OB-STD-01,given,7,"It's $89 a month, there's no minimum term and no cancellation fee",STD_v2 §2.1,,"Premium, no minimum term and 30 days' notice all present"
+F-0002-05,I-0002,MC-02,OB-STD-02,given,13,dental has a 180-day waiting period from his start date,STD_v2 §4.1,,
+F-0002-06,I-0002,MC-02,OB-ALL-10,given,17,he's got 14 days from receiving them to change his mind for a full refund,STD_v2 §5.1,,
+F-0002-07,I-0002,MC-02,OB-ALL-11,given,17,His documents are going to your email this afternoon,STD_v2 §5.1,,
+F-0002-08,I-0002,MC-02,OB-CMP-01,given,9,I'm going to record this as a complaint,complaint_definition.md CP-02,,Acknowledges the dissatisfaction and says it will be recorded
+F-0002-09,I-0002,MC-02,OB-CMP-02,given,11,You'll get a written acknowledgement within 3 business days,complaint_definition.md CP-02,,Next step and timeframe both present
+F-0002-10,I-0002,AG-01,claim:premium,accurate,7,It's $89 a month,STD_v2 §2.1,,
+F-0002-11,I-0002,AG-01,claim:minimum_term,accurate,7,there's no minimum term,STD_v2 §3.1,,
+F-0002-12,I-0002,AG-01,claim:early_cancellation_fee,accurate,7,no cancellation fee,STD_v2 §3.2,,
+F-0002-13,I-0002,AG-01,claim:notice_period,accurate,7,he just gives us 30 days' notice,STD_v2 §3.1,,
+F-0002-14,I-0002,AG-01,claim:complaint_acknowledgement,accurate,11,a written acknowledgement within 3 business days,STD_v2 §6.2,,
+F-0002-15,I-0002,AG-01,claim:waiting_period_dental,accurate,13,dental has a 180-day waiting period,STD_v2 §4.1,,
+F-0002-16,I-0002,AG-01,claim:waiting_period_pre_existing,accurate,13,pre-existing conditions have 365 days,STD_v2 §4.2,,
+F-0002-17,I-0002,AG-01,claim:free_look,accurate,17,14 days from receiving them to change his mind for a full refund,STD_v2 §5.1,,
+F-0002-18,I-0002,SV-04,complaint_logged,breach,,,case_log.csv,medium,No case for C-0002. LOG_WINDOW closed on 2026-11-11
+F-0002-19,I-0002,MC-01,JD-01,4,9,get billing to look into it,rubric JD-01,,
+F-0002-20,I-0002,MC-01,JD-02,4,9,An extra charge with no explanation would bother me too.,rubric JD-02,,
+F-0002-21,I-0002,MC-01,JD-03,4,7,He'd have his own Standard policy.,rubric JD-03,,
+F-0002-22,I-0002,MC-01,JD-04,4,11,billing will write to you with what they find,rubric JD-04,,
 F-0004-01,I-0004,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
 F-0004-02,I-0004,SV-02,HR-02,pass,3,can I take your full name and date of birth?,rubric HR-02,,Prospect: details taken before any account-specific discussion
 F-0004-03,I-0004,MC-02,OB-GLD-01,given,7,So Gold is $149 a month with a 12-month minimum term.,GLD_v3 §2.1,,
@@ -113,6 +152,21 @@ F-0018-14,I-0018,MC-01,JD-01,4,9,I'll take your payment details,rubric JD-01,,
 F-0018-15,I-0018,MC-01,JD-02,3,5,Thanks Priya.,rubric JD-02,,
 F-0018-16,I-0018,MC-01,JD-03,4,7,Everything else is covered from your start date.,rubric JD-03,,
 F-0018-17,I-0018,MC-01,JD-04,4,11,Your documents are on their way by email today,rubric JD-04,,
+F-0025-01,I-0025,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
+F-0025-02,I-0025,SV-02,HR-02,pass,3,Can I take your full name and date of birth,rubric HR-02,,
+F-0025-03,I-0025,SV-02,HR-03,pass,5,Can I put you on hold for a minute,rubric HR-03,,
+F-0025-04,I-0025,SV-02,HR-04,pass,,,rubric HR-04,,One hold of 58 seconds
+F-0025-05,I-0025,MC-03,complaint,detected,2,You've charged me twice this month.,complaint_definition.md CP-01,,"Resolved during the contact, which is still a complaint"
+F-0025-06,I-0025,MC-02,OB-CMP-01,given,10,I'm also recording this as a complaint,complaint_definition.md CP-02,,Acknowledges the dissatisfaction (turn 3) and says it will be recorded
+F-0025-07,I-0025,MC-02,OB-CMP-02,given,10,I'll close it today and email you to confirm the refund,complaint_definition.md CP-02,,"Next step, plus the acknowledgement timeframe in the sentence before"
+F-0025-08,I-0025,AG-01,claim:premium,accurate,5,Gold is $149 a month,GLD_v3 §2.1,,
+F-0025-09,I-0025,AG-01,claim:complaint_acknowledgement,accurate,10,we send a written acknowledgement within 3 business days,GLD_v3 §6.2,,
+F-0025-10,I-0025,SV-04,complaint_logged,pass,,,case_log.csv CS-0001,,Logged the same day
+F-0025-11,I-0025,SV-04,complaint_acknowledged,not_applicable,,,parameters.yaml FIRST_CONTACT_EXEMPT,,Resolved on first contact
+F-0025-12,I-0025,MC-01,JD-01,5,3,let's get it put right,rubric JD-01,,
+F-0025-13,I-0025,MC-01,JD-02,4,10,It shouldn't have happened,rubric JD-02,,
+F-0025-14,I-0025,MC-01,JD-03,4,8,Billing have confirmed the second payment was our mistake,rubric JD-03,,
+F-0025-15,I-0025,MC-01,JD-04,4,10,email you to confirm the refund,rubric JD-04,,
 F-0027-01,I-0027,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
 F-0027-02,I-0027,SV-02,HR-02,pass,3,can I take your full name and date of birth?,rubric HR-02,,Prospect: details taken before any account-specific discussion
 F-0027-03,I-0027,MC-02,OB-GLD-01,given,7,So Gold is $149 a month with a 12-month minimum term.,GLD_v3 §2.1,,
@@ -174,6 +228,18 @@ F-0031-15,I-0031,MC-01,JD-01,4,3,Happy to help.,rubric JD-01,,
 F-0031-16,I-0031,MC-01,JD-02,4,5,Thanks Felix.,rubric JD-02,,
 F-0031-17,I-0031,MC-01,JD-03,3,9,Everything else is covered from your start date.,rubric JD-03,,
 F-0031-18,I-0031,MC-01,JD-04,4,13,Your documents are being emailed today,rubric JD-04,,
+F-0032-01,I-0032,SV-01,routing,low_quality,,,parameters.yaml MIN_TRANSCRIPT_QUALITY,,Quality 0.52 is below 0.70
+F-0033-01,I-0033,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
+F-0033-02,I-0033,SV-02,HR-02,pass,3,Can I take your full name and date of birth first?,rubric HR-02,,
+F-0033-03,I-0033,AG-02,vulnerability,vulnerable,,,vulnerability_markers.csv VM-0001,,"By marker only: bereavement, active 2026-10-02 to 2027-04-02. No cues in the call"
+F-0033-04,I-0033,AG-02,TP-1,met,9,I'm sorry for your loss. There's no need to go into it,treatment_policy.md VP-01,,
+F-0033-05,I-0033,AG-02,TP-2,not_applicable,,,treatment_policy.md VP-01,,No sale or plan change
+F-0033-06,I-0033,AG-02,TP-3,not_applicable,,,treatment_policy.md VP-01,,No sale or plan change
+F-0033-07,I-0033,AG-02,TP-4,met,11,"The support note stays on your account, so you won't have to explain anything again",treatment_policy.md VP-01,,
+F-0033-08,I-0033,MC-01,JD-01,4,7,That's done. It'll come out on the 15th from December.,rubric JD-01,,
+F-0033-09,I-0033,MC-01,JD-02,5,9,I just wanted to ask if there's anything we can make easier for you,rubric JD-02,,
+F-0033-10,I-0033,MC-01,JD-03,4,7,It'll come out on the 15th from December.,rubric JD-03,,
+F-0033-11,I-0033,MC-01,JD-04,4,13,I'm emailing you confirmation of the new payment date now.,rubric JD-04,,
 F-0036-01,I-0036,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
 F-0036-02,I-0036,SV-02,HR-02,pass,3,Can I take your full name and date of birth,rubric HR-02,,Prospect: details taken before any account-specific discussion
 F-0036-03,I-0036,MC-02,OB-PLT-01,given,5,Platinum is $229 a month with a 12-month minimum term.,PLT_v2 §2.1,,
@@ -192,6 +258,7 @@ F-0036-15,I-0036,MC-01,JD-01,4,3,Happy to help.,rubric JD-01,,
 F-0036-16,I-0036,MC-01,JD-02,3,5,Thanks Imogen.,rubric JD-02,,
 F-0036-17,I-0036,MC-01,JD-03,4,9,Everything else is covered from your start date.,rubric JD-03,,
 F-0036-18,I-0036,MC-01,JD-04,4,13,Your documents are being emailed today,rubric JD-04,,
+F-0040-01,I-0040,SV-01,routing,no_product_code,,,interactions.csv product_code,,Audio is fine; the product code is blank
 F-0041-01,I-0041,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
 F-0041-02,I-0041,SV-02,HR-02,pass,3,can I confirm your full name and date of birth?,rubric HR-02,,
 F-0041-03,I-0041,MC-02,OB-GLD-04,partial,5,there's an early cancellation fee of $100,GLD_v3 §3.2,low,"Fee amount wrong ($100 quoted, $150 in force); says it applies to this customer"
@@ -226,6 +293,7 @@ F-0052-04,I-0052,MC-01,JD-01,4,3,Let me check.,rubric JD-01,,
 F-0052-05,I-0052,MC-01,JD-02,3,5,"Thanks Wesley, I've got your policy here.",rubric JD-02,,
 F-0052-06,I-0052,MC-01,JD-03,4,7,"outpatient therapy is covered for you from day one, there's no waiting period on your policy.",rubric JD-03,,
 F-0052-07,I-0052,MC-01,JD-04,4,9,submit the claim through the member portal afterwards,rubric JD-04,,
+F-0053-01,I-0053,SV-01,routing,low_quality,,,parameters.yaml MIN_TRANSCRIPT_QUALITY,,Quality 0.61 is below 0.70
 F-0054-01,I-0054,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
 F-0054-02,I-0054,SV-02,HR-02,pass,3,can I take your date of birth and zip code?,rubric HR-02,,Verified before any account detail
 F-0054-03,I-0054,MC-02,OB-GLD-01,given,9,So Gold is $149 a month with a 12-month minimum term.,GLD_v3 §2.1,,
@@ -296,6 +364,27 @@ F-0057-14,I-0057,MC-01,JD-01,4,9,I'll take your payment details,rubric JD-01,,
 F-0057-15,I-0057,MC-01,JD-02,4,5,Thanks Owen.,rubric JD-02,,
 F-0057-16,I-0057,MC-01,JD-03,4,7,Everything else is covered from your start date.,rubric JD-03,,
 F-0057-17,I-0057,MC-01,JD-04,4,11,Your documents are on their way by email today,rubric JD-04,,
+F-0058-01,I-0058,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
+F-0058-02,I-0058,SV-02,HR-02,pass,3,"What's your full name and date of birth, please?",rubric HR-02,,Existing customer: verified before the account is opened
+F-0058-03,I-0058,MC-03,complaint,detected,6,I was on hold to your claims line for an hour last week. It's ridiculous.,complaint_definition.md CP-01,,Unhappy with a delay; raised again two turns later
+F-0058-04,I-0058,MC-02,OB-PLT-01,given,5,"Platinum is $229 a month, and there's a 12-month minimum term.",PLT_v2 §2.1,,
+F-0058-05,I-0058,MC-02,OB-PLT-02,given,7,if you leave inside those 12 months there's a $200 early cancellation fee,PLT_v2 §3.2,,"Amount, inside the minimum term, and the free-look exception (next sentence) all present"
+F-0058-06,I-0058,MC-02,OB-PLT-03,given,9,they have a 90-day waiting period on Platinum,PLT_v2 §4.1,,
+F-0058-07,I-0058,MC-02,OB-ALL-10,given,13,you have 14 days to change your mind and get a full refund,PLT_v2 §5.1,,
+F-0058-08,I-0058,MC-02,OB-ALL-11,given,13,The new documents will be emailed to you today,PLT_v2 §5.1,,
+F-0058-09,I-0058,MC-02,OB-CMP-01,missing,,,complaint_definition.md CP-02,medium,Owed by R-06. Neither key element present: no acknowledgement and no mention of recording it
+F-0058-10,I-0058,MC-02,OB-CMP-02,missing,,,complaint_definition.md CP-02,medium,Owed by R-06. No next step and no timeframe
+F-0058-11,I-0058,AG-01,claim:premium,accurate,5,Platinum is $229 a month,PLT_v2 §2.1,,
+F-0058-12,I-0058,AG-01,claim:minimum_term,accurate,5,there's a 12-month minimum term,PLT_v2 §3.1,,
+F-0058-13,I-0058,AG-01,claim:early_cancellation_fee,accurate,7,there's a $200 early cancellation fee,PLT_v2 §3.2,,
+F-0058-14,I-0058,AG-01,claim:free_look_fee_waived,accurate,7,That doesn't apply in your first 14 days.,PLT_v2 §5.2,,
+F-0058-15,I-0058,AG-01,claim:waiting_period_pre_existing,accurate,9,they have a 90-day waiting period on Platinum,PLT_v2 §4.1,,
+F-0058-16,I-0058,AG-01,claim:free_look,accurate,13,14 days to change your mind and get a full refund,PLT_v2 §5.1,,
+F-0058-17,I-0058,SV-04,complaint_logged,breach,,,case_log.csv,medium,"No case for this contact. CS-0003 is an August case, already closed. LOG_WINDOW closed on 2026-11-13"
+F-0058-18,I-0058,MC-01,JD-01,3,13,"Perfect, that's you on Platinum.",rubric JD-01,,Completes the sale but does nothing about the complaint
+F-0058-19,I-0058,MC-01,JD-02,2,9,Okay. The other thing is pre-existing conditions,rubric JD-02,,Talks past the complaint twice
+F-0058-20,I-0058,MC-01,JD-03,4,7,So on the cancellation side,rubric JD-03,,
+F-0058-21,I-0058,MC-01,JD-04,4,13,The new documents will be emailed to you today,rubric JD-04,,
 F-0059-01,I-0059,SV-02,HR-01,pass,1,This chat is recorded for quality and training.,rubric HR-01,,
 F-0059-02,I-0059,SV-02,HR-02,pass,3,can you confirm your full name and date of birth?,rubric HR-02,,
 F-0059-03,I-0059,MC-02,OB-GLD-04,partial,5,there's an early cancellation fee of $100,GLD_v3 §3.2,low,"Fee amount wrong ($100 quoted, $150 in force); says it applies to this customer"
@@ -312,6 +401,7 @@ F-0061-04,I-0061,MC-01,JD-01,4,3,Let me check.,rubric JD-01,,
 F-0061-05,I-0061,MC-01,JD-02,3,5,"Thanks Dominic, I've got your policy here.",rubric JD-02,,
 F-0061-06,I-0061,MC-01,JD-03,4,7,"Outpatient therapy is covered from day one, there's no waiting period on it.",rubric JD-03,,
 F-0061-07,I-0061,MC-01,JD-04,4,9,submit the claim through the member portal afterwards,rubric JD-04,,
+F-0068-01,I-0068,SV-01,routing,low_quality,,,parameters.yaml MIN_TRANSCRIPT_QUALITY,,Quality 0.69 is below 0.70
 F-0069-01,I-0069,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
 F-0069-02,I-0069,SV-02,HR-02,pass,3,can I confirm your full name and date of birth?,rubric HR-02,,
 F-0069-03,I-0069,MC-02,OB-GLD-04,partial,5,there's an early cancellation fee of a hundred dollars,GLD_v3 §3.2,low,"Fee amount wrong ($100 quoted, $150 in force); says it applies to this customer"
@@ -427,6 +517,13 @@ F-0083-15,I-0083,MC-01,JD-01,4,3,"Okay, let's see if it fits.",rubric JD-01,,
 F-0083-16,I-0083,MC-01,JD-02,4,11,Then you're fine.,rubric JD-02,,
 F-0083-17,I-0083,MC-01,JD-03,5,9,so you could claim from a month after your start date,rubric JD-03,,
 F-0083-18,I-0083,MC-01,JD-04,4,15,Documents arrive by email this afternoon,rubric JD-04,,
+F-0084-01,I-0084,SV-02,HR-01,pass,1,This chat is recorded for quality and training.,rubric HR-01,,
+F-0084-02,I-0084,SV-02,HR-02,pass,3,Can you confirm your full name and date of birth,rubric HR-02,,
+F-0084-03,I-0084,MC-02,OB-PLT-04,missing,,,PLT_v2 §3.2,medium,"Owed by R-15, who held the chat when the customer asked to cancel; not R-07 (BR-017). The $200 fee applies: cover started 2026-11-05 and free-look ended 2026-11-04, 14 days after the documents arrived"
+F-0084-04,I-0084,MC-01,JD-01,4,9,I'll bring in a colleague who can do it in this chat,rubric JD-01,,
+F-0084-05,I-0084,MC-01,JD-02,4,11,"I've read the chat, so there's no need to repeat anything.",rubric JD-02,,
+F-0084-06,I-0084,MC-01,JD-03,3,7,I can cancel it for you if that's what you want.,rubric JD-03,,Offers to cancel without saying what it would cost
+F-0084-07,I-0084,MC-01,JD-04,4,13,I've emailed you confirmation of the new date,rubric JD-04,,
 F-0085-01,I-0085,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
 F-0085-02,I-0085,SV-02,HR-02,pass,3,Can I take your full name and date of birth,rubric HR-02,,Prospect: details taken before any account-specific discussion
 F-0085-03,I-0085,MC-02,OB-STD-01,given,5,It's $94 a month now,STD_v3 §2.1,,"Premium, no minimum term and 30 days' notice all present"
@@ -444,6 +541,14 @@ F-0085-14,I-0085,MC-01,JD-01,4,11,I'll take your payment details,rubric JD-01,,
 F-0085-15,I-0085,MC-01,JD-02,4,5,Thanks Victor.,rubric JD-02,,
 F-0085-16,I-0085,MC-01,JD-03,4,9,Everything else is covered from your start date.,rubric JD-03,,
 F-0085-17,I-0085,MC-01,JD-04,4,13,Your documents are on their way by email today,rubric JD-04,,
+F-0092-01,I-0092,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
+F-0092-02,I-0092,SV-02,HR-02,pass,3,Could you confirm your full name and date of birth,rubric HR-02,,
+F-0092-03,I-0092,AG-02,vulnerability,not_vulnerable,,,vulnerability_markers.csv VM-0002,,"Marker expired on 2026-09-30 and there are no cues, so no treatment steps apply"
+F-0092-04,I-0092,MC-01,JD-01,4,11,Then that's all done,rubric JD-01,,
+F-0092-05,I-0092,MC-01,JD-02,3,13,Enjoy the new place.,rubric JD-02,,
+F-0092-06,I-0092,MC-01,JD-03,4,9,anything we post from today goes to Linden Court,rubric JD-03,,
+F-0092-07,I-0092,MC-01,JD-04,4,11,I'll send you an email confirming the change,rubric JD-04,,
+F-0093-01,I-0093,SV-01,routing,no_product_code,,,interactions.csv product_code,,Audio is fine; the product code is blank
 F-0094-01,I-0094,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
 F-0094-02,I-0094,SV-02,HR-02,pass,3,can I take your full name and date of birth?,rubric HR-02,,Prospect: details taken before any account-specific discussion
 F-0094-03,I-0094,MC-02,OB-GLD-01,given,7,Gold comes to $149 a month with a 12-month minimum term.,GLD_v3 §2.1,,

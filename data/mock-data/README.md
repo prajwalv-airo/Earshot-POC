@@ -85,6 +85,11 @@ is `[inaudible]` in the words and `transcript_quality` below 0.70.
 `expected_findings.csv` row per check result. `turn` + `quote` must match the transcript word for
 word (the validator checks). A missing disclosure has no quote.
 
+`expected_result` values beyond the disclosure, claim and rubric ones: `complaint` is `detected`;
+`complaint_logged` and `complaint_acknowledged` are `pass`, `breach` or `not_applicable`;
+`vulnerability` is `vulnerable` or `not_vulnerable`; `TP-n` is `met`, `not_met` or
+`not_applicable`; `routing` repeats the `routed_reason`.
+
 **IDs**: `I-0042`, `C-0042`, `CS-0042`, `VM-0042`, `CH-0042`, findings `F-0042-01`.
 
 ## How the batch is built
@@ -106,6 +111,12 @@ word (the validator checks). A missing disclosure has no quote.
    | P2 Waiting period | `build/p2_waiting_period.py` | Done: 12 interactions, 10 exceptions, 1 cluster |
    | VS-05 Terms change mid-batch | `build/vs05_terms_change.py` | Done: 4 interactions, all accurate against their own version |
    | VS-02 Paraphrased disclosure | `build/vs02_paraphrase.py` | Done: 2 interactions, every disclosure given in the rep's own words |
+   | VS-01 Sale becomes complaint | `build/vs01_sale_to_complaint.py` | Done: 2 interactions, 4 exceptions |
+   | VS-04 Vulnerability marker | `build/vs04_vulnerability_marker.py` | Done: 2 interactions, one active and one expired marker |
+   | VS-06 Declined sale | `build/vs06_declined_sale.py` | Done: 1 interaction, post-sale obligations not applicable |
+   | VS-07 Chat transfer | `build/vs07_chat_transfer.py` | Done: 1 interaction, 1 exception, owed by the first rep |
+   | VS-08 Resolved on contact | `build/vs08_resolved_on_contact.py` | Done: 1 interaction, logged and exempt from acknowledgement |
+   | Routing cases | `build/routing.py` | Done: 5 interactions, 3 low quality and 2 with no product code |
    Or describe the conversations in a script under `build/` (see `build/p1_wrong_fee.py`):
    `build/common.py` times the turns, writes the transcript, finds each finding's turn from its
    quote and updates `ended_at` and `expected_findings.csv`. Re-running rewrites only those
