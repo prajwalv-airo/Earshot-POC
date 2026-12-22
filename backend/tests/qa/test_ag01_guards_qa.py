@@ -106,3 +106,14 @@ def test_looping_on_the_tools_without_submitting_is_not_assessed():
 def test_a_version_that_no_call_returned_is_refused(version):
     [c] = run(LOOKUP, submit(**premium(terms_version=version)))
     assert c.verdict == "not_assessed" and c.clause is None
+
+
+@pytest.mark.parametrize(
+    ("turn", "quote"),
+    [(5, "$94 a month"), (3, "$89 a month"), (5, "$89 A Month"), (5, "9 a month")],
+    ids=["other words", "other turn", "case inside the quote", "part of a word"],
+)
+def test_a_quote_that_is_not_in_the_cited_turn_is_refused(turn, quote):
+    [c] = run(LOOKUP, submit(**premium(turn=turn, quote=quote)))
+    assert c.verdict == "not_assessed" and c.clause is None
+    assert c.evidence.quote in next(t.text for t in transcript(STD) if t.turn == c.evidence.turn)
