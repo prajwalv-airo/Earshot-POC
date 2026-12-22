@@ -25,7 +25,10 @@ def _azure() -> BaseChatModel:
         api_key=settings.azure_openai_api_key,
         api_version=settings.azure_openai_api_version,
         azure_deployment=settings.azure_openai_deployment,
-        temperature=0,
+        # No temperature: the deployed model accepts only its default. Results are checked in
+        # code and pinned by recordings instead.
+        timeout=settings.llm_timeout_seconds,
+        max_retries=settings.llm_max_retries,  # retries with backoff, e.g. on Azure rate limits
     )
 
 
