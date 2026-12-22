@@ -16,10 +16,10 @@ still need Shubham's sign-off.
 | --- | --- |
 | Frontend | React 18 + Vite + Tailwind 4, deployed to Azure Static Web Apps |
 | Backend | FastAPI (Python 3.13) in an Azure Container App |
-| Orchestration | LangGraph: fixed edges; 3 agents, 4 model calls, 7 deterministic services |
+| Orchestration | LangGraph: a plain-code Supervisor with fixed routing; 3 agents, 4 model calls, 7 deterministic services |
 | LLM | Azure OpenAI (Foundry), built lazily in `backend/app/core/llm.py` |
-| Database | PostgreSQL (local Docker for dev), plain SQL migrations |
-| Files | Local `data/` for dev |
+| Database | PostgreSQL (local Docker for dev, a separate database on the shared server when hosted), plain SQL migrations |
+| Files | `data/` in this repo (no Blob Storage) |
 
 ## Ports
 
@@ -62,7 +62,7 @@ data/replay/         pinned agent and model-call outputs for replay
 data/uploads/        local uploads (gitignored)
 contracts/           API contracts shared with the frontend
 docs/                design docs and open questions
-doc-internal/        BRD, one-pager, WBS, standup notes (local only, gitignored)
+doc-internal/        BRD, one-pager, solution design, WBS, standup notes (local only, gitignored)
 ```
 
 ## Conventions

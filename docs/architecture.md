@@ -1,23 +1,24 @@
-# Earshot — Solution architecture (v0.2, house format)
+# Earshot — Solution architecture (v0.3, solution design and WBS)
 
-2026-12-22 · UC11 · draft. Supersedes v0.1 (2026-12-21). Derived from BRD v1.0 and one-pager v1.0.
-Shubham's solution design will be the spec of record (OQ-21).
+2026-12-22 · UC11 · spec of record. Supersedes v0.2 (2026-12-22). Derived from BRD v1.0, one-pager
+v1.0, solution design v1.0 and WBS v1.0.
 
-**What changed:** v0.2 rewrites v0.1 in the house layout, with every fact taken from the BRD, the
-one-pager, the config files and the code. New: the BRD flow (§1), the agents table (§4), gates (§6),
-calculations (§7), the data model and API (§8), scope (§10) and open decisions (§11). Open
-questions now carry IDs (`OQ-01` to `OQ-24`) in [open-questions.md](open-questions.md); OQ-16 to
-OQ-24 are new. Batch timing was "Agreed" in v0.1; the BRD says otherwise, so it is now OQ-16. Where
-the v0.1 sections went: its summary (§1) stays in the README; capabilities (§2) are the capability
-table in §4; flow (§3) is §3; decisions (§4) are §2; guards (§5) are §5; the data contract (§6) is
-§9. Where the code differs from this doc, that is a gap listed in §11, not spec.
+**What changed:** v0.3 takes in the solution design and the WBS, and records the decisions made on
+22 Dec. This doc is now the spec of record, and the solution design (itself a "draft for technical
+review") is one of its sources (OQ-21). New: a plain-code LangGraph Supervisor and gates that pause
+and resume (§2, §3, §6), daily coaching packets (§7), one error format and the WBS page mapping (§8),
+Azure hosting (§2), and WBS IDs with a list of dropped tasks (§10). Where we differ from the design
+or the WBS, the row says so and Shubham has still to agree it (OQ-21). Answers and open items are in
+[open-questions.md](open-questions.md); OQ-25 to OQ-36 are new. Where the code differs from this
+doc, that is a gap listed in §11, not spec.
 
 ## 1. BRD flow (source of truth)
 
-From BRD 6.2 (proposed state), in the BRD's order. The sources hold no stakeholder walkthrough and
-no process diagram, so the BRD is the top source and the one-pager repeats it in short. Steps done
-by an agent or a person are in bold. Phase A (A1 to A11) runs per interaction, phase B (B1 to B4)
-across the batch, and phase C (C1 to C3) holds the human decisions.
+From BRD 6.2 (proposed state), in the BRD's order. The sources hold no stakeholder walkthrough, so
+the BRD is the top source, followed by the one-pager and the solution design. The To-Be diagram
+(solution design, Figure 4) shows the same flow, apart from the errors in OQ-35. Steps done by an
+agent or a person are in bold. Phase A (A1 to A11) runs per interaction, phase B (B1 to B4) across
+the batch, and phase C (C1 to C3) holds the human decisions.
 
 1. A1 SV-01 ingests the batch and attaches rep, queue, product, channel, customer, disposition and times.
 2. A2 SV-02 runs the hard rubric checks.
@@ -40,12 +41,24 @@ across the batch, and phase C (C1 to C3) holds the human decisions.
 
 Conflicts between sources:
 
-- B4 drafts packets before C1 confirms anything, but BR-015 and FR-045 need locked findings: OQ-01.
+- B4 and the solution design (4.6) draft packets before C1 confirms anything, but BR-015 and FR-045
+  need locked findings: OQ-01.
 - The governing principle says classify first, but no capability classifies: OQ-04.
 - BRD 13.3 says a missing customer ID in the case log is "not assessed"; FR-025 says a complaint
   with no case is a breach: OQ-09.
 - BRD 7.1 and 13.1 describe one batch week; the 21 Dec standup runs daily after 17:00: OQ-16.
-- BRD 7.2 puts other languages out of scope; the standup said multilingual: OQ-12.
+- BRD 7.2 and the solution design are English only; the standup said multilingual: OQ-12.
+- BR-014 gives a failed hard rule no severity; WBS 07.4 expects one: OQ-06.
+- BR-012 clusters by rep, queue or product; P1 and P3 need script and shift: OQ-07.
+- FR-042 requires a reason only for a dismissal; WBS 09.5 requires one for every exception
+  decision: OQ-22.
+- BRD 7.1 has five screens; the WBS has ten pages with a login: OQ-27.
+- The WBS builds the frontend in Next.js; the repo uses Vite: OQ-25.
+- The WBS targets 1,200 interactions; the standup agreed about 112: OQ-26.
+- WBS 09.6 lets a team leader reject a packet; the BRD has edit and approve only: OQ-28.
+- The WBS asks for test cases the mock data does not hold: OQ-34.
+- The To-Be diagram labels step 7 AG-03 (it is AG-02) and leaves out SV-04, and WBS 07.17 gives
+  customer records to AG-02 only, though FR-016 needs them for AG-01: OQ-35.
 
 ## 2. Decisions at a glance
 
@@ -54,29 +67,36 @@ Conflicts between sources:
 | Agents | **3 agents, 4 model calls, 7 deterministic services.** Agents choose what to fetch. Model calls get everything up front and answer once. Services are code, so a reviewer can recompute any score or breach. | BRD 6.4, one-pager | BRD |
 | Numbers | **Every number, status and verdict on screen comes from code** or a pinned, reviewed output. A model never writes a figure. Calculated values look different from generated text. | NFR-001, NFR-004 | House rule |
 | Classification | **`interaction_type` comes from `interactions.csv`.** SV-03 adds complaint and vulnerability rows on top, whatever the original type. | BRD 2, FR-008, FR-009 | **[to confirm]** OQ-04 |
-| Orchestration | **Fixed edges in code (LangGraph).** Agents are bounded tool loops, step limit 12, ending in a typed `submit_*` tool. | BRD 7.3 leaves it to the dev team; v0.1 | **[to confirm]** OQ-17 |
+| Orchestration | **A LangGraph Supervisor in plain code.** It routes with fixed rules, holds the shared state, and handles retries, agent switches and gates. It never calls a model to choose the next step. Agents are bounded tool loops, step limit 12, ending in a typed `submit_*` tool. | Solution design 2.3, 4.2; WBS 09.2 to 09.8 | Supervisor: Decided (OQ-17). Step limit and tool names: **[to confirm]** OQ-17 |
 | Human in the loop | **Four human gates:** A11 QA analyst, C1 compliance officer, C2 team leader, C3 QA analyst. Nothing takes effect without a named approval. | OBJ-06, BRD 5, BRD 6.2 | BRD |
-| Gate mode | **Post-run.** A run ends at the gate and the decision API resumes the next step. | v0.1 | **[to confirm]** OQ-18 |
-| Coaching timing | **MC-04 runs after C1,** so packets use confirmed findings only. | BR-015, FR-045; BRD B4 differs | **[to confirm]** OQ-01 |
-| Retrieval | **Tools open named documents and records** (terms version by date, article by ID). No vector search. | BRD 6.4, v0.1 | **[to confirm]** OQ-19 |
+| Gate mode | **Pause and resume.** The run pauses at a gate, its state is saved in PostgreSQL, and the decision API resumes it. A pending decision holds only its own item: other items and the next daily run go ahead. | Solution design 4.2; WBS 06.3, 09.5 | Decided (OQ-18, OQ-31) |
+| Coaching timing | **MC-04 runs daily, after C1,** so packets use confirmed exceptions and low judgement scores, never a dismissed or undecided exception. | BR-015, FR-045; BRD B4 and the design differ | Decided (OQ-01, OQ-32); Shubham to agree OQ-01 |
+| Retrieval | **Tools open named documents and records** (terms version by date, article by ID). No vector search. | BRD 6.4; solution design 5.1 | Decided (OQ-19) |
 | Verification | **Every quote a model or agent returns is checked in code** against the turn it cites, before it is accepted. A missing disclosure has no quote. | NFR-003, FR-011, OQ-02 | House rule |
 | Replay | **Approved agent and model-call outputs are pinned** in `data/replay/`, keyed by capability, input hash and prompt version, plus the tool set for agents. The demo runs with `LLM_MODE=replay`. | NFR-002, ASM-10, `core/config.py` | House rule |
 | Agent failure | **A capability that cannot finish marks its output "not assessed", never passed.** Each agent can be switched off alone. The BRD defines no manual-entry run for a failed agent. | NFR-011, NFR-006, BRD 13.3 | BRD (differs from the house manual fallback by design) |
-| Batch timing | **Daily runs after 17:00 Central over 9 to 13 Nov 2026.** The BRD describes one batch week. | Standup 21 Dec (via `parameters.yaml`), BRD 7.1, BRD 13.1 | **[to confirm]** OQ-16 |
-| Roles | **A role switcher, no login.** A team leader sees only their own team's interactions, clusters and packets. | BRD 5 | **[to confirm]** OQ-20 |
-| Industry and scale | **Insurance, three plans (Cedarline, fictional), about 112 interactions.** The BRD's 1,200-interaction figures are illustrative. Industry content stays in the matrix, rubric, terms and mock data. | NFR-012, BRD 13.1, mock-data README | Unchanged |
-| Languages | **English only this round.** | BRD 7.2, BRD 15; the standup said multilingual | **[to confirm]** OQ-12 |
-| Stack | **React 18 + Vite + Tailwind 4** frontend; **FastAPI** (Python 3.13) backend; **PostgreSQL** with plain SQL migrations; **Azure OpenAI**, built lazily. | README, `backend/pyproject.toml` | House rule |
+| Batch timing | **Daily runs after 17:00 Central over 9 to 13 Nov 2026.** The BRD describes one batch week. | Standup 21 Dec (via `parameters.yaml`), BRD 7.1, BRD 13.1 | Decided (OQ-16). Work left after the last run: **[to confirm]** OQ-36 |
+| Screens and roles | **The BRD's five screens and a role switcher, no login.** A team leader sees only their own team's interactions, clusters and packets. The contact centre head sees coverage and clusters only. | BRD 5, BRD 7.1; the design and WBS have ten pages and a login | Decided (OQ-20, OQ-27); Shubham to agree OQ-27 |
+| Industry and scale | **Insurance, three plans (Cedarline, fictional), 112 interactions.** The BRD's 1,200-interaction figures are illustrative. Industry content stays in the matrix, rubric, terms and mock data. | NFR-012, BRD 13.1, mock-data README; WBS 03.5 differs | Decided (OQ-26); Shubham to agree |
+| Languages | **English only.** | BRD 7.2, BRD 15, solution design 2.1 | Decided (OQ-12) |
+| Hosting | **Frontend on Azure Static Web Apps, backend on Azure Container Apps,** with a separate Earshot database on the shared PostgreSQL server. Local Docker for development. Access is restricted at Azure, because there is no login. | Solution design 5.1, 5.4 | Decided (OQ-29, OQ-33). How access is restricted: **[to confirm]** OQ-29 |
+| Files and traces | **Documents are read from `data/mock-data/` and audit records live in PostgreSQL.** No Blob Storage and no Langfuse. | The design has both (5.1) | Decided (OQ-33); Shubham to agree |
+| Models | **Azure OpenAI through Microsoft Foundry.** The models are chosen by benchmark. | Solution design 9.2, WBS 02.8 | **[to confirm]** OQ-30 |
+| Stack | **React 18 + Vite + Tailwind 4** frontend; **FastAPI** (Python 3.13) backend; **PostgreSQL** with plain SQL migrations; **Azure OpenAI**, built lazily. | README, `backend/pyproject.toml`; WBS 10.2 says Next.js | House rule. Vite: Decided (OQ-25); Shubham to agree |
 
 ## 3. Flow
 
 Phase A per interaction, phase B across the batch, phase C the human decisions (BRD 6.2). Each phase
-starts from a pre-loaded state (NFR-009). Routed interactions wait in one queue for the QA analyst.
-The dotted edge is C3, which can override a score at any time after SV-05.
+starts from a pre-loaded state (NFR-009). The Supervisor is code: it runs every edge below, saves the
+state and handles the gates. At A11, C1 and C2 the run pauses for that item only and resumes on the
+decision (OQ-18, OQ-31). Routed interactions wait in one queue for the QA analyst. Phases A and B and
+the coaching step run daily (OQ-16, OQ-32). The dotted edge is C3, which pauses nothing: it can
+override a score at any time after SV-05.
 
 ```mermaid
 flowchart TD
-  BATCH[/"Daily batch: transcripts and interaction metadata"/] --> SV01["SV-01 ingest"]
+  BATCH[/"Daily batch: transcripts and interaction metadata"/] --> SUP["Supervisor, plain code: routes, saves state, pauses and resumes"]
+  SUP --> SV01["SV-01 ingest"]
   SV01 --> RT{"Call quality 0.70 or more, and a product code?"}
   RT -->|no| QA[["QA analyst queue"]]
   RT -->|yes| SV02["SV-02 hard rules"]
@@ -107,7 +127,7 @@ flowchart TD
   AG01 --> SV04["SV-04 complaint handling"]
   SV04 --> MC01["MC-01 rubric judgement"]
   MC01 --> SV05["SV-05 score and compliance result"]
-  QA --> A11{{"A11 QA analyst: enter a score, or exclude with a reason"}}
+  QA --> A11{{"A11 QA analyst: enter a score or exclude, with a reason"}}
   A11 -->|score entered| SV05
   SV05 --> SV06["SV-06 clusters"]
   subgraph AG03["AG-03 root cause · clusters"]
@@ -118,22 +138,28 @@ flowchart TD
   end
   SV06 --> AG03
   AG03 --> SV07["SV-07 draft exceptions"]
-  SV07 --> C1{{"C1 compliance officer: confirm, dismiss with reason, escalate"}}
-  C1 -->|confirmed| MC04["MC-04 coaching drafts"]
-  MC04 --> C2{{"C2 team leader: edit text, approve"}}
+  SV07 -->|pause per exception| C1{{"C1 compliance officer: confirm, dismiss or escalate, with a reason"}}
+  C1 -->|escalated| ESC[["Escalated: stays open, out of coaching"]]
+  ESC -->|later decision| C1
+  C1 -->|confirmed| CT{"Daily, per rep: an unused confirmed exception, or 3 unused findings?"}
+  SV05 -->|low judgement scores| CT
+  CT -->|no| CARRY[["Unused findings carry over to the next day"]]
+  CARRY --> CT
+  CT -->|yes| MC04["MC-04 coaching draft"]
+  MC04 -->|pause per packet| C2{{"C2 team leader: edit text, approve with a reason"}}
   SV05 -.-> C3{{"C3 QA analyst: override a score with a reason"}}
 ```
 
 ## 4. Agents and model calls
 
 Three agents decide what to fetch and loop until they can answer. Each ends with a typed `submit_*`
-call (names **[to confirm]** OQ-17).
+call (names **[to confirm]** OQ-17). The Supervisor that runs them is code, not a fourth agent.
 
 | | AG-01 Claims accuracy | AG-02 Vulnerability and treatment | AG-03 Root cause |
 |---|---|---|---|
 | BRD step | A7 | A4 | B2 |
 | Screen | Interaction review (FR-051) | Interaction review (FR-051) | Clusters (FR-052) |
-| Read tools | Open a clause of the version in force; the customer's account record for eligibility claims (FR-016) | The vulnerability marker on the customer record (FR-020); contacts within HISTORY_WINDOW (FR-021); treatment policy steps TP-1 to TP-4 | Knowledge article versions; script change log; terms change log; training records (FR-035) |
+| Read tools | Open a clause of the version in force; the customer's account record for eligibility claims (FR-016). WBS 07.16, 07.17 | The vulnerability marker on the customer record (FR-020); contacts within HISTORY_WINDOW (FR-021); treatment policy steps TP-1 to TP-4. WBS 07.17, 07.18 | Knowledge article versions; script change log; terms change log; training records (FR-035). WBS 07.19 |
 | Calculate tools | `terms_in_force` (BR-004; built; the date is filled in by code, so the model never picks a version) | Marker in force on the interaction date (BR-010); the contact-history cut-off | Is the change dated on or before the first finding in the cluster (BR-013) |
 | Write tools | Typed result: a verdict per claim with clause and version (FR-015). Server re-check: a claim no clause addresses is unverifiable (FR-017) | Typed result: cues with spans (FR-019) and each treatment step met, not met or not applicable (FR-022) | Typed result: cause with evidence, or not attributable. Server re-check: a cause dated after the first finding is rejected (BR-013) |
 | Output | Accurate, inaccurate or unverifiable per claim, with the clause cited and the retrievals made (FR-013 to FR-018) | Vulnerability status and treatment verdict, with the retrievals made (FR-023) | Attributed cause with evidence, or not attributable, and every evidence item examined, rejected ones too (FR-037, FR-038) |
@@ -141,6 +167,10 @@ call (names **[to confirm]** OQ-17).
 
 **Model calls.** MC-01 to MC-04 get everything up front and answer once. They retrieve nothing. For
 every quote a model returns, code checks that the words appear in the cited turn.
+
+**Tool access.** Tools are native Python and LangGraph tools; there is no MCP server (solution design
+5.4). Each agent is given only its own tools (WBS 07.20). WBS 07.17 names AG-02 as the only reader of
+customer records, but AG-01 needs the account record as well (FR-016, OQ-35).
 
 **Deterministic services.** SV-01 to SV-07 are code: the same input gives the same answer, with no
 clock and no model. SV-04 judges windows as of `EVALUATION_DATE`, never today.
@@ -160,7 +190,7 @@ clock and no model. SV-04 judges windows as of `EVALUATION_DATE`, never today.
 | MC-01 | Model call | Scores judgement items JD-01 to JD-04 from 1 to 5, each with a quote | Transcript, rubric guide | Item scores with spans | A9 |
 | MC-02 | Model call | Decides whether each obligation was given, partial or missing, even if paraphrased | Transcript, obligation list with key elements | Status per obligation, with span (FR-010, FR-011) | A6 |
 | MC-03 | Model call | Decides whether the customer made a complaint as the client defines it | Transcript, complaint definition | Complaint flag, span, confidence | A3 |
-| MC-04 | Model call | Writes coaching notes around locked findings and cannot change them | Locked findings, evidence, cluster causes | Draft packet text, up to three practice points | B4 |
+| MC-04 | Model call | Writes coaching notes around locked findings and cannot change them | Locked findings, evidence, cluster causes | Draft packet text, up to three practice points | B4, run daily after C1 (OQ-01) |
 
 Code is in `backend/app/services/`, `backend/app/graphs/model_calls/`, `backend/app/graphs/agents/`
 and `backend/app/tools/`. Today the services, model calls and agents are docstrings only; the
@@ -199,25 +229,30 @@ MC-01 to MC-04 and SV-01 to SV-07 never choose what to read, so they are not age
 | Every finding traces to a transcript span or source clause, and every quote appears in the turn it cites (NFR-003, FR-011, FR-015) | Code checks each quote against the cited turn before accepting an output (`graphs/model_calls/__init__.py`) | none yet |
 | An agent cites only what its own tools fetched in that run, and every retrieval is logged in order (NFR-005, FR-018, FR-023) | Framework check of citations against the run's retrieval log | none yet |
 | A low-confidence complaint records no breach before a person reviews it (BR-009, FR-006) | SV-04 holds detections below COMPLAINT_CONFIDENCE until the QA analyst confirms | none yet |
-| No exception is confirmed without the compliance officer, and no dismissal without a reason (OBJ-06, FR-041, FR-042) | The decision endpoint re-checks role and reason on the server | none yet (acceptance check: BRD 16, exception log gate) |
-| No packet is released without team leader approval (FR-048) | The release endpoint refuses an unapproved packet | none yet (acceptance check: BRD 16, coaching gate) |
+| No exception is confirmed, dismissed or escalated without the compliance officer and a reason (OBJ-06, FR-041, FR-042, OQ-22) | The decision endpoint re-checks role and reason on the server | none yet (acceptance check: BRD 16, exception log gate) |
+| No packet is released without team leader approval and a reason (FR-048, OQ-22) | The release endpoint refuses an unapproved packet | none yet (acceptance check: BRD 16, coaching gate) |
 | Findings, spans and sources in a packet cannot be edited, only the draft text (FR-045, FR-047) | The edit endpoint accepts the text field only | none yet (acceptance check: BRD 16, coaching gate) |
 | Confirmed exceptions and released packets are frozen; a re-run adds a new draft beside them (BR-016, FR-043) | Database constraint, and SV-07 never updates a confirmed row | none yet (acceptance check: BRD 16, re-run phase A) |
-| An override never replaces the original score (FR-031, FR-032) | SV-05 stores the original, the new value and the reason | none yet (acceptance check: BRD 16, QA override) |
+| An override never replaces the original score or changes the compliance result (FR-031, FR-032, BR-001) | SV-05 stores the original, the new value and the reason, and computes compliance apart from the score | none yet (acceptance check: BRD 16, QA override) |
 | A cause dated after the first finding is rejected (BR-013, FR-036) | Code check after AG-03 submits | none yet |
+| An approval is never bypassed through the API, a tool or the graph, or made in the wrong role (OBJ-06) | The decision endpoint checks the selected role, and it is the only way to resume a paused item. With no login the role is chosen, not proven (OQ-27) | none yet (WBS 11.6) |
+| Text in a transcript or document is never followed as an instruction | Transcripts and documents are passed as untrusted evidence, tool inputs are validated, and each agent has only its own tools | none yet (WBS 11.4) |
+| No password, key or other secret enters graph state, prompts or logs | Secrets stay in settings; the graph state schema has no field for them | none yet (WBS 11.7) |
 | The app and any model never see the answer key | `tools/data.py` reads folders 01 to 04 only; `.dockerignore` keeps the key out of container images | `backend/tests/test_no_answer_key_leak.py` scans the app source for the folder name; none yet for tool outputs and prompts |
 
 ## 6. Gates
 
-All gates are post-run (OQ-18). Every decision records the user, time and reason (NFR-007).
+A11, C1 and C2 pause the run and save its state in PostgreSQL; the decision API resumes it (OQ-18).
+Only the item waiting is held up (OQ-31). C3 pauses nothing. Every decision records the user, time and reason (NFR-007). Which
+decisions need a reason is settled in OQ-22.
 
 | Gate | When | Checker | Reason required |
 |---|---|---|---|
-| A11 routed interaction | Transcript quality below 0.70 (FR-003), no product code (FR-004), no matrix row (BR-003), or an unverifiable claim (BR-005) | QA analyst | To exclude an interaction (BRD 6.2 A11) |
-| A11 low-confidence complaint | MC-03 confidence below COMPLAINT_CONFIDENCE (FR-006, BR-009) | QA analyst | Not stated; recorded per NFR-007 (OQ-22) |
-| C1 exception | SV-07 has drafted the exception log | Compliance officer | Dismiss: always (FR-042). Escalate: yes (OQ-22). Confirm: no (OQ-22) |
+| A11 routed interaction | Transcript quality below 0.70 (FR-003), no product code (FR-004), no matrix row (BR-003), or an unverifiable claim (BR-005) | QA analyst | Always: to enter a score, or to exclude the interaction (BRD 6.2 A11) |
+| A11 low-confidence complaint | MC-03 confidence below COMPLAINT_CONFIDENCE (FR-006, BR-009) | QA analyst | Optional |
+| C1 exception | SV-07 has drafted the exception | Compliance officer | Always: confirm, dismiss (FR-042) or escalate. An escalated exception stays open, out of coaching packets, and can later be confirmed or dismissed |
 | C1 severity | Any exception whose severity the officer disputes | Compliance officer | Always (BRD 5) |
-| C2 coaching packet | MC-04 has drafted a packet from confirmed findings (OQ-01) | The rep's own team leader (OQ-20) | Not stated for approval; recorded per NFR-007 (OQ-22). Only draft text is editable |
+| C2 coaching packet | MC-04 has drafted a packet from locked findings (OQ-01) | The rep's own team leader (OQ-20) | Always, to approve. Only draft text is editable. There is no reject or send back (OQ-28) |
 | C3 score override | Calibration disagrees with a rubric item score | QA analyst | Always; the original score is kept (FR-031, FR-032) |
 
 ## 7. Calculations
@@ -226,7 +261,7 @@ All gates are post-run (OQ-18). Every decision records the user, time and reason
 |---|---|---|
 | Quality score | Weighted sum of item scores, normalised to 0 to 100. Hard items carry 40 points and judgement items 60. Pass mark 70. A hard item earns its full weight on a pass and 0 on a fail; a judgement item earns weight × score / 5 | FR-028, `rubric.yaml`; **[to confirm]** OQ-23 |
 | Hard rules (SV-02) | HR-01 recording notice in the first 30 s of a call, or the first rep message of a chat. HR-02 identity check before account detail. HR-03 each hold announced within 15 s before it. HR-04 no hold over 120 s. HR-05 no gap over 45 s between turns outside a hold (calls only). A value at the limit passes | `rubric.yaml` |
-| Auto-fail | HR-01 and HR-02 fail the interaction. A failed hard rule creates no exception | `rubric.yaml`, BR-014; **[to confirm]** OQ-06 |
+| Auto-fail | HR-01 and HR-02 fail the interaction. No failed hard rule creates an exception | `rubric.yaml`, BR-014, OQ-06 |
 | Compliance result | Fail if any compliance failure exists (missing or partial disclosure, inaccurate claim, treatment failure, complaint breach). Not assessed if a check did not run. Otherwise pass. Shown beside the quality score, never merged | BR-001, BR-002, FR-029, FR-030, NFR-011 |
 | Routing | A call with quality below 0.70 is unscorable; exactly 0.70 is scored. A blank product code is routed | BR-011, FR-003, FR-004, `parameters.yaml` |
 | Complaint detection | At or above 0.75 the detection stands. Below it, a person reviews before any breach | BR-009, `parameters.yaml` |
@@ -234,9 +269,9 @@ All gates are post-run (OQ-18). Every decision records the user, time and reason
 | Terms in force | The version whose effective start is on or before the interaction date and whose end is on or after it (no end means open). None in force means every claim on that product is unverifiable | BR-004, BRD 13.3, `tools/terms.py` |
 | Marker in force | An active marker applies even with no cues. An expired marker does not; cues in the call still count | BR-010; **[to confirm]** OQ-24 |
 | Contact history | Contacts in the 90 days before the interaction (HISTORY_WINDOW) | FR-021, `parameters.yaml`; **[to confirm]** OQ-24 |
-| Clusters | Findings of one failure type, grouped by rep, queue, product, script or shift, within CLUSTER_WINDOW (5 calendar days). A group of CLUSTER_MIN (5) or more is a cluster; exactly 5 forms one | BR-012, FR-033, FR-034, `parameters.yaml`; **[to confirm]** OQ-07 |
+| Clusters | Findings of one failure type, grouped by rep, queue, product, script or shift, within CLUSTER_WINDOW (5 calendar days). A group of CLUSTER_MIN (5) or more is a cluster; exactly 5 forms one | BR-012, FR-033, FR-034, `parameters.yaml`, OQ-07 |
 | Cause attribution | A change dated on or before the day of the first finding may be attributed; a later change may not | BR-013, FR-036 |
-| Coaching trigger | A rep gets a packet with at least COACH_MIN (3) findings in the batch, or any confirmed exception; exactly 3 triggers one | BR-015, `parameters.yaml` |
+| Coaching trigger | Checked daily. A finding is unused until it is in a packet. A rep gets a packet for any unused confirmed exception, or for COACH_MIN (3) or more unused findings; exactly 3 triggers one. Confirmed exceptions and low judgement scores count. In practice the 3 matters only for a rep with no confirmed exception. Unused findings carry over to the next day, and a finding goes into one packet only. A draft still waiting for approval is left alone and new findings make a second one | BR-015, `parameters.yaml`, OQ-32 |
 | Low judgement score | A judgement item scored 2 or less (of 5) is a finding | LOW_ITEM_SCORE in `parameters.yaml`; **[to confirm]** OQ-05 |
 | Severity | By failure type, from `severity_table.csv`: high for an inaccurate claim or a vulnerability treatment failure; medium for a missing disclosure, a complaint not logged or not acknowledged; low for a partial disclosure. Each failure on an interaction is its own exception | BR-014, FR-040 |
 
@@ -249,16 +284,19 @@ need a QA practitioner's review (BRD 15): **[to confirm]** `rubric-review`.
 
 - **Interaction:** rep, queue, product, channel, customer, disposition, times, transcript quality (FR-002).
 - **Finding:** one check result, with its transcript span or source clause (NFR-003).
-- **Exception:** draft, then confirmed, dismissed or escalated, with a status history; frozen once confirmed (FR-039 to FR-043).
+- **Exception:** draft, then confirmed, dismissed or escalated, with a status history; frozen once confirmed (FR-039 to FR-043). An escalated one stays open (OQ-22).
 - **Cluster:** failure type, grouping, member findings, first and last occurrence, evidence examined with accept or reject reasons, and the cause or not attributable (BRD 11).
 - **Coaching packet:** rep, period, findings by type, a cluster note, up to three practice points; only the draft text is editable; frozen on approval (BRD 11).
 - **Override:** original value, new value, reason, user, time (FR-032, NFR-007).
 - **Retrieval trail:** every retrieval an agent made, in order (NFR-005, FR-018, FR-023).
 - **Audit event:** every approval, dismissal and override, with user, time and reason (NFR-007).
+- **Saved run state:** the LangGraph checkpoint of each paused item, so a decision can resume it (WBS 06.3).
 
 **Persistence.** Inputs are read-only files under `data/mock-data/`. Run state lives in PostgreSQL
 (local Docker, `docker-compose.postgres.yml`) through plain SQL migrations; `backend/app/db/migrations/`
-is empty today, and SV-07 needs the database. Pinned agent and model-call outputs are files in
+is empty today, and SV-07 needs the database. The hosted copy uses a separate Earshot database on the
+shared PostgreSQL server (OQ-33). LangGraph's checkpoints are kept in the same database, and a reset
+(NFR-008) clears them too. Pinned agent and model-call outputs are files in
 `data/replay/`. Exceptions, packets, overrides, retrieval trails and audit events must persist (BR-016,
 NFR-007); whether findings and clusters are stored or recomputed from pinned outputs is **[to confirm]**
 `db-schema`. The SV-05 result model is agreed first, because the coverage, cluster and exception
@@ -266,30 +304,36 @@ screens all read from it (`backend/app/schemas/__init__.py`).
 
 **API by screen**
 
-| Screen | Method and path | Purpose | State |
-|---|---|---|---|
-| 1 Coverage | GET `/api/coverage` | Every interaction with its status (FR-049) | Stub, returns 501 |
-| 2 Interaction review | GET `/api/interactions/{interaction_id}` | Transcript, findings linked to spans, agent retrieval trails (FR-050, FR-051) | Stub, returns 501 |
-| 3 Exception log | GET `/api/exceptions` | Draft and confirmed exceptions, filtered by severity, failure type, queue and status (FR-053) | Stub, returns 501 |
-| 4 Clusters | GET `/api/clusters` | Clusters with cause or not attributable, and the evidence examined (FR-052) | Stub, returns 501 |
-| 5 Coaching packets | GET `/api/coaching-packets` | Draft packets for the team leader | Stub, returns 501 |
-| All | GET `/api/health` | Liveness | Built |
+The WBS splits these five screens into list and detail pages. Each screen covers the WBS tasks shown
+(OQ-27); the login page (10.3) is dropped.
+
+| Screen | WBS tasks | Method and path | Purpose | State |
+|---|---|---|---|---|
+| 1 Coverage | 10.4, 10.5 | GET `/api/coverage` | Every interaction with its status (FR-049) | Stub, returns 501 |
+| 2 Interaction review | 10.6 | GET `/api/interactions/{interaction_id}` | Transcript, findings linked to spans, agent retrieval trails (FR-050, FR-051) | Stub, returns 501 |
+| 3 Exception log | 10.9, 10.10 | GET `/api/exceptions` | Draft and confirmed exceptions, filtered by severity, failure type, queue and status (FR-053) | Stub, returns 501 |
+| 4 Clusters | 10.7, 10.8 | GET `/api/clusters` | Clusters with cause or not attributable, and the evidence examined (FR-052) | Stub, returns 501 |
+| 5 Coaching packets | 10.11, 10.12 | GET `/api/coaching-packets` | Draft packets for the team leader | Stub, returns 501 |
+| All | 05.2 | GET `/api/health` | Liveness | Built |
 
 Needed and not built (paths and payloads **[to confirm]** `api-contract`; contracts go in `contracts/`):
 
-- Exceptions: confirm, dismiss with reason, escalate, change severity with reason (C1).
-- Coaching packets: edit draft text, approve and release (C2).
-- Coverage queue: enter a score or exclude with a reason; confirm a low-confidence complaint (A11).
+- Exceptions: confirm, dismiss, escalate or change severity, each with a reason (C1).
+- Coaching packets: edit draft text; approve and release with a reason (C2).
+- Coverage queue: enter a score or exclude, each with a reason; confirm or reject a low-confidence complaint (A11).
 - Interaction review: override an item score with a reason (C3).
+- Runs: start a run and read its status (WBS 05.13).
 - Demo control: run a phase from its pre-loaded state (NFR-009), reset (NFR-008), switch an agent off or on (NFR-006).
 
-**Error envelope.** Today the code raises FastAPI's `HTTPException`, so errors come back as
-`{"detail": ...}` (`api/routes.py`). Whether the project adds its own envelope is **[to confirm]**
-`error-envelope`.
+**Error envelope.** Every endpoint returns errors in one format (WBS 05.2). Today the code raises
+FastAPI's `HTTPException`, so errors come back as `{"detail": ...}` (`api/routes.py`). The format
+itself is **[to confirm]** `error-envelope`.
 
 ## 9. Mock data contract
 
-The full contract is in the [mock-data README](../data/mock-data/README.md). In short:
+The full contract is in the [mock-data README](../data/mock-data/README.md). The batch is 112
+interactions (OQ-26), and the app reads the files from the repo, not from Blob Storage (OQ-33). In
+short:
 
 ```
 data/mock-data/
@@ -316,6 +360,7 @@ data/mock-data/
   (true for grandfathered customers); P3 evening ownership (no cause, left unexplained on purpose,
   BRD 13.1); VS-05 terms change mid-week; VS-04 active and expired markers; VS-07 chat transfer;
   VS-08 complaint resolved on the contact; one unverifiable claim; five routed interactions.
+- **Cases the WBS asks for that the data lacks:** **[to confirm]** OQ-34.
 - **Build status.** See the table in the mock-data README. The data is done when
   `validate.py --strict` passes.
 - **Review.** The mock obligation matrix and treatment policy need a reviewer with conduct risk
@@ -325,63 +370,78 @@ data/mock-data/
 
 **In scope (BRD 7.1).**
 
-- Batch scoring of one pre-loaded week of mock call transcripts and chat logs.
+- Batch scoring of one pre-loaded week of mock call transcripts and chat logs, in daily runs.
 - Classification, obligation resolution, disclosure checks (paraphrase included), claim checks
   against versioned terms, vulnerability and treatment, complaint detection and handling.
 - Rubric scoring, clustering and root-cause investigation.
 - The exception log with compliance officer approval; coaching packets with team leader approval.
 - The QA analyst routing queue and score override.
 - Five screens: coverage, interaction review, exception log, clusters, coaching packets.
+- Azure hosting of the frontend and backend (OQ-29, OQ-33).
 
 **Out of scope (BRD 7.2).** Speech-to-text; real-time assist; sending anything outside the demo;
 automatic action against a rep; live telephony, CRM or case integration; languages other than
 English (OQ-12); customer outreach or redress; ROI modelling.
 
-| Work | Covers | State today |
-|---|---|---|
-| Mock data | The batch, the answer key, the validator | In progress (mock-data README) |
-| Backend shell | FastAPI app, settings, lazy model client, `terms_in_force`, health route, CI | Built |
-| Replay layer | Pinned outputs, keys, record and replay modes (NFR-002) | Not built |
-| Database | Migrations, exception log, audit events, frozen records (BR-016, NFR-007) | Not built |
-| Services | SV-01 to SV-07 | Docstrings only |
-| Model calls | MC-01 to MC-04 | Docstrings only |
-| Agents | AG-01 to AG-03, retrieval trails, disable switch (NFR-005, NFR-006) | Docstrings only |
-| Workflow | Phases A to C, standalone phase starts, reset (NFR-008, NFR-009) | Docstring only |
-| API | Five screens' endpoints and the gate actions | Five stubs return 501 |
-| Frontend | Five screens (FR-049 to FR-053); calculated values look different from generated text (NFR-004) | Placeholders |
-| Deployment | Dockerfile for the Container App | Not built |
+**Out of scope by our decision (22 Dec).** Login, JWT and password handling (OQ-27); Blob Storage and
+Langfuse (OQ-33); rejecting or sending back a packet (OQ-28).
 
-WBS IDs, estimates, their unit and the team's capacity are **[to confirm]** `WBS`: the WBS is not in
-`doc-internal/` yet, so no total against capacity can be given.
+| Work | Covers | WBS | State today |
+|---|---|---|---|
+| Setup and design | Repo, local setup, shared resources, conventions, detailed specifications | 01.2 to 01.5, 02.2 to 02.8 | Partly done: repo, CI and this doc |
+| Mock data | The batch, the answer key, the validator | 03.2 to 03.14 | In progress (mock-data README) |
+| Backend shell | FastAPI app, settings, lazy model client, health route, CI | 05.2 | Partly built: no readiness check, structured logs or error envelope |
+| Schemas and contract | Typed models for API and agent results | 05.7 | Not built |
+| Replay layer | Pinned outputs, keys, record and replay modes (NFR-002) | None (OQ-35); 14.4 covers reset and replay | Not built |
+| Database | Migrations, exception log, audit events, checkpoints, frozen records (BR-016, NFR-007) | 05.8, 06.2 to 06.5 | Not built |
+| Services | SV-01 to SV-07 | 07.2 to 07.15 | Docstrings only |
+| Agent tools | Terms, customer context, policy and history tools; one tool set per agent | 07.16 to 07.20 | `terms_in_force` built |
+| Agents | AG-01 to AG-03, retrieval trails, disable switch (NFR-005, NFR-006) | 08.2 to 08.10 | Docstrings only |
+| Model calls | MC-01 to MC-04 | 08.11 to 08.14 | Docstrings only |
+| Workflow | Supervisor, phases A to C, pause and resume, standalone phase starts, reset (NFR-008, NFR-009) | 09.2 to 09.9 | Docstring only |
+| API | Five screens' endpoints, gate actions, role checks on the selected role | 05.6, 05.10 to 05.13; none for score overrides or routed interactions (OQ-35) | Five stubs return 501 |
+| Frontend | Five screens (FR-049 to FR-053); calculated values look different from generated text (NFR-004) | 10.2, 10.4 to 10.13 | Placeholders |
+| Controls | Role, prompt, output, gate and data protection checks (§5) | 11.3 to 11.7 | Not built |
+| Audit and monitoring | Business audit records; health, error and cost monitoring | 12.3, 12.4 | Not built |
+| Testing | Unit, tool, agent, graph, end-to-end and acceptance tests | 13.2 to 13.10 | `terms_in_force`, health, mock data and answer-key tests only |
+| Azure and deployment | Resources, database, model deployments, hosting, pipeline, Dockerfile, runbook | 04.2, 04.3, 04.5 to 04.8, 04.10, 04.11, 14.2, 14.3 | Not built |
+| Demo and sign-off | Demo data, script, walkthrough, feedback | 14.4, 14.5, 15.2 to 15.4, 16.2 to 16.5 | Not started |
+
+**WBS tasks dropped:** 05.3, 05.4, 05.5, 05.9, 10.3 and 11.2 (login); 04.4 (Blob Storage); 04.9 and
+12.2 (Langfuse).
+
+**WBS tasks changed:** 03.5 and 13.7 (112 interactions); 10.2 (Vite); 02.7, 10.4 to 10.12 and 13.10
+(five screens); 09.6 and 10.12 (no reject or send back); 03.10, 03.14, 07.16, 07.18 and 07.19 (files from
+the repo, not Blob); 07.4 (no severity on a hard check); 07.17 (AG-01 reads the account record too).
+
+The WBS gives no estimates, unit, owners or dates, so no total against capacity can be given:
+**[to confirm]** `WBS`.
 
 ## 11. Open decisions
 
-- [ ] OQ-01: are coaching packets drafted after C1? — Shubham
+- [ ] OQ-21: agree where we differ from the solution design and WBS (OQ-01, OQ-06, OQ-07, OQ-25, OQ-26, OQ-27, OQ-28, OQ-33) — Shubham
 - [ ] OQ-03: the date complaint windows are judged as of (2026-11-23) — Shubham
 - [ ] OQ-04: who classifies sale, servicing or retention — Shubham
 - [ ] OQ-05: when a low judgement score is a finding (2 of 5) — Shubham
-- [ ] OQ-06: is a failed hard rule a compliance failure? Today: fails the interaction, no exception — Shubham
-- [ ] OQ-07: which grouping dimension a cluster uses (script and shift included) — Shubham
 - [ ] OQ-09: a complaint whose case row has a blank customer ID — Shubham
-- [ ] OQ-12: English only, or multilingual — Shubham
-- [ ] OQ-16: daily or weekly batch — Shubham
-- [ ] OQ-17: orchestration, step limit 12 and the `submit_*` tool names — Shubham
-- [ ] OQ-18: post-run gates — Shubham
-- [ ] OQ-19: retrieval by named document, no vector search — Shubham
-- [ ] OQ-20: roles, role switcher and the QA queue as a coverage filter — Shubham
-- [ ] OQ-21: reconcile this draft with Shubham's solution design — Shubham
-- [ ] OQ-22: which gate actions need a reason, and what escalate does — Shubham
+- [ ] OQ-17: step limit 12 and the `submit_*` tool names — Shubham
+- [ ] OQ-30: which models, by benchmark — Shubham
+- [ ] OQ-34: whether to add the WBS test cases the mock data lacks — Shubham
+- [ ] OQ-35: corrections to the design, WBS and Azure names — Shubham, PM, infra
+- [ ] OQ-29: how access to the hosted frontend and backend is restricted — infra
+- [ ] OQ-36: what picks up decisions made after the last daily run — dev team
 - [ ] OQ-13: parameter values, mainly LOG_WINDOW, ACK_WINDOW and CLUSTER_MIN — PM
-- [ ] `WBS`: estimates, unit and capacity — PM
+- [ ] `WBS`: estimates, unit, owners, dates and capacity — PM
 - [ ] `rubric-review`: rubric items and weights reviewed by a QA practitioner — QA practitioner
 - [ ] `matrix-review`: obligation matrix and treatment policy reviewed for conduct risk — conduct risk reviewer
 - [ ] OQ-23: how an item score becomes points in the quality score — dev team
 - [ ] OQ-24: the marker expiry day and the ends of HISTORY_WINDOW and CLUSTER_WINDOW — dev team
 - [ ] `api-contract`: paths and payloads of the gate and demo-control endpoints — dev team
-- [ ] `error-envelope`: the error response format — dev team
+- [ ] `error-envelope`: the shape of the one error format — dev team
 - [ ] `db-schema`: which entities persist, and the table design — dev team
 - [ ] Gap: replay layer with live, record and replay modes, keys that include the tool set, and recordings committed — dev team
-- [ ] Gap: migrations with `audit_events` and frozen-record constraints (BR-016) — dev team
+- [ ] Gap: migrations with `audit_events`, checkpoints and frozen-record constraints (BR-016) — dev team
+- [ ] Gap: `graphs/workflow.py` still describes post-run gates in its docstring (OQ-18) — dev team
 - [ ] Gap: decision endpoints with server re-checks and reasons (A11, C1, C2, C3) — dev team
 - [ ] Gap: tests for every guard marked "none yet" in §5 — dev team
 - [ ] Gap: an answer-key test over tool outputs and prompts, not only the source — dev team
