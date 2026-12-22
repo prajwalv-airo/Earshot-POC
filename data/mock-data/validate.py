@@ -82,6 +82,18 @@ reps = unique(read(S / "reps.csv"), "rep_id", "reps.csv")
 products = unique(read(S / "products.csv"), "product_code", "products.csv")
 terms = read(S / "terms_versions.csv")
 obligations = unique(read(C / "obligation_matrix.csv"), "obligation_id", "obligation_matrix.csv")
+# config versions (WBS 03.6, 03.7): every row carries one, in force before the batch starts
+for name, rows in [("obligation_matrix.csv", list(obligations.values())),
+                   ("severity_table.csv", read(C / "severity_table.csv"))]:
+    for r in rows:
+        if not r.get("version") or not r.get("effective_from"):
+            err(f"{name}: every row needs version and effective_from")
+            break
+        if d(r["effective_from"]) > B0:
+            err(f"{name}: {r['version']} takes effect after the batch starts")
+            break
+if not rubric.get("version") or d(str(rubric.get("effective_from"))) > B0:
+    err("rubric.yaml: needs version and an effective_from on or before the batch start")
 for t in terms:
     if not (ROOT / t["document"]).exists():
         err(f"terms_versions.csv: missing {t['document']}")

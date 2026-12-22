@@ -2,6 +2,8 @@
 # Quality score = weighted sum of item scores normalised to 0-100. Compliance is reported separately (BR-001).
 # A failed hard rule fails the interaction (auto_fail) but creates no compliance exception: BR-014 gives
 # it no severity. See docs/open-questions.md.
+version: v1
+effective_from: 2026-11-01   # in force for the whole batch week; a new version gets a new file entry, never an edit
 pass_quality_score: 70
 hard_items:
   - id: HR-01

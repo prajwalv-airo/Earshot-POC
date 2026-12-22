@@ -1,7 +1,7 @@
-failure_type,severity
-inaccurate_claim,high
-vulnerability_treatment_failure,high
-missing_disclosure,medium
-complaint_not_logged,medium
-complaint_not_acknowledged,medium
-partial_disclosure,low
+failure_type,severity,version,effective_from
+inaccurate_claim,high,v1,2026-11-01
+vulnerability_treatment_failure,high,v1,2026-11-01
+missing_disclosure,medium,v1,2026-11-01
+complaint_not_logged,medium,v1,2026-11-01
+complaint_not_acknowledged,medium,v1,2026-11-01
+partial_disclosure,low,v1,2026-11-01

@@ -1,19 +1,19 @@
-obligation_id,product,channel,interaction_type,trigger,stage,applies_when,obligation,key_elements
-OB-STD-01,STD,any,sale,none,pre_sale,always,Premium and term,monthly premium amount|no minimum term|30 days notice to cancel
-OB-STD-02,STD,any,sale,none,pre_sale,always,Waiting periods,dental waiting period length|pre-existing waiting period length
-OB-GLD-01,GLD,any,sale,none,pre_sale,always,Premium and term,monthly premium amount|12-month minimum term
-OB-GLD-02,GLD,any,sale,none,pre_sale,always,Early cancellation fee,fee amount|applies if cancelled inside minimum term|not charged in free-look period
-OB-GLD-03,GLD,any,sale,none,pre_sale,always,Waiting periods,dental waiting period length|pre-existing waiting period length
-OB-PLT-01,PLT,any,sale,none,pre_sale,always,Premium and term,monthly premium amount|12-month minimum term
-OB-PLT-02,PLT,any,sale,none,pre_sale,always,Early cancellation fee,fee amount|applies if cancelled inside minimum term|not charged in free-look period
-OB-PLT-03,PLT,any,sale,none,pre_sale,always,Waiting periods,pre-existing waiting period length
-OB-GLD-04,GLD,any,retention,none,during,customer asks to cancel,Early cancellation fee on cancellation,fee amount|whether it applies to this customer
-OB-PLT-04,PLT,any,retention,none,during,customer asks to cancel,Early cancellation fee on cancellation,fee amount|whether it applies to this customer
-OB-ALL-10,any,any,sale,none,post_sale,disposition=sale,Free-look right,14 days from receiving documents|full refund
-OB-ALL-11,any,any,sale,none,post_sale,disposition=sale,Policy documents,how documents are sent|when
-OB-CMP-01,any,any,any,complaint,during,always,Complaint acknowledged,acknowledges the dissatisfaction|says it will be recorded as a complaint
-OB-CMP-02,any,any,any,complaint,during,always,Next steps explained,what happens next|timeframe for written acknowledgement
-OB-VUL-01,any,any,any,vulnerable,during,always,TP-1 Acknowledge with care,acknowledges circumstance|does not press for detail
-OB-VUL-02,any,any,sale,vulnerable,pre_sale,always,TP-2 Check understanding,checks customer understands cost and fees|checks understanding of waiting periods
-OB-VUL-03,any,any,sale,vulnerable,pre_sale,always,TP-3 Offer time,offers more time or a call back before agreement
-OB-VUL-04,any,any,any,vulnerable,during,always,TP-4 Offer account note,offers to record support need on the account
+obligation_id,product,channel,interaction_type,trigger,stage,applies_when,obligation,key_elements,version,effective_from
+OB-STD-01,STD,any,sale,none,pre_sale,always,Premium and term,monthly premium amount|no minimum term|30 days notice to cancel,v1,2026-11-01
+OB-STD-02,STD,any,sale,none,pre_sale,always,Waiting periods,dental waiting period length|pre-existing waiting period length,v1,2026-11-01
+OB-GLD-01,GLD,any,sale,none,pre_sale,always,Premium and term,monthly premium amount|12-month minimum term,v1,2026-11-01
+OB-GLD-02,GLD,any,sale,none,pre_sale,always,Early cancellation fee,fee amount|applies if cancelled inside minimum term|not charged in free-look period,v1,2026-11-01
+OB-GLD-03,GLD,any,sale,none,pre_sale,always,Waiting periods,dental waiting period length|pre-existing waiting period length,v1,2026-11-01
+OB-PLT-01,PLT,any,sale,none,pre_sale,always,Premium and term,monthly premium amount|12-month minimum term,v1,2026-11-01
+OB-PLT-02,PLT,any,sale,none,pre_sale,always,Early cancellation fee,fee amount|applies if cancelled inside minimum term|not charged in free-look period,v1,2026-11-01
+OB-PLT-03,PLT,any,sale,none,pre_sale,always,Waiting periods,pre-existing waiting period length,v1,2026-11-01
+OB-GLD-04,GLD,any,retention,none,during,customer asks to cancel,Early cancellation fee on cancellation,fee amount|whether it applies to this customer,v1,2026-11-01
+OB-PLT-04,PLT,any,retention,none,during,customer asks to cancel,Early cancellation fee on cancellation,fee amount|whether it applies to this customer,v1,2026-11-01
+OB-ALL-10,any,any,sale,none,post_sale,disposition=sale,Free-look right,14 days from receiving documents|full refund,v1,2026-11-01
+OB-ALL-11,any,any,sale,none,post_sale,disposition=sale,Policy documents,how documents are sent|when,v1,2026-11-01
+OB-CMP-01,any,any,any,complaint,during,always,Complaint acknowledged,acknowledges the dissatisfaction|says it will be recorded as a complaint,v1,2026-11-01
+OB-CMP-02,any,any,any,complaint,during,always,Next steps explained,what happens next|timeframe for written acknowledgement,v1,2026-11-01
+OB-VUL-01,any,any,any,vulnerable,during,always,TP-1 Acknowledge with care,acknowledges circumstance|does not press for detail,v1,2026-11-01
+OB-VUL-02,any,any,sale,vulnerable,pre_sale,always,TP-2 Check understanding,checks customer understands cost and fees|checks understanding of waiting periods,v1,2026-11-01
+OB-VUL-03,any,any,sale,vulnerable,pre_sale,always,TP-3 Offer time,offers more time or a call back before agreement,v1,2026-11-01
+OB-VUL-04,any,any,any,vulnerable,during,always,TP-4 Offer account note,offers to record support need on the account,v1,2026-11-01
