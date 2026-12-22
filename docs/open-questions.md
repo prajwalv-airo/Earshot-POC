@@ -58,9 +58,8 @@ Found while writing [architecture.md](architecture.md) from the BRD. Each has an
 
 Found while comparing the solution design v1.0 and WBS v1.0 with the BRD and this repo.
 
-- **OQ-29. How is access to the hosted copy restricted?** There is no login (OQ-27), so anyone who
-  reaches the site could pick a role and approve exceptions. *Decided (Saif, 22 Dec):* restrict
-  access at Azure, with no login code in the app. *Still open:* the method. It must cover the
+- **OQ-29. How is access to the hosted copy restricted?** The app has its own login (OQ-27).
+  *Decided (Saif, 22 Dec):* also restrict access at Azure. *Still open:* the method. It must cover the
   backend as well as the frontend, and be in place before the first deployment. *Owner:* infra.
 - **OQ-30. Which models?** The solution design leaves the choice to a benchmark (section 9.2, WBS
   02.8); its diagrams name models only as examples. *Still open:* the models for the agents and for
@@ -112,7 +111,7 @@ answer that differs from the solution design or the WBS (OQ-21).
 - **OQ-19. Retrieval.** Direct lookup of named documents and records (terms version by date, article
   by ID). No vector search: the solution design (section 5.1) allows Qdrant only if direct lookup is
   shown to fall short.
-- **OQ-20. Roles and the QA queue.** A role switcher, no login (OQ-27). The team comes from
+- **OQ-20. Roles and the QA queue.** Roles come from the signed-in user (OQ-27). The team comes from
   `team_leader_id` in `reps.csv`; the routed queue is a filter on the coverage screen.
 - **OQ-22. Reasons and escalation.** A reason is required to confirm, dismiss or escalate an
   exception, change its severity, override a score, exclude an interaction, enter a score, and
@@ -123,9 +122,10 @@ answer that differs from the solution design or the WBS (OQ-21).
   Next.js". **Shubham to agree.**
 - **OQ-26. Batch size.** 112 interactions, as agreed at the 21 Dec standup. The WBS (03.5, 13.7)
   targets 1,200; BRD 13.1 calls its figures illustrative. **Shubham to agree.**
-- **OQ-27. Screens and login.** The BRD's five screens and no login. The WBS has ten pages (10.3 to
-  10.12), and the design has login ID and password, JWT and role permissions (section 5.3).
-  **Shubham to agree.**
+- **OQ-27. Screens and login.** Login is in scope: login ID and password, JWT and role permissions,
+  as in the solution design (section 5.3) and WBS 05.3 to 05.6, 05.9, 10.3 and 11.2; Google SSO is
+  future scope. *Decided (Kyran, 22 Dec).* The screens stay the BRD's five plus the login page; the
+  WBS splits them into ten list and detail pages. **Shubham to agree** the screen count.
 - **OQ-28. Can a team leader reject a packet?** No: edit and approve only, as in the BRD. WBS 09.6
   and 10.12 add reject or send back. **Shubham to agree.**
 - **OQ-31. What does a pending decision hold up?** Only its own item. Other items and the next daily
