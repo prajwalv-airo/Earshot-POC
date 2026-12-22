@@ -7,6 +7,7 @@ filler around them, about 112 interactions in total (`05_answer_key/targets.yaml
 
 ```
 python data/mock-data/plan.py                # already run; only re-run before transcripts exist
+python data/mock-data/scoring.py             # fills in expected quality scores after transcripts change
 python data/mock-data/validate.py            # 0 errors before every commit
 python data/mock-data/validate.py --strict   # also fails on any shortfall against the targets
 ```

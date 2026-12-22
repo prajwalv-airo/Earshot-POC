@@ -416,6 +416,7 @@ def main():
             "interaction_id": iid, "scenario_id": sp["tags"],
             "expected_status": sp.get("status", "scored"), "expected_compliance": sp["compliance"],
             "quality_band": sp.get("quality_band", "n_a" if sp.get("status") == "routed" else "pass"),
+            "expected_quality_score": "",  # filled in by scoring.py once the transcript is written
             "routed_reason": sp.get("routed_reason", ""), "note": sp.get("note", ""),
         })
         plan.append({

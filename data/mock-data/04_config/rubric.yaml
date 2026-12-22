@@ -5,6 +5,11 @@
 version: v1
 effective_from: 2026-11-01   # in force for the whole batch week; a new version gets a new file entry, never an edit
 pass_quality_score: 70
+scoring:
+  judgement_points: weight * (score - 1) / 4     # scored 1-5: 1 earns 0, 3 earns half, 5 earns the full weight
+  hard_points: weight if pass or not applicable, 0 if fail   # no hold = HR-03/HR-04 not applicable; chats = HR-05 not applicable
+  quality_score: sum of points out of 100 (weights total 100), rounded to one decimal
+  quality_band: pass if quality_score >= pass_quality_score and no auto_fail item failed; otherwise fail
 hard_items:
   - id: HR-01
     name: Recording notice

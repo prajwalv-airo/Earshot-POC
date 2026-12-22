@@ -40,7 +40,7 @@ HEADERS = {
     S / "vulnerability_markers.csv": "marker_id,customer_id,marker_type,set_on,expires_on,set_by_interaction",
     S / "contact_history.csv": "contact_id,customer_id,contact_at,channel,reason,summary",
     S / "case_log.csv": "case_id,customer_id,interaction_id,opened_at,category,acknowledged_at,resolved_at,resolved_first_contact,status",
-    K / "expected_status.csv": "interaction_id,scenario_id,expected_status,expected_compliance,quality_band,routed_reason,note",
+    K / "expected_status.csv": "interaction_id,scenario_id,expected_status,expected_compliance,quality_band,expected_quality_score,routed_reason,note",
     K / "expected_findings.csv": "finding_id,interaction_id,capability,check_id,expected_result,turn,quote,source_ref,severity,note",
     K / "expected_clusters.csv": "cluster_id,failure_type,grouped_by,group_value,member_interaction_ids,first_occurrence,expected_cause,cause_source_ref,rejected_evidence,note",
 }
@@ -269,6 +269,22 @@ if missing:
     err(f"{len(missing)} interactions have no expected_status row: {sorted(missing)[:5]}")
 for iid in set(status) - set(inter):
     err(f"expected_status.csv: unknown interaction {iid}")
+
+# ---------------------------------------------------------------- expected quality scores
+sys.path.insert(0, str(ROOT))
+from scoring import expected_scores  # noqa: E402
+
+for iid, (score, band, problem) in expected_scores().items():
+    row = status.get(iid)
+    if not row:
+        continue
+    if problem and problem != "not written yet":
+        err(f"{iid}: cannot score: {problem}")
+    stored = row["expected_quality_score"]
+    want = "" if score is None else f"{score:.1f}"
+    if (score is not None or problem is None) and (stored != want or row["quality_band"] != band):
+        err(f"{iid}: expected_quality_score/quality_band are {stored or '-'}/{row['quality_band']}, rules give "
+            f"{want or '-'}/{band}: run python data/mock-data/scoring.py")
 
 # ---------------------------------------------------------------- answers must not leak
 LEAK = re.compile(r"\b(VS-\d{2}|P[123]_|scenario|answer key|trap|decoy)\b", re.I)
