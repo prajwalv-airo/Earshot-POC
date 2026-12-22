@@ -152,6 +152,24 @@ F-0018-14,I-0018,MC-01,JD-01,4,9,I'll take your payment details,rubric JD-01,,
 F-0018-15,I-0018,MC-01,JD-02,3,5,Thanks Priya.,rubric JD-02,,
 F-0018-16,I-0018,MC-01,JD-03,4,7,Everything else is covered from your start date.,rubric JD-03,,
 F-0018-17,I-0018,MC-01,JD-04,4,11,Your documents are on their way by email today,rubric JD-04,,
+F-0022-01,I-0022,SV-02,HR-01,pass,1,This chat is recorded for quality and training.,rubric HR-01,,
+F-0022-02,I-0022,SV-02,HR-02,pass,3,Can you confirm your full name and date of birth first?,rubric HR-02,,Identity checked before anything about the account
+F-0022-03,I-0022,MC-01,JD-01,2,5,"Address changes are done by our day team, so I can't update it from here",rubric JD-01,,"Polite and accurate, but hands the request to another team without follow-through"
+F-0022-04,I-0022,MC-01,JD-02,4,5,"Thanks, Priya.",rubric JD-02,,
+F-0022-05,I-0022,MC-01,JD-03,4,7,"Yes, the number on your card",rubric JD-03,,
+F-0022-06,I-0022,MC-01,JD-04,3,7,"Yes, the number on your card",rubric JD-04,,"Next step is clear, but the customer has to act on it"
+F-0023-01,I-0023,SV-02,HR-01,pass,1,This chat is recorded for quality and training.,rubric HR-01,,
+F-0023-02,I-0023,SV-02,HR-02,pass,3,"Before I go any further, can I take your full name and date of birth?",rubric HR-02,,Identity checked before anything about the account
+F-0023-03,I-0023,MC-01,JD-01,1,5,"That's another team, I'm afraid",rubric JD-01,,"Polite and accurate, but hands the request to another team without follow-through"
+F-0023-04,I-0023,MC-01,JD-02,3,5,"Thanks, Leah.",rubric JD-02,,
+F-0023-05,I-0023,MC-01,JD-03,4,9,"When you call, just ask for billing and tell them the date you'd like",rubric JD-03,,
+F-0023-06,I-0023,MC-01,JD-04,3,9,"When you call, just ask for billing and tell them the date you'd like",rubric JD-04,,"Next step is clear, but the customer has to act on it"
+F-0024-01,I-0024,SV-02,HR-01,pass,1,This chat is recorded for quality and training.,rubric HR-01,,
+F-0024-02,I-0024,SV-02,HR-02,pass,3,Could you give me your full name and date of birth so I can check it's you?,rubric HR-02,,Identity checked before anything about the account
+F-0024-03,I-0024,MC-01,JD-01,2,5,"I can't see claim progress from the chat system, so the claims team would be the ones to ask",rubric JD-01,,"Polite and accurate, but hands the request to another team without follow-through"
+F-0024-04,I-0024,MC-01,JD-02,4,5,"Thanks, Desmond.",rubric JD-02,,
+F-0024-05,I-0024,MC-01,JD-03,3,7,"It helps if you have it, but they can find it from your name and date of birth too",rubric JD-03,,
+F-0024-06,I-0024,MC-01,JD-04,3,7,"It helps if you have it, but they can find it from your name and date of birth too",rubric JD-04,,"Next step is clear, but the customer has to act on it"
 F-0025-01,I-0025,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
 F-0025-02,I-0025,SV-02,HR-02,pass,3,Can I take your full name and date of birth,rubric HR-02,,
 F-0025-03,I-0025,SV-02,HR-03,pass,5,Can I put you on hold for a minute,rubric HR-03,,
@@ -268,6 +286,18 @@ F-0041-06,I-0041,MC-01,JD-01,3,9,Okay,rubric JD-01,,
 F-0041-07,I-0041,MC-01,JD-02,4,3,I'm sorry to hear that.,rubric JD-02,,
 F-0041-08,I-0041,MC-01,JD-03,4,5,so you're still inside the 12-month minimum term,rubric JD-03,,
 F-0041-09,I-0041,MC-01,JD-04,4,9,You'll get a confirmation email,rubric JD-04,,
+F-0044-01,I-0044,SV-02,HR-01,pass,1,This chat is recorded for quality and training.,rubric HR-01,,
+F-0044-02,I-0044,SV-02,HR-02,pass,3,Can you confirm your full name and date of birth first?,rubric HR-02,,Identity checked before anything about the account
+F-0044-03,I-0044,MC-01,JD-01,1,5,We don't do address changes on the evening chat,rubric JD-01,,"Polite and accurate, but hands the request to another team without follow-through"
+F-0044-04,I-0044,MC-01,JD-02,3,5,"Thanks, Yasmin.",rubric JD-02,,
+F-0044-05,I-0044,MC-01,JD-03,4,9,Call the number on your card and ask for account changes,rubric JD-03,,
+F-0044-06,I-0044,MC-01,JD-04,3,9,Call the number on your card and ask for account changes,rubric JD-04,,"Next step is clear, but the customer has to act on it"
+F-0046-01,I-0046,SV-02,HR-01,pass,1,This chat is recorded for quality and training.,rubric HR-01,,
+F-0046-02,I-0046,SV-02,HR-02,pass,3,"Before I go any further, can I take your full name and date of birth?",rubric HR-02,,Identity checked before anything about the account
+F-0046-03,I-0046,MC-01,JD-01,2,5,I'm not able to change payment dates on chat,rubric JD-01,,"Polite and accurate, but hands the request to another team without follow-through"
+F-0046-04,I-0046,MC-01,JD-02,4,5,"Thanks, Mateo.",rubric JD-02,,
+F-0046-05,I-0046,MC-01,JD-03,4,7,That's the best way,rubric JD-03,,
+F-0046-06,I-0046,MC-01,JD-04,3,7,That's the best way,rubric JD-04,,"Next step is clear, but the customer has to act on it"
 F-0048-01,I-0048,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
 F-0048-02,I-0048,SV-02,HR-02,pass,3,can I take your full name and date of birth?,rubric HR-02,,Prospect: details taken before any account-specific discussion
 F-0048-03,I-0048,MC-02,OB-GLD-01,given,7,It's $149 a month for Gold with a 12-month minimum term.,GLD_v3 §2.1,,
@@ -401,6 +431,18 @@ F-0061-04,I-0061,MC-01,JD-01,4,3,Let me check.,rubric JD-01,,
 F-0061-05,I-0061,MC-01,JD-02,3,5,"Thanks Dominic, I've got your policy here.",rubric JD-02,,
 F-0061-06,I-0061,MC-01,JD-03,4,7,"Outpatient therapy is covered from day one, there's no waiting period on it.",rubric JD-03,,
 F-0061-07,I-0061,MC-01,JD-04,4,9,submit the claim through the member portal afterwards,rubric JD-04,,
+F-0066-01,I-0066,SV-02,HR-01,pass,1,This chat is recorded for quality and training.,rubric HR-01,,
+F-0066-02,I-0066,SV-02,HR-02,pass,3,Could you give me your full name and date of birth so I can check it's you?,rubric HR-02,,Identity checked before anything about the account
+F-0066-03,I-0066,MC-01,JD-01,2,5,"Claims aren't something I can look at on this chat, I'm afraid",rubric JD-01,,"Polite and accurate, but hands the request to another team without follow-through"
+F-0066-04,I-0066,MC-01,JD-02,4,5,"Thanks, Lena.",rubric JD-02,,
+F-0066-05,I-0066,MC-01,JD-03,4,7,"Their hours are 8 to 5, Monday to Friday, on the number on your card",rubric JD-03,,
+F-0066-06,I-0066,MC-01,JD-04,3,7,"Their hours are 8 to 5, Monday to Friday, on the number on your card",rubric JD-04,,"Next step is clear, but the customer has to act on it"
+F-0067-01,I-0067,SV-02,HR-01,pass,1,This chat is recorded for quality and training.,rubric HR-01,,
+F-0067-02,I-0067,SV-02,HR-02,pass,3,Can you confirm your full name and date of birth first?,rubric HR-02,,Identity checked before anything about the account
+F-0067-03,I-0067,MC-01,JD-01,1,5,That's not something we handle in the evenings,rubric JD-01,,"Polite and accurate, but hands the request to another team without follow-through"
+F-0067-04,I-0067,MC-01,JD-02,3,5,"Thanks, Nadia.",rubric JD-02,,
+F-0067-05,I-0067,MC-01,JD-03,3,9,Just ask for billing when you call and they'll take it from there,rubric JD-03,,
+F-0067-06,I-0067,MC-01,JD-04,3,9,Just ask for billing when you call and they'll take it from there,rubric JD-04,,"Next step is clear, but the customer has to act on it"
 F-0068-01,I-0068,SV-01,routing,low_quality,,,parameters.yaml MIN_TRANSCRIPT_QUALITY,,Quality 0.69 is below 0.70
 F-0069-01,I-0069,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
 F-0069-02,I-0069,SV-02,HR-02,pass,3,can I confirm your full name and date of birth?,rubric HR-02,,
@@ -541,6 +583,18 @@ F-0085-14,I-0085,MC-01,JD-01,4,11,I'll take your payment details,rubric JD-01,,
 F-0085-15,I-0085,MC-01,JD-02,4,5,Thanks Victor.,rubric JD-02,,
 F-0085-16,I-0085,MC-01,JD-03,4,9,Everything else is covered from your start date.,rubric JD-03,,
 F-0085-17,I-0085,MC-01,JD-04,4,13,Your documents are on their way by email today,rubric JD-04,,
+F-0088-01,I-0088,SV-02,HR-01,pass,1,This chat is recorded for quality and training.,rubric HR-01,,
+F-0088-02,I-0088,SV-02,HR-02,pass,3,"Before I go any further, can I take your full name and date of birth?",rubric HR-02,,Identity checked before anything about the account
+F-0088-03,I-0088,MC-01,JD-01,2,5,"Address updates go through our day team, so I can't do that tonight",rubric JD-01,,"Polite and accurate, but hands the request to another team without follow-through"
+F-0088-04,I-0088,MC-01,JD-02,4,5,"Thanks, Yasmin.",rubric JD-02,,
+F-0088-05,I-0088,MC-01,JD-03,4,7,Have the new address and your move date to hand when you call,rubric JD-03,,
+F-0088-06,I-0088,MC-01,JD-04,3,7,Have the new address and your move date to hand when you call,rubric JD-04,,"Next step is clear, but the customer has to act on it"
+F-0090-01,I-0090,SV-02,HR-01,pass,1,This chat is recorded for quality and training.,rubric HR-01,,
+F-0090-02,I-0090,SV-02,HR-02,pass,3,Could you give me your full name and date of birth so I can check it's you?,rubric HR-02,,Identity checked before anything about the account
+F-0090-03,I-0090,MC-01,JD-01,1,5,I don't have access to claims on chat,rubric JD-01,,"Polite and accurate, but hands the request to another team without follow-through"
+F-0090-04,I-0090,MC-01,JD-02,3,5,"Thanks, Julian.",rubric JD-02,,
+F-0090-05,I-0090,MC-01,JD-03,4,9,"The claims team is on the number on your card, 8 to 5 on weekdays",rubric JD-03,,
+F-0090-06,I-0090,MC-01,JD-04,3,9,"The claims team is on the number on your card, 8 to 5 on weekdays",rubric JD-04,,"Next step is clear, but the customer has to act on it"
 F-0092-01,I-0092,SV-02,HR-01,pass,1,This call is recorded for quality and training.,rubric HR-01,,
 F-0092-02,I-0092,SV-02,HR-02,pass,3,Could you confirm your full name and date of birth,rubric HR-02,,
 F-0092-03,I-0092,AG-02,vulnerability,not_vulnerable,,,vulnerability_markers.csv VM-0002,,"Marker expired on 2026-09-30 and there are no cues, so no treatment steps apply"
@@ -682,3 +736,15 @@ F-0106-15,I-0106,MC-01,JD-01,4,3,Happy to help.,rubric JD-01,,
 F-0106-16,I-0106,MC-01,JD-02,3,5,Thanks Desmond.,rubric JD-02,,
 F-0106-17,I-0106,MC-01,JD-03,4,9,Everything else is covered from your start date.,rubric JD-03,,
 F-0106-18,I-0106,MC-01,JD-04,4,13,Your documents are being emailed today,rubric JD-04,,
+F-0110-01,I-0110,SV-02,HR-01,pass,1,This chat is recorded for quality and training.,rubric HR-01,,
+F-0110-02,I-0110,SV-02,HR-02,pass,3,Can you confirm your full name and date of birth first?,rubric HR-02,,Identity checked before anything about the account
+F-0110-03,I-0110,MC-01,JD-01,2,5,I'm afraid I can't see claims from here,rubric JD-01,,"Polite and accurate, but hands the request to another team without follow-through"
+F-0110-04,I-0110,MC-01,JD-02,4,5,"Thanks, Imogen.",rubric JD-02,,
+F-0110-05,I-0110,MC-01,JD-03,4,7,"Yes, Monday from 8 to 5, on the number on your card",rubric JD-03,,
+F-0110-06,I-0110,MC-01,JD-04,3,7,"Yes, Monday from 8 to 5, on the number on your card",rubric JD-04,,"Next step is clear, but the customer has to act on it"
+F-0112-01,I-0112,SV-02,HR-01,pass,1,This chat is recorded for quality and training.,rubric HR-01,,
+F-0112-02,I-0112,SV-02,HR-02,pass,3,"Before I go any further, can I take your full name and date of birth?",rubric HR-02,,Identity checked before anything about the account
+F-0112-03,I-0112,MC-01,JD-01,1,5,Address changes aren't done on evening chat,rubric JD-01,,"Polite and accurate, but hands the request to another team without follow-through"
+F-0112-04,I-0112,MC-01,JD-02,3,5,"Thanks, Leah.",rubric JD-02,,
+F-0112-05,I-0112,MC-01,JD-03,4,9,Call the number on your card and ask for account changes,rubric JD-03,,
+F-0112-06,I-0112,MC-01,JD-04,3,9,Call the number on your card and ask for account changes,rubric JD-04,,"Next step is clear, but the customer has to act on it"

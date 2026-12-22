@@ -1,0 +1,11 @@
+interaction_id: I-0110
+---
+1 | 18:09:21 | 18:09:21 | R-10 | Hi, you're through to Jonah at Cedarline. This chat is recorded for quality and training. How can I help?
+2 | 18:09:53 | 18:09:53 | CUSTOMER | Hi, can you tell me if my hospital claim has gone through? I sent it in a couple of weeks ago.
+3 | 18:10:27 | 18:10:27 | R-10 | Can you confirm your full name and date of birth first?
+4 | 18:11:05 | 18:11:05 | CUSTOMER | Imogen Okafor, December 19, 1972
+5 | 18:12:00 | 18:12:00 | R-10 | Thanks, Imogen. I'm afraid I can't see claims from here. The claims team can tell you, and they're open again on Monday from 8.
+6 | 18:12:51 | 18:12:51 | CUSTOMER | Monday, okay.
+7 | 18:13:18 | 18:13:18 | R-10 | Yes, Monday from 8 to 5, on the number on your card. Have your claim reference ready if you can.
+8 | 18:13:42 | 18:13:42 | CUSTOMER | Thanks.
+9 | 18:14:16 | 18:14:16 | R-10 | You're welcome. Have a good weekend.

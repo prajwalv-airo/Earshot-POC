@@ -1,0 +1,11 @@
+interaction_id: I-0088
+---
+1 | 17:28:38 | 17:28:38 | R-12 | Good evening, this is Luis from Cedarline. This chat is recorded for quality and training. What can I do for you?
+2 | 17:29:06 | 17:29:06 | CUSTOMER | Hi, I'm moving next week and want to update my address before then.
+3 | 17:29:42 | 17:29:42 | R-12 | Before I go any further, can I take your full name and date of birth?
+4 | 17:30:20 | 17:30:20 | CUSTOMER | Yasmin Petrov, February 28, 1971
+5 | 17:31:18 | 17:31:18 | R-12 | Thanks, Yasmin. Address updates go through our day team, so I can't do that tonight. If you call them tomorrow between 8 and 5 they can change it before you move.
+6 | 17:32:09 | 17:32:09 | CUSTOMER | Okay, sounds good.
+7 | 17:32:32 | 17:32:32 | R-12 | Have the new address and your move date to hand when you call.
+8 | 17:32:57 | 17:32:57 | CUSTOMER | Will do.
+9 | 17:33:31 | 17:33:31 | R-12 | Thanks, and good luck with the move.

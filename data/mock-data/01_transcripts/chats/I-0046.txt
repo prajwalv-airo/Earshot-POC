@@ -1,0 +1,11 @@
+interaction_id: I-0046
+---
+1 | 18:26:04 | 18:26:04 | R-10 | Good evening, this is Jonah from Cedarline. This chat is recorded for quality and training. What can I do for you?
+2 | 18:26:35 | 18:26:35 | CUSTOMER | Evening. Can I change the day my premium comes out? The 1st is a bit early for me now.
+3 | 18:27:11 | 18:27:11 | R-10 | Before I go any further, can I take your full name and date of birth?
+4 | 18:27:49 | 18:27:49 | CUSTOMER | Mateo Rourke, December 20, 1954
+5 | 18:28:44 | 18:28:44 | R-10 | Thanks, Mateo. I'm not able to change payment dates on chat. Our billing team does that, and they're in from 8 to 5 on weekdays.
+6 | 18:29:37 | 18:29:37 | CUSTOMER | Ah, okay. I'll ring them tomorrow then.
+7 | 18:30:02 | 18:30:02 | R-10 | That's the best way. Tell them which date you'd like and they'll confirm it by email.
+8 | 18:30:27 | 18:30:27 | CUSTOMER | Perfect, thanks.
+9 | 18:31:03 | 18:31:03 | R-10 | Thanks for your message. Enjoy the rest of your evening.

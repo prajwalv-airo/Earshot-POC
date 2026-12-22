@@ -1,0 +1,13 @@
+interaction_id: I-0044
+---
+1 | 17:06:34 | 17:06:34 | R-11 | Hi, you're through to Kara at Cedarline. This chat is recorded for quality and training. How can I help?
+2 | 17:07:03 | 17:07:03 | CUSTOMER | Hi there. I need to change my address, I've moved to a new flat.
+3 | 17:07:37 | 17:07:37 | R-11 | Can you confirm your full name and date of birth first?
+4 | 17:08:15 | 17:08:15 | CUSTOMER | Yasmin Delgado, September 11, 1981
+5 | 17:09:07 | 17:09:07 | R-11 | Thanks, Yasmin. We don't do address changes on the evening chat. That's a job for the day team.
+6 | 17:10:03 | 17:10:03 | CUSTOMER | Is there no way to note it down tonight so it's done?
+7 | 17:10:29 | 17:10:29 | R-11 | Not from my side, sorry. You'll need to contact them yourself tomorrow, any time between 8 and 5.
+8 | 17:10:55 | 17:10:55 | CUSTOMER | Okay, I'll do that.
+9 | 17:11:31 | 17:11:31 | R-11 | Call the number on your card and ask for account changes.
+10 | 17:12:09 | 17:12:09 | CUSTOMER | Thanks.
+11 | 17:12:55 | 17:12:55 | R-11 | You're welcome. Goodnight.

@@ -1,0 +1,13 @@
+interaction_id: I-0090
+---
+1 | 18:14:37 | 18:14:37 | R-10 | Hello, Jonah here at Cedarline. This chat is recorded for quality and training. How can I help tonight?
+2 | 18:15:07 | 18:15:07 | CUSTOMER | Hi, I wanted to find out if my claim for a GP visit has been paid yet.
+3 | 18:15:44 | 18:15:44 | R-10 | Could you give me your full name and date of birth so I can check it's you?
+4 | 18:16:22 | 18:16:22 | CUSTOMER | Julian Osei, September 9, 1954
+5 | 18:17:13 | 18:17:13 | R-10 | Thanks, Julian. I don't have access to claims on chat. You'll need to ask the claims team.
+6 | 18:18:08 | 18:18:08 | CUSTOMER | Can you check with them and get back to me?
+7 | 18:18:34 | 18:18:34 | R-10 | Sorry, we can't call customers back from the evening chat. Best to contact them yourself tomorrow from 8.
+8 | 18:18:58 | 18:18:58 | CUSTOMER | Alright.
+9 | 18:19:36 | 18:19:36 | R-10 | The claims team is on the number on your card, 8 to 5 on weekdays.
+10 | 18:20:15 | 18:20:15 | CUSTOMER | Okay, thanks.
+11 | 18:21:04 | 18:21:04 | R-10 | Thanks for getting in touch. Bye for now.

@@ -109,6 +109,7 @@ word (the validator checks). A missing disclosure has no quote.
    |---|---|---|
    | P1 Wrong fee (+VS-03, VS-09) | `build/p1_wrong_fee.py` | Done: 21 interactions, 36 exceptions, 2 clusters |
    | P2 Waiting period | `build/p2_waiting_period.py` | Done: 12 interactions, 10 exceptions, 1 cluster |
+   | P3 Evening ownership | `build/p3_evening_ownership.py` | Done: 11 chats, 0 exceptions, 1 cluster (not attributable) |
    | VS-05 Terms change mid-batch | `build/vs05_terms_change.py` | Done: 4 interactions, all accurate against their own version |
    | VS-02 Paraphrased disclosure | `build/vs02_paraphrase.py` | Done: 2 interactions, every disclosure given in the rep's own words |
    | VS-01 Sale becomes complaint | `build/vs01_sale_to_complaint.py` | Done: 2 interactions, 4 exceptions |

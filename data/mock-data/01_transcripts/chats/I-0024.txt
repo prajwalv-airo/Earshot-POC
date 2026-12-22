@@ -1,0 +1,11 @@
+interaction_id: I-0024
+---
+1 | 19:02:16 | 19:02:16 | R-11 | Hello, Kara here at Cedarline. This chat is recorded for quality and training. How can I help tonight?
+2 | 19:02:46 | 19:02:46 | CUSTOMER | Hi, I sent in a dental claim last week and wanted to check where it's got to.
+3 | 19:03:23 | 19:03:23 | R-11 | Could you give me your full name and date of birth so I can check it's you?
+4 | 19:04:01 | 19:04:01 | CUSTOMER | Desmond Adams, January 4, 1989
+5 | 19:04:58 | 19:04:58 | R-11 | Thanks, Desmond. I can't see claim progress from the chat system, so the claims team would be the ones to ask. They're back in at 8 tomorrow morning.
+6 | 19:05:51 | 19:05:51 | CUSTOMER | Okay. Do I need my claim number?
+7 | 19:06:17 | 19:06:17 | R-11 | It helps if you have it, but they can find it from your name and date of birth too.
+8 | 19:06:42 | 19:06:42 | CUSTOMER | Great, thanks.
+9 | 19:07:16 | 19:07:16 | R-11 | No problem. Have a good evening.

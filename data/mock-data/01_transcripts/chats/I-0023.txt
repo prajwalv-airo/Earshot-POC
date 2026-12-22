@@ -1,0 +1,13 @@
+interaction_id: I-0023
+---
+1 | 17:43:43 | 17:43:43 | R-12 | Good evening, this is Luis from Cedarline. This chat is recorded for quality and training. What can I do for you?
+2 | 17:44:14 | 17:44:14 | CUSTOMER | Hello, could I move my monthly payment to later in the month? My payday has changed to the 20th.
+3 | 17:44:50 | 17:44:50 | R-12 | Before I go any further, can I take your full name and date of birth?
+4 | 17:45:28 | 17:45:28 | CUSTOMER | Leah Mendel, November 2, 1952
+5 | 17:46:21 | 17:46:21 | R-12 | Thanks, Leah. That's another team, I'm afraid. Payment dates are handled by billing and they only work during the day.
+6 | 17:47:16 | 17:47:16 | CUSTOMER | Could you pass a message on to them for me?
+7 | 17:47:44 | 17:47:44 | R-12 | Sorry, I can't send it over from here. It needs to come from you, by phone between 8 and 5 on a weekday.
+8 | 17:48:09 | 17:48:09 | CUSTOMER | Right, okay.
+9 | 17:48:47 | 17:48:47 | R-12 | When you call, just ask for billing and tell them the date you'd like.
+10 | 17:49:26 | 17:49:26 | CUSTOMER | Okay, thanks.
+11 | 17:50:14 | 17:50:14 | R-12 | You're welcome. Have a good night.
