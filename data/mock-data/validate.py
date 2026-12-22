@@ -97,6 +97,11 @@ if not rubric.get("version") or d(str(rubric.get("effective_from"))) > B0:
 for t in terms:
     if not (ROOT / t["document"]).exists():
         err(f"terms_versions.csv: missing {t['document']}")
+for t in read(S / "training_records.csv"):
+    if t.get("status") not in ("completed", "in_progress", "assigned", "overdue"):
+        err(f"training_records.csv {t['record_id']}: status must be completed, in_progress, assigned or overdue")
+    elif t["status"] == "completed" and not t["completed_on"]:
+        err(f"training_records.csv {t['record_id']}: completed but no completed_on date")
 for a in read(S / "knowledge_article_index.csv"):
     if a["document"] and not (ROOT / a["document"]).exists():
         err(f"knowledge_article_index.csv: missing {a['document']}")
