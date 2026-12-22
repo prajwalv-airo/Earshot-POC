@@ -134,3 +134,11 @@ def test_a_missing_recording_is_not_hidden(tmp_path, monkeypatch):
     monkeypatch.setattr(settings, "replay_dir", tmp_path)
     with pytest.raises(ReplayMiss):
         assess_claims(ROW, TURNS)
+
+
+def test_one_false_statement_listed_twice_is_one_claim():
+    claim = submit().tool_calls[0]["args"]["claims"][0]
+    again = claim | {"claim_type": "other", "quote": "early cancellation fee"}
+    different = claim | {"claim_type": "minimum_term", "quote": "12-month minimum term"}
+    out = run(LOOKUP, call("submit_claims", "s1", claims=[again, claim, different]))
+    assert [c.claim_type for c in out] == ["early_cancellation_fee", "minimum_term"]
