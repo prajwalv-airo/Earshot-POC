@@ -1,0 +1,17 @@
+interaction_id: I-0017
+---
+1 | 00:00:00 | 00:00:06 | R-02 | Hi, Cedarline, Ben here. Just so you know, this call is recorded for quality and training.
+2 | 00:00:08 | 00:00:14 | CUSTOMER | Hi Ben. I'm after the Gold plan, but I want the honest version, not the sales pitch.
+3 | 00:00:15 | 00:00:22 | R-02 | Ha, fair enough. Can I grab your name and date of birth so I'm quoting the right price?
+4 | 00:00:24 | 00:00:26 | CUSTOMER | Grace Brennan, August 5, 1973.
+5 | 00:00:27 | 00:00:34 | R-02 | Thanks Grace. So, honestly: you're looking at 149 dollars every month, and you're signing up for a year at least.
+6 | 00:00:36 | 00:00:39 | CUSTOMER | And if I want out before then?
+7 | 00:00:40 | 00:00:51 | R-02 | If you leave before that first year's up, it costs a hundred and fifty to get out. That doesn't apply if you change your mind in the first two weeks, though.
+8 | 00:00:53 | 00:00:56 | CUSTOMER | Got it. What can't I claim for straight away?
+9 | 00:00:57 | 00:01:07 | R-02 | You'll wait 90 days before you can claim on dental, and anything you had before you joined takes 180 days. The rest works from your first day.
+10 | 00:01:09 | 00:01:11 | CUSTOMER | Okay, that's straightforward. Sign me up.
+11 | 00:01:12 | 00:01:14 | R-02 | Will do. Card or bank details?
+12 | 00:01:16 | 00:01:17 | CUSTOMER | Card.
+13 | 00:01:59 | 00:02:11 | R-02 | Done. The paperwork lands in your inbox today. If you read it and decide it's not for you, you've got two weeks from getting it to back out and get every cent back.
+14 | 00:02:13 | 00:02:14 | CUSTOMER | Perfect. Thanks, Ben.
+15 | 00:02:15 | 00:02:16 | R-02 | Cheers, Grace. Take care.

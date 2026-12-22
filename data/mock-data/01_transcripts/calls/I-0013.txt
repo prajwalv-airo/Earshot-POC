@@ -1,0 +1,13 @@
+interaction_id: I-0013
+---
+1 | 00:00:00 | 00:00:06 | R-07 | Cedarline, Grace speaking. This call is recorded for quality and training. How can I help?
+2 | 00:00:08 | 00:00:15 | CUSTOMER | Hi, I have the Platinum plan. I've got a physio appointment next Tuesday for my knee. Is that covered?
+3 | 00:00:16 | 00:00:21 | R-07 | Let me check. Can you confirm your full name and date of birth first?
+4 | 00:00:23 | 00:00:25 | CUSTOMER | Gideon Quinn, October 24, 1953.
+5 | 00:00:26 | 00:00:30 | R-07 | Thanks Gideon, I've got your policy here. It started on October 29.
+6 | 00:00:32 | 00:00:33 | CUSTOMER | That's right.
+7 | 00:00:34 | 00:00:40 | R-07 | Yes, that's fine. Outpatient therapy is covered from day one on Platinum, so there's no waiting period.
+8 | 00:00:42 | 00:00:46 | CUSTOMER | Great, that's a relief. Do I need to do anything first?
+9 | 00:00:47 | 00:00:54 | R-07 | Just keep the receipt and submit the claim through the member portal afterwards. Anything else I can help with?
+10 | 00:00:56 | 00:00:57 | CUSTOMER | No, that's everything. Thanks.
+11 | 00:00:58 | 00:01:00 | R-07 | You're welcome, Gideon. Take care.

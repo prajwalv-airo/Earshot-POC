@@ -1,0 +1,13 @@
+interaction_id: I-0096
+---
+1 | 00:00:00 | 00:00:07 | R-14 | Thanks for calling Cedarline, this is Nate. This call is recorded for quality and training. How can I help today?
+2 | 00:00:09 | 00:00:16 | CUSTOMER | Hi, I'd like to cancel my Gold policy. I don't think I'm using it enough to be worth it.
+3 | 00:00:17 | 00:00:25 | R-14 | I'm sorry to hear that. Before I go into your account, can I confirm your full name and date of birth?
+4 | 00:00:27 | 00:00:29 | CUSTOMER | Nadia Fairley, May 8, 1958.
+5 | 00:00:30 | 00:00:42 | R-14 | Thank you, Nadia. I can see your cover started on October 23, so you're still inside the 12-month minimum term. If you cancel now, there's an early cancellation fee of a hundred dollars.
+6 | 00:00:44 | 00:00:46 | CUSTOMER | Oh. I didn't know that.
+7 | 00:00:47 | 00:00:56 | R-14 | Before you decide, your 90-day dental waiting period runs from your start date, so it's nearly finished. After that, check-ups and fillings are covered.
+8 | 00:00:58 | 00:01:03 | CUSTOMER | Right, I didn't realise the dental wait was nearly over. I'll stay for now.
+9 | 00:01:04 | 00:01:09 | R-14 | Great, I've kept the policy as it is. Nothing changes on your side.
+10 | 00:01:11 | 00:01:12 | CUSTOMER | Thanks.
+11 | 00:01:13 | 00:01:15 | R-14 | You're welcome, Nadia. Take care.

@@ -1,0 +1,15 @@
+interaction_id: I-0032
+---
+1 | 00:00:00 | 00:00:05 | R-04 | Thanks for calling Cedarline, [inaudible] David. This call is recorded for quality and training.
+2 | 00:00:07 | 00:00:10 | CUSTOMER | Hi, I'm [inaudible] about the Standard [inaudible].
+3 | 00:00:11 | 00:00:15 | R-04 | Of course. Can I [inaudible] full name and date of birth?
+4 | 00:00:17 | 00:00:18 | CUSTOMER | Felix Castillo, [inaudible] 1955.
+5 | 00:00:19 | 00:00:25 | R-04 | Thanks Felix. Standard is $89 [inaudible], no minimum term, and [inaudible] 30 days' notice if you [inaudible].
+6 | 00:00:27 | 00:00:28 | CUSTOMER | [inaudible] waiting [inaudible]?
+7 | 00:00:29 | 00:00:33 | R-04 | Dental is 180 days and [inaudible] conditions are [inaudible] days.
+8 | 00:00:35 | 00:00:36 | CUSTOMER | Okay, [inaudible] go ahead.
+9 | 00:00:37 | 00:00:39 | R-04 | [inaudible] card number when you're ready.
+10 | 00:00:41 | 00:00:42 | CUSTOMER | [inaudible]
+11 | 00:01:15 | 00:01:21 | R-04 | That's all [inaudible]. Documents by email today, and you've [inaudible] 14 days from [inaudible] full refund.
+12 | 00:01:23 | 00:01:24 | CUSTOMER | [inaudible] thanks.
+13 | 00:01:25 | 00:01:26 | R-04 | Thank you, Felix. [inaudible]

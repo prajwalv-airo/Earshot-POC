@@ -1,0 +1,17 @@
+interaction_id: I-0001
+---
+1 | 00:00:00 | 00:00:05 | R-06 | Good morning, Cedarline, Faisal speaking. This call is recorded for quality and training.
+2 | 00:00:07 | 00:00:12 | CUSTOMER | Hi, I'm pricing up health cover and I'd like to know what Gold costs.
+3 | 00:00:13 | 00:00:19 | R-06 | Sure. If I take your full name and date of birth I can quote you properly.
+4 | 00:00:21 | 00:00:23 | CUSTOMER | Owen Iyer, May 11, 1992.
+5 | 00:00:24 | 00:00:31 | R-06 | Thanks, Owen. Gold would be $149 a month, and you'd be signing up for at least 12 months.
+6 | 00:00:33 | 00:00:36 | CUSTOMER | Okay. What if I needed to stop before that?
+7 | 00:00:37 | 00:00:47 | R-06 | Then there's a $150 early cancellation fee if you're still inside the 12 months. You wouldn't pay it if you cancelled in the first 14 days.
+8 | 00:00:49 | 00:00:52 | CUSTOMER | And can I use everything right away?
+9 | 00:00:53 | 00:01:00 | R-06 | Not quite everything. You'd wait 90 days for dental, and 180 days for any condition you already have.
+10 | 00:01:02 | 00:01:08 | CUSTOMER | Got it. That's more than I've budgeted for this year, so I'll leave it for now.
+11 | 00:01:09 | 00:01:17 | R-06 | That's no problem at all. Would it help if I noted the quote down in case you come back to it?
+12 | 00:01:19 | 00:01:20 | CUSTOMER | Yes, please do.
+13 | 00:01:21 | 00:01:27 | R-06 | I've saved it under your name, Owen. Just give us a call if anything changes.
+14 | 00:01:29 | 00:01:31 | CUSTOMER | Will do. Thanks for your time.
+15 | 00:01:32 | 00:01:35 | R-06 | Thanks for calling. Have a good day.

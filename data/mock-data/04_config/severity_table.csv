@@ -1,0 +1,7 @@
+failure_type,severity
+inaccurate_claim,high
+vulnerability_treatment_failure,high
+missing_disclosure,medium
+complaint_not_logged,medium
+complaint_not_acknowledged,medium
+partial_disclosure,low

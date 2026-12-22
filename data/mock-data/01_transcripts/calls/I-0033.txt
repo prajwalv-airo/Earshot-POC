@@ -1,0 +1,17 @@
+interaction_id: I-0033
+---
+1 | 00:00:00 | 00:00:06 | R-08 | Cedarline, Hector speaking. This call is recorded for quality and training. What can I help with?
+2 | 00:00:08 | 00:00:12 | CUSTOMER | Hi, I'd like to move my payment date, if that's possible.
+3 | 00:00:13 | 00:00:18 | R-08 | It is. Can I take your full name and date of birth first?
+4 | 00:00:20 | 00:00:22 | CUSTOMER | Gideon Blake, June 10, 1994.
+5 | 00:00:23 | 00:00:26 | R-08 | Thanks, Gideon. Which date would suit you?
+6 | 00:00:28 | 00:00:32 | CUSTOMER | The 15th, please. It lines up better with my other bills.
+7 | 00:00:44 | 00:00:48 | R-08 | That's done. It'll come out on the 15th from December.
+8 | 00:00:50 | 00:00:51 | CUSTOMER | Great, that was easy.
+9 | 00:00:52 | 00:01:07 | R-08 | While I've got your account open, I can see the note from last month. I'm sorry for your loss. There's no need to go into it, I just wanted to ask if there's anything we can make easier for you.
+10 | 00:01:09 | 00:01:12 | CUSTOMER | That's kind, but no, I'm all set, thanks.
+11 | 00:01:13 | 00:01:24 | R-08 | Of course. The support note stays on your account, so you won't have to explain anything again when you call. If you'd like it changed or added to, just say.
+12 | 00:01:26 | 00:01:28 | CUSTOMER | No, leave it as it is.
+13 | 00:01:29 | 00:01:35 | R-08 | Will do. I'm emailing you confirmation of the new payment date now. Is there anything else?
+14 | 00:01:37 | 00:01:38 | CUSTOMER | No, that's everything. Thanks.
+15 | 00:01:39 | 00:01:40 | R-08 | Take care, Gideon.

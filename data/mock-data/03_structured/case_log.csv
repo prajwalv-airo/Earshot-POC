@@ -1,0 +1,5 @@
+case_id,customer_id,interaction_id,opened_on,category,acknowledged_on,resolved_on,resolved_first_contact,status
+CS-0001,C-0025,I-0025,2026-11-10,billing,,2026-11-10,true,closed
+CS-0002,C-0049,I-0049,2026-11-11,claims,2026-11-13,,false,open
+CS-0003,C-0058,,2026-08-14,service,2026-08-17,2026-08-25,false,closed
+CS-0004,C-0101,I-0101,2026-11-17,service,2026-11-19,,false,open

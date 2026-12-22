@@ -1,0 +1,6 @@
+change_id,script_id,from_version,to_version,effective_from,used_by_queues,changed_by,change_summary
+SC-00,SCR-PLT-SALES,v2,v3,2026-08-04,sales;retention,Ops Content Team,Benefits section now points reps to KA-212
+SC-01,SCR-GLD-SALES,v4,v5,2026-10-01,sales;retention,Ops Content Team,Early cancellation fee updated to $150 to match GLD v3
+SC-02,SCR-STD-SALES,v2,v3,2026-11-12,sales,Ops Content Team,Monthly premium updated to $94 to match STD v3
+SC-03,SCR-GLD-SALES,v5,v6,2026-11-10,sales;retention,Ops Content Team,Opening and needs-discovery sections restructured; cost and term section rebuilt from template
+SC-04,SCR-SVC-GENERAL,v8,v9,2026-11-09,servicing,Ops Content Team,Hold announcement wording shortened

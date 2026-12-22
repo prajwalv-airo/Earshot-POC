@@ -1,0 +1,12 @@
+contact_id,customer_id,contact_at,channel,reason,summary
+CH-0004,C-0096,2026-08-06T12:55:00-06:00,call,claim,Checked the status of a claim; told it was being processed.
+CH-0010,C-0110,2026-08-20T13:34:00-06:00,chat,claim,Checked the status of a claim; told it was being processed.
+CH-0002,C-0066,2026-08-21T10:19:00-06:00,chat,claim,Checked the status of a claim; told it was being processed.
+CH-0008,C-0051,2026-08-22T12:17:00-06:00,call,documents,Asked for a copy of the policy schedule; sent by email.
+CH-0009,C-0025,2026-09-03T16:58:00-06:00,call,payment,Changed the direct debit date.
+CH-0003,C-0073,2026-09-23T11:21:00-06:00,chat,address,Updated the postal address.
+CH-0001,C-0033,2026-10-02T11:20:00-06:00,call,account update,Customer called to update account details after a death in the family. Support note added.
+CH-0011,C-0090,2026-10-03T11:18:00-06:00,call,documents,Asked for a copy of the policy schedule; sent by email.
+CH-0007,C-0045,2026-10-17T10:37:00-06:00,chat,documents,Asked for a copy of the policy schedule; sent by email.
+CH-0006,C-0042,2026-10-22T13:50:00-06:00,chat,claim,Checked the status of a claim; told it was being processed.
+CH-0005,C-0008,2026-10-23T12:17:00-06:00,call,documents,Asked for a copy of the policy schedule; sent by email.

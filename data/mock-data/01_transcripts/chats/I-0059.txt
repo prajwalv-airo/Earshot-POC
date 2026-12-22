@@ -1,0 +1,13 @@
+interaction_id: I-0059
+---
+1 | 12:24:26 | 12:24:26 | R-14 | Hi, this is Nate from Cedarline. This chat is recorded for quality and training. How can I help?
+2 | 12:24:59 | 12:24:59 | CUSTOMER | Hi. I want to cancel my Gold policy. I've been offered cover through my new job so I don't need this anymore.
+3 | 12:25:39 | 12:25:39 | R-14 | Sorry to hear you're thinking of leaving. Before I look at the account, can you confirm your full name and date of birth?
+4 | 12:26:17 | 12:26:17 | CUSTOMER | Silas Tran, August 26, 1973.
+5 | 12:27:15 | 12:27:15 | R-14 | Thank you, Silas. I can see your cover started on October 12, so you're still inside the 12-month minimum term. If you cancel now, there's an early cancellation fee of $100.
+6 | 12:28:09 | 12:28:09 | CUSTOMER | Right. Is there anything else I should know?
+7 | 12:28:37 | 12:28:37 | R-14 | Just that once it's cancelled your cover stops the same day. Is there anything that would make you want to stay with us?
+8 | 12:29:07 | 12:29:07 | CUSTOMER | Thanks, but I'll be covered at work, so please go ahead and cancel.
+9 | 12:29:49 | 12:29:49 | R-14 | Understood. The policy is cancelled from today and the fee goes on the final bill. A confirmation email is on its way.
+10 | 12:30:27 | 12:30:27 | CUSTOMER | Thanks.
+11 | 12:31:14 | 12:31:14 | R-14 | You're welcome, Silas. Take care.

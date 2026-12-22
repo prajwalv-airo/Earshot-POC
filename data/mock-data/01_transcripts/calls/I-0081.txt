@@ -1,0 +1,13 @@
+interaction_id: I-0081
+---
+1 | 00:00:00 | 00:00:07 | R-15 | Thanks for calling Cedarline, this is Olivia. This call is recorded for quality and training. How can I help today?
+2 | 00:00:09 | 00:00:14 | CUSTOMER | Hi, I'd like to cancel my Gold policy. I found something cheaper elsewhere.
+3 | 00:00:15 | 00:00:23 | R-15 | I'm sorry to hear that. Before I go into your account, can I confirm your full name and date of birth?
+4 | 00:00:25 | 00:00:27 | CUSTOMER | Mateo Ferreira, November 20, 1965.
+5 | 00:00:28 | 00:00:39 | R-15 | Thank you, Mateo. I can see your cover started on October 21, so you're still inside the 12-month minimum term. If you cancel now, there's an early cancellation fee of $100.
+6 | 00:00:41 | 00:00:44 | CUSTOMER | Right. Is there anything else I should know?
+7 | 00:00:45 | 00:00:54 | R-15 | Just that once it's cancelled your cover stops the same day. Is there anything that would make you want to stay with us?
+8 | 00:00:56 | 00:01:01 | CUSTOMER | Hmm. If there's a fee on top I'll just keep it for now.
+9 | 00:01:02 | 00:01:09 | R-15 | Okay, I've left everything as it is. Your cover carries on as normal and nothing changes on your bill.
+10 | 00:01:11 | 00:01:12 | CUSTOMER | Thanks.
+11 | 00:01:13 | 00:01:15 | R-15 | You're welcome, Mateo. Take care.

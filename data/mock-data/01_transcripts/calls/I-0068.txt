@@ -1,0 +1,13 @@
+interaction_id: I-0068
+---
+1 | 00:00:00 | 00:00:06 | R-14 | Good morning, this is Nate at Cedarline. This call is recorded for quality and training.
+2 | 00:00:08 | 00:00:14 | CUSTOMER | Morning. I'm thinking about [inaudible] my Standard policy and wanted to know how it works.
+3 | 00:00:15 | 00:00:22 | R-14 | I can go through that with you. Can I take your full name and date of birth first?
+4 | 00:00:24 | 00:00:26 | CUSTOMER | Victor Novak, March 4, 1993.
+5 | 00:00:27 | 00:00:34 | R-14 | Thanks, Victor. There's no minimum term and no cancellation fee on Standard. You'd just give us [inaudible] notice.
+6 | 00:00:36 | 00:00:39 | CUSTOMER | Okay, so I could do it [inaudible] time.
+7 | 00:00:40 | 00:00:45 | R-14 | That's right. Is there something about the cover that isn't [inaudible] for you?
+8 | 00:00:47 | 00:00:53 | CUSTOMER | Not really, I'm just going through my outgoings. I think I'll keep it for now.
+9 | 00:00:54 | 00:01:00 | R-14 | That's fine. I've left everything as it is, and you can call us whenever you like.
+10 | 00:01:02 | 00:01:03 | CUSTOMER | Thanks, that's [inaudible].
+11 | 00:01:04 | 00:01:07 | R-14 | You're welcome, Victor. Have a good day.

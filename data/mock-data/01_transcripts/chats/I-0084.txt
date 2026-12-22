@@ -1,0 +1,17 @@
+interaction_id: I-0084
+---
+1 | 12:22:51 | 12:22:51 | R-15 | Hi, you're through to Olivia at Cedarline. This chat is recorded for quality and training. How can I help today?
+2 | 12:23:17 | 12:23:17 | CUSTOMER | Hi, I'd like to cancel my Platinum policy please
+3 | 12:23:56 | 12:23:56 | R-15 | I'm sorry to hear that. Can you confirm your full name and date of birth so I can open your account?
+4 | 12:24:34 | 12:24:34 | CUSTOMER | Hassan Iyer, September 10, 1999
+5 | 12:25:24 | 12:25:24 | R-15 | Thanks, Hassan. I've got it open. Can I ask what's made you think about leaving?
+6 | 12:26:34 | 12:26:34 | CUSTOMER | I signed up in October and got the documents on the 21st, but it only started last week and I've realised the payment comes out on the 5th. I get paid on the 10th so it's simpler to drop it
+7 | 12:27:03 | 12:27:03 | R-15 | That makes sense. I can cancel it for you if that's what you want. Would you stay if the payment came out after your payday?
+8 | 12:27:30 | 12:27:30 | CUSTOMER | Probably, yes. Can you change that?
+9 | 12:28:14 | 12:28:14 | R-15 | Payment dates sit with our servicing team, so I'll bring in a colleague who can do it in this chat. They'll see everything you've told me.
+10 | 12:28:53 | 12:28:53 | SYSTEM | transfer to R-07
+11 | 12:29:54 | 12:29:54 | R-07 | Hi Hassan, Grace here. I've read the chat, so there's no need to repeat anything. I can move your payment to the 12th of each month, starting in December. Would that work?
+12 | 12:30:50 | 12:30:50 | CUSTOMER | Yes that's perfect. I'll keep the policy then
+13 | 12:31:19 | 12:31:19 | R-07 | That's changed for you. Your policy carries on as it is, and I've emailed you confirmation of the new date.
+14 | 12:31:46 | 12:31:46 | CUSTOMER | Thanks both
+15 | 12:32:22 | 12:32:22 | R-07 | You're welcome, Hassan. Have a good afternoon.

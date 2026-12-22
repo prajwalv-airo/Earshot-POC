@@ -1,0 +1,4 @@
+product_code,name,monthly_premium_from_v1,minimum_term_months,has_early_cancellation_fee,notes
+STD,Cedarline Standard,89,0,false,Monthly rolling; cancel any time with 30 days notice
+GLD,Cedarline Gold,149,12,true,12-month minimum term; early cancellation fee applies inside the term
+PLT,Cedarline Platinum,229,12,true,12-month minimum term; outpatient therapy benefit

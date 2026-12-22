@@ -1,0 +1,17 @@
+interaction_id: I-0058
+---
+1 | 00:00:00 | 00:00:08 | R-06 | Hello, you're through to Faisal at Cedarline. This call is recorded for quality and training. What can I do for you?
+2 | 00:00:10 | 00:00:16 | CUSTOMER | Hi. I'm on Standard at the moment and I want to move up to Platinum.
+3 | 00:00:17 | 00:00:21 | R-06 | Good choice. What's your full name and date of birth, please?
+4 | 00:00:23 | 00:00:25 | CUSTOMER | Mateo Fairley, May 26, 1999.
+5 | 00:00:26 | 00:00:32 | R-06 | Thanks Mateo, found you. Platinum is $229 a month, and there's a 12-month minimum term.
+6 | 00:00:34 | 00:00:44 | CUSTOMER | Okay. I hope that gets me someone who answers the phone. I was on hold to your claims line for an hour last week. It's ridiculous.
+7 | 00:00:45 | 00:00:55 | R-06 | Right. So on the cancellation side, if you leave inside those 12 months there's a $200 early cancellation fee. That doesn't apply in your first 14 days.
+8 | 00:00:57 | 00:01:01 | CUSTOMER | Fine. An hour, though. I gave up in the end.
+9 | 00:01:02 | 00:01:10 | R-06 | Okay. The other thing is pre-existing conditions, they have a 90-day waiting period on Platinum. Do you want to go ahead today?
+10 | 00:01:12 | 00:01:13 | CUSTOMER | Yes, go on then.
+11 | 00:01:14 | 00:01:18 | R-06 | Shall I use the card we already have for you?
+12 | 00:01:20 | 00:01:21 | CUSTOMER | Yes, that one's fine.
+13 | 00:01:52 | 00:02:04 | R-06 | Perfect, that's you on Platinum. The new documents will be emailed to you today, and once you've got them you have 14 days to change your mind and get a full refund.
+14 | 00:02:06 | 00:02:07 | CUSTOMER | Okay. Bye.
+15 | 00:02:08 | 00:02:09 | R-06 | Thanks Mateo, bye.

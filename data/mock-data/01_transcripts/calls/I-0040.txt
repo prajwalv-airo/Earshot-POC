@@ -1,0 +1,13 @@
+interaction_id: I-0040
+---
+1 | 00:00:00 | 00:00:07 | R-07 | Hello, Cedarline, this is Grace. This call is recorded for quality and training. What can I do for you?
+2 | 00:00:09 | 00:00:17 | CUSTOMER | Hi, I've got a claim form to send in and I'd rather post it than go online. Where does it go?
+3 | 00:00:18 | 00:00:24 | R-07 | I can help with that. Could I have your full name and date of birth first?
+4 | 00:00:26 | 00:00:28 | CUSTOMER | Mateo Adams, September 2, 1964.
+5 | 00:00:29 | 00:00:33 | R-07 | Thank you, Mateo. Send it to Cedarline Claims, PO Box 4410, Springfield.
+6 | 00:00:35 | 00:00:39 | CUSTOMER | PO Box 4410, Springfield. Got it. Will I hear when it's arrived?
+7 | 00:00:40 | 00:00:51 | R-07 | Yes, claims are acknowledged within 2 business days. If you change your mind about posting it, you can upload it in the member portal under Claims, then New claim.
+8 | 00:00:53 | 00:00:57 | CUSTOMER | I'll stick with the post, but that's good to know.
+9 | 00:00:58 | 00:01:04 | R-07 | That's fine. Keep a copy of the form for yourself, just in case. Anything else today?
+10 | 00:01:06 | 00:01:08 | CUSTOMER | No, that's everything. Thank you.
+11 | 00:01:09 | 00:01:11 | R-07 | You're welcome, Mateo. Bye now.

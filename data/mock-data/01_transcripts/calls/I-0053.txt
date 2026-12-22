@@ -1,0 +1,13 @@
+interaction_id: I-0053
+---
+1 | 00:00:00 | 00:00:06 | R-08 | Cedarline, Hector here. This call is recorded for quality and training. How can I [inaudible]?
+2 | 00:00:08 | 00:00:14 | CUSTOMER | Hi, could you send me [inaudible] of my policy schedule? I can't find the [inaudible].
+3 | 00:00:15 | 00:00:19 | R-08 | Yes, I can do that. What's your [inaudible] and date of birth?
+4 | 00:00:21 | 00:00:23 | CUSTOMER | Owen Castillo, August 20, 1995.
+5 | 00:00:24 | 00:00:28 | R-08 | Thanks Owen. Is the email address [inaudible] still the right one?
+6 | 00:00:30 | 00:00:31 | CUSTOMER | Yes, that's [inaudible].
+7 | 00:00:42 | 00:00:45 | R-08 | I've sent it. It should be [inaudible] inbox now.
+8 | 00:00:47 | 00:00:49 | CUSTOMER | Let me [inaudible]. Yes, got it.
+9 | 00:00:50 | 00:00:52 | R-08 | Great. Was there anything [inaudible]?
+10 | 00:00:54 | 00:00:56 | CUSTOMER | No, that's all. Thank you.
+11 | 00:00:57 | 00:00:58 | R-08 | You're [inaudible], Owen. Bye.
