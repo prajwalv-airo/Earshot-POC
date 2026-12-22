@@ -1,0 +1,12 @@
+interaction_id: I-0086
+---
+1 | 00:00:00 | 00:00:07 | R-07 | Hello, Cedarline, you're through to Grace. This call is recorded for quality and training. How can I help?
+2 | 00:00:09 | 00:00:17 | CUSTOMER | Hi. I sent in a claim for a GP visit a couple of weeks ago and wanted to check where it is.
+3 | 00:00:18 | 00:00:24 | R-07 | I can help with that. Could I have your full name and date of birth first?
+4 | 00:00:26 | 00:00:28 | CUSTOMER | Dominic Fairley, December 27, 1995.
+5 | 00:00:29 | 00:00:35 | R-07 | Let me look, Dominic. Good news: it was approved and the payment went out two days ago.
+6 | 00:00:37 | 00:00:40 | CUSTOMER | Oh brilliant, I hadn't checked my account.
+7 | 00:00:41 | 00:00:48 | R-07 | You should see it in your account shortly. I've also emailed you the claim statement so you have a record.
+8 | 00:00:50 | 00:00:51 | R-07 | Anything else today?
+9 | 00:00:52 | 00:00:54 | CUSTOMER | No, that's all, thank you.
+10 | 00:00:56 | 00:00:59 | R-07 | You're welcome, Dominic. Have a good day.

@@ -1,0 +1,12 @@
+interaction_id: I-0014
+---
+1 | 13:34:01 | 13:34:01 | R-08 | Hi, you're chatting with Hector from Cedarline. This chat is recorded for quality and training. How can I help?
+2 | 13:34:28 | 13:34:28 | CUSTOMER | Hi. I've changed my email address. Can you update it?
+3 | 13:35:06 | 13:35:06 | R-08 | Sure. Can you give me your full name and date of birth so I can find your policy?
+4 | 13:35:44 | 13:35:44 | CUSTOMER | Owen Moreau, August 9, 1996.
+5 | 13:36:30 | 13:36:30 | R-08 | Sure, Owen. What's the new one?
+6 | 13:37:21 | 13:37:21 | CUSTOMER | It's owen.home@mailbox.com.
+7 | 13:37:50 | 13:37:50 | R-08 | Done. I've sent a test message to the new address so you can see it's working. Your documents will go there from now on.
+8 | 13:38:16 | 13:38:16 | R-08 | Was there anything else?
+9 | 13:38:48 | 13:38:48 | CUSTOMER | That's it, thanks.
+10 | 13:39:28 | 13:39:28 | R-08 | You're welcome, Owen. Take care.

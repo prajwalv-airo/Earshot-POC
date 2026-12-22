@@ -1,0 +1,12 @@
+interaction_id: I-0089
+---
+1 | 18:07:13 | 18:07:13 | R-12 | Good evening, you're chatting with Luis from Cedarline. This chat is recorded for quality and training. How can I help?
+2 | 18:07:42 | 18:07:42 | CUSTOMER | Hi. Could you send me a copy of my policy schedule? I can't find mine.
+3 | 18:08:19 | 18:08:19 | R-12 | Before I go into your account, can I confirm your full name and date of birth?
+4 | 18:08:57 | 18:08:57 | CUSTOMER | Leah Brennan, December 5, 1978.
+5 | 18:09:47 | 18:09:47 | R-12 | No problem, Leah. I've just emailed a copy to the address on your account.
+6 | 18:10:39 | 18:10:39 | CUSTOMER | Lovely, that was quick.
+7 | 18:11:08 | 18:11:08 | R-12 | It's a PDF, so you can save it or print it. If it hasn't arrived in ten minutes, have a look in your junk folder.
+8 | 18:11:36 | 18:11:36 | R-12 | Is there anything else I can help with?
+9 | 18:12:09 | 18:12:09 | CUSTOMER | No, that's everything. Thanks.
+10 | 18:12:49 | 18:12:49 | R-12 | You're welcome, Leah. Take care.

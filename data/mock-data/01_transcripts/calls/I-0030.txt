@@ -1,0 +1,13 @@
+interaction_id: I-0030
+---
+1 | 00:00:00 | 00:00:07 | R-14 | Hello, Cedarline, you're through to Nate. This call is recorded for quality and training. How can I help?
+2 | 00:00:09 | 00:00:15 | CUSTOMER | Hi, I'd like to cancel my Platinum policy. I'm not sure I use it enough.
+3 | 00:00:16 | 00:00:22 | R-14 | I can help with that. Could I have your full name and date of birth first?
+4 | 00:00:24 | 00:00:26 | CUSTOMER | Sofia Petrov, September 3, 1955.
+5 | 00:00:27 | 00:00:37 | R-14 | Thanks, Sofia. Your cover started on June 19, so you're still inside the 12-month minimum term. If you cancel now, the early cancellation fee of $200 applies.
+6 | 00:00:39 | 00:00:40 | CUSTOMER | Right, I see.
+7 | 00:00:41 | 00:00:51 | R-14 | That's fair to think about. With the fee in mind, would you rather keep it and look again when your 12 months are up on June 19?
+8 | 00:00:53 | 00:00:56 | CUSTOMER | Yes, that makes more sense. I'll keep it.
+9 | 00:00:57 | 00:01:08 | R-14 | No problem. I've left your policy as it is and added a note that we talked. Give us a call nearer June 19 if you want to review it.
+10 | 00:01:10 | 00:01:11 | CUSTOMER | Thanks for your help.
+11 | 00:01:12 | 00:01:15 | R-14 | You're welcome, Sofia. Have a good day.

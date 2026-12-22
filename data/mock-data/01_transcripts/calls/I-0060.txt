@@ -1,0 +1,17 @@
+interaction_id: I-0060
+---
+1 | 00:00:00 | 00:00:07 | R-06 | Hello, Cedarline, you're through to Faisal. This call is recorded for quality and training. How can I help?
+2 | 00:00:09 | 00:00:12 | CUSTOMER | Hello. A friend recommended your Platinum plan.
+3 | 00:00:13 | 00:00:19 | R-06 | Of course. Can I take your full name and date of birth for the quote?
+4 | 00:00:21 | 00:00:23 | CUSTOMER | Rafael Abbott, July 6, 1960.
+5 | 00:00:24 | 00:00:29 | R-06 | Thanks, Rafael. Platinum is $229 a month, and there's a 12-month minimum term.
+6 | 00:00:31 | 00:00:34 | CUSTOMER | And if I needed to stop early?
+7 | 00:00:35 | 00:00:44 | R-06 | Leaving before the 12 months are up means a two hundred dollar early cancellation fee, but not if you cancel within the first 14 days.
+8 | 00:00:46 | 00:00:48 | CUSTOMER | What about anything I already have?
+9 | 00:00:49 | 00:00:52 | R-06 | Conditions you already have come with a 90-day wait.
+10 | 00:00:54 | 00:00:57 | CUSTOMER | That's fine. I'd like to go ahead.
+11 | 00:00:58 | 00:01:01 | R-06 | Lovely, I'll take your payment details now.
+12 | 00:01:03 | 00:01:04 | CUSTOMER | Here's my card.
+13 | 00:01:33 | 00:01:42 | R-06 | Your policy pack is going out by email this afternoon. You then have 14 days from receiving it to cancel and get a full refund.
+14 | 00:01:44 | 00:01:45 | CUSTOMER | Perfect, thank you.
+15 | 00:01:46 | 00:01:49 | R-06 | You're welcome, Rafael. Have a good day.

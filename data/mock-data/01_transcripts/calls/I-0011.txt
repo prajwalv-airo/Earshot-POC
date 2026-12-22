@@ -1,0 +1,12 @@
+interaction_id: I-0011
+---
+1 | 00:00:00 | 00:00:07 | R-08 | Hello, Cedarline, you're through to Hector. This call is recorded for quality and training. How can I help?
+2 | 00:00:09 | 00:00:14 | CUSTOMER | Hi. I had a knee problem before I joined. Is that covered yet?
+3 | 00:00:15 | 00:00:21 | R-08 | I can help with that. Could I have your full name and date of birth first?
+4 | 00:00:23 | 00:00:25 | CUSTOMER | Caleb Mendel, December 10, 1995.
+5 | 00:00:26 | 00:00:37 | R-08 | Let me check, Caleb. Platinum has a 90-day waiting period for conditions you had before your cover started. Your cover started on March 1, so that period ended months ago.
+6 | 00:00:39 | 00:00:42 | CUSTOMER | Great, so I can get it looked at?
+7 | 00:00:43 | 00:00:49 | R-08 | Yes, it's covered now. I've emailed you how to claim so you have it handy.
+8 | 00:00:51 | 00:00:52 | R-08 | Anything else today?
+9 | 00:00:53 | 00:00:55 | CUSTOMER | No, that's all, thank you.
+10 | 00:00:57 | 00:01:00 | R-08 | You're welcome, Caleb. Have a good day.

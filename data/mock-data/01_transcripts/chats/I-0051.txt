@@ -1,0 +1,11 @@
+interaction_id: I-0051
+---
+1 | 09:22:33 | 09:22:33 | R-13 | Hi, this is Maya at Cedarline. This chat is recorded for quality and training. What can I do for you?
+2 | 09:23:01 | 09:23:01 | CUSTOMER | Hi. How much notice do I need to give if I cancel?
+3 | 09:23:39 | 09:23:39 | R-13 | Sure. Can you give me your full name and date of birth so I can find your policy?
+4 | 09:24:17 | 09:24:17 | CUSTOMER | Caleb Hargrove, March 2, 1959.
+5 | 09:25:08 | 09:25:08 | R-13 | Thanks, Caleb. Standard has no minimum term and no cancellation fee, so it's simply 30 days' notice.
+6 | 09:26:04 | 09:26:04 | CUSTOMER | Good, that's what I wanted to know. I'll keep it for now.
+7 | 09:26:29 | 09:26:29 | R-13 | No problem. Your policy stays as it is, and you can message us whenever you're ready.
+8 | 09:26:54 | 09:26:54 | CUSTOMER | Thanks very much.
+9 | 09:27:27 | 09:27:27 | R-13 | You're welcome, Caleb. Take care.

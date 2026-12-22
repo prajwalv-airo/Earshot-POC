@@ -1,0 +1,12 @@
+interaction_id: I-0087
+---
+1 | 14:15:07 | 14:15:07 | R-07 | Hi, you're chatting with Grace from Cedarline. This chat is recorded for quality and training. How can I help?
+2 | 14:15:36 | 14:15:36 | CUSTOMER | Hi. My landlord wants proof that I have health cover. Can you send something?
+3 | 14:16:14 | 14:16:14 | R-07 | Sure. Can you give me your full name and date of birth so I can find your policy?
+4 | 14:16:52 | 14:16:52 | CUSTOMER | Lena Blake, March 8, 1955.
+5 | 14:17:41 | 14:17:41 | R-07 | Of course, Lena. I'll do you a letter confirming your cover is active.
+6 | 14:18:31 | 14:18:31 | CUSTOMER | Perfect.
+7 | 14:18:57 | 14:18:57 | R-07 | That's sent to your email now. It shows your name, your plan and that the policy is active.
+8 | 14:19:23 | 14:19:23 | R-07 | Was there anything else?
+9 | 14:19:55 | 14:19:55 | CUSTOMER | That's it, thanks.
+10 | 14:20:35 | 14:20:35 | R-07 | You're welcome, Lena. Take care.

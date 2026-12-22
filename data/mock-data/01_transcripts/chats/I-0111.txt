@@ -1,0 +1,12 @@
+interaction_id: I-0111
+---
+1 | 18:48:47 | 18:48:47 | R-10 | Good evening, you're chatting with Jonah from Cedarline. This chat is recorded for quality and training. How can I help?
+2 | 18:49:16 | 18:49:16 | CUSTOMER | Hi. I need a check-up and a filling. Is dental covered on my plan yet?
+3 | 18:49:54 | 18:49:54 | R-10 | Sure. Can you give me your full name and date of birth so I can find your policy?
+4 | 18:50:32 | 18:50:32 | CUSTOMER | Ruth Kowalski, May 11, 1970.
+5 | 18:51:29 | 18:51:29 | R-10 | Let me check, Ruth. Gold has a 90-day waiting period for dental from your cover start date. Your cover started on June 5, so that's well behind you.
+6 | 18:52:20 | 18:52:20 | CUSTOMER | So I'm covered?
+7 | 18:52:44 | 18:52:44 | R-10 | Yes, you're covered now. I've emailed you how to claim so you have it handy.
+8 | 18:53:10 | 18:53:10 | R-10 | Was there anything else?
+9 | 18:53:42 | 18:53:42 | CUSTOMER | That's it, thanks.
+10 | 18:54:22 | 18:54:22 | R-10 | You're welcome, Ruth. Take care.

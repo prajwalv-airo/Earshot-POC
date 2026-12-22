@@ -1,7 +1,7 @@
 # Local PostgreSQL for development.
 #   docker compose -f docker-compose.postgres.yml up -d
 #   DATABASE_URL=postgresql://poc:poc@localhost:5441/poc
-# Port 5441 (UC11) so it never clashes with FirstFix (5438), Verity (5433) or a local 5432.
+# Port 5441 (UC13) so it never clashes with FirstFix (5438), Verity (5433) or a local 5432.
 # Local development only: the password is not a secret.
 services:
   postgres:

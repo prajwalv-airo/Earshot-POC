@@ -1,0 +1,13 @@
+interaction_id: I-0035
+---
+1 | 00:00:00 | 00:00:07 | R-14 | Cedarline, Nate here. This call is recorded for quality and training. What can I do for you today?
+2 | 00:00:09 | 00:00:16 | CUSTOMER | Hi, I'd like to cancel my Platinum policy. My partner has family cover at work and I could join it.
+3 | 00:00:17 | 00:00:24 | R-14 | Sure. Can you give me your full name and date of birth so I can find your policy?
+4 | 00:00:26 | 00:00:28 | CUSTOMER | Dominic Mendel, August 17, 1967.
+5 | 00:00:29 | 00:00:39 | R-14 | Thanks, Dominic. Your cover started on September 10, so you're still inside the 12-month minimum term. If you cancel now, the early cancellation fee of $200 applies.
+6 | 00:00:41 | 00:00:42 | CUSTOMER | Right, I see.
+7 | 00:00:43 | 00:00:51 | R-14 | Would it help to wait until you've seen exactly what their plan includes? You can call us any time to cancel.
+8 | 00:00:53 | 00:00:55 | CUSTOMER | Yes, I'll do that first.
+9 | 00:00:56 | 00:01:03 | R-14 | Great. I've left everything as it is and noted the call, so you won't need to explain again.
+10 | 00:01:05 | 00:01:06 | CUSTOMER | Thanks for your help.
+11 | 00:01:07 | 00:01:10 | R-14 | You're welcome, Dominic. Have a good day.

@@ -1,0 +1,12 @@
+interaction_id: I-0080
+---
+1 | 11:04:01 | 11:04:01 | R-08 | Hi, you're chatting with Hector from Cedarline. This chat is recorded for quality and training. How can I help?
+2 | 11:04:30 | 11:04:30 | CUSTOMER | Hi. Could you send me a copy of my policy schedule? I can't find mine.
+3 | 11:05:07 | 11:05:07 | R-08 | Before I go into your account, can I confirm your full name and date of birth?
+4 | 11:05:45 | 11:05:45 | CUSTOMER | Dominic Moreau, January 24, 1989.
+5 | 11:06:35 | 11:06:35 | R-08 | No problem, Dominic. I've just emailed a copy to the address on your account.
+6 | 11:07:27 | 11:07:27 | CUSTOMER | Lovely, that was quick.
+7 | 11:07:56 | 11:07:56 | R-08 | It's a PDF, so you can save it or print it. If it hasn't arrived in ten minutes, have a look in your junk folder.
+8 | 11:08:24 | 11:08:24 | R-08 | Is there anything else I can help with?
+9 | 11:08:57 | 11:08:57 | CUSTOMER | No, that's everything. Thanks.
+10 | 11:09:37 | 11:09:37 | R-08 | You're welcome, Dominic. Take care.

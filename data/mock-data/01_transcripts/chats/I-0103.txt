@@ -1,0 +1,12 @@
+interaction_id: I-0103
+---
+1 | 11:47:06 | 11:47:06 | R-08 | Hi, this is Hector at Cedarline. This chat is recorded for quality and training. What can I do for you?
+2 | 11:47:34 | 11:47:34 | CUSTOMER | Hi. My card has expired, so I need to update the payment card.
+3 | 11:48:11 | 11:48:11 | R-08 | Before I go into your account, can I confirm your full name and date of birth?
+4 | 11:48:49 | 11:48:49 | CUSTOMER | Leah Novak, February 28, 1965.
+5 | 11:49:43 | 11:49:43 | R-08 | Thanks, Leah. I can do that for you now. I've sent a secure link to your email for the new card details.
+6 | 11:50:36 | 11:50:36 | CUSTOMER | Okay, I've just filled it in.
+7 | 11:51:02 | 11:51:02 | R-08 | That's saved. Your next premium will come from the new card, and there's nothing else you need to do.
+8 | 11:51:30 | 11:51:30 | R-08 | Is there anything else I can help with?
+9 | 11:52:03 | 11:52:03 | CUSTOMER | No, that's everything. Thanks.
+10 | 11:52:43 | 11:52:43 | R-08 | You're welcome, Leah. Take care.

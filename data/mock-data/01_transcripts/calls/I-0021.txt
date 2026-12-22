@@ -1,0 +1,15 @@
+interaction_id: I-0021
+---
+1 | 00:00:00 | 00:00:07 | R-01 | Cedarline, Alicia here. This call is recorded for quality and training. What can I do for you today?
+2 | 00:00:09 | 00:00:13 | CUSTOMER | Hello. I'm comparing the top plans from a few insurers.
+3 | 00:00:14 | 00:00:20 | R-01 | Of course. Can I take your full name and date of birth for the quote?
+4 | 00:00:22 | 00:00:24 | CUSTOMER | Rafael Mendel, October 23, 1996.
+5 | 00:00:25 | 00:00:32 | R-01 | Thanks, Rafael. Platinum costs two hundred and twenty-nine dollars a month, with a minimum term of 12 months.
+6 | 00:00:34 | 00:00:37 | CUSTOMER | What happens if I want to leave before then?
+7 | 00:00:38 | 00:00:47 | R-01 | Leaving before the 12 months are up means a two hundred dollar early cancellation fee, but not if you cancel within the first 14 days.
+8 | 00:00:49 | 00:00:51 | CUSTOMER | And conditions I already have?
+9 | 00:00:52 | 00:00:55 | R-01 | Pre-existing conditions are covered after 90 days.
+10 | 00:00:57 | 00:01:02 | CUSTOMER | Thanks, that's really clear. I've got two more quotes to get before I decide.
+11 | 00:01:03 | 00:01:12 | R-01 | That makes sense. I've kept the quote under your name, and you can pick it up with any of us when you're ready.
+12 | 00:01:14 | 00:01:15 | CUSTOMER | I will. Thanks.
+13 | 00:01:16 | 00:01:19 | R-01 | You're welcome, Rafael. Have a good day.

@@ -1,0 +1,11 @@
+interaction_id: I-0009
+---
+1 | 12:35:48 | 12:35:48 | R-14 | Hi, this is Nate at Cedarline. This chat is recorded for quality and training. What can I do for you?
+2 | 12:36:17 | 12:36:17 | CUSTOMER | Hi, I'd like to cancel my Platinum policy. I'm moving abroad for work next month.
+3 | 12:36:55 | 12:36:55 | R-14 | Sure. Can you give me your full name and date of birth so I can find your policy?
+4 | 12:37:33 | 12:37:33 | CUSTOMER | Desmond Tran, May 17, 1976.
+5 | 12:38:29 | 12:38:29 | R-14 | Thanks, Desmond. Your cover started on June 20, so you're still inside the 12-month minimum term. If you cancel now, the early cancellation fee of $200 applies.
+6 | 12:39:25 | 12:39:25 | CUSTOMER | Yes, I knew there'd be a fee. I still want to cancel.
+7 | 12:39:51 | 12:39:51 | R-14 | Understood. I've set up the cancellation, and you'll get an email today confirming the date and the fee.
+8 | 12:40:17 | 12:40:17 | CUSTOMER | Thanks for your help.
+9 | 12:40:50 | 12:40:50 | R-14 | You're welcome, Desmond. Take care.

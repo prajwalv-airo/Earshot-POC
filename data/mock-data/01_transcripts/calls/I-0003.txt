@@ -1,0 +1,17 @@
+interaction_id: I-0003
+---
+1 | 00:00:00 | 00:00:07 | R-06 | Hello, Cedarline, you're through to Faisal. This call is recorded for quality and training. How can I help?
+2 | 00:00:09 | 00:00:12 | CUSTOMER | Hello. I'm after the most complete cover you do.
+3 | 00:00:13 | 00:00:19 | R-06 | Of course. Can I take your full name and date of birth for the quote?
+4 | 00:00:21 | 00:00:23 | CUSTOMER | Clara Quinn, January 4, 1986.
+5 | 00:00:24 | 00:00:29 | R-06 | Thanks, Clara. Platinum is $229 a month, and there's a 12-month minimum term.
+6 | 00:00:31 | 00:00:34 | CUSTOMER | And if I needed to stop early?
+7 | 00:00:35 | 00:00:44 | R-06 | If you cancel inside those 12 months there's a $200 early cancellation fee. It doesn't apply if you cancel in the first 14 days.
+8 | 00:00:46 | 00:00:48 | CUSTOMER | What about anything I already have?
+9 | 00:00:49 | 00:00:53 | R-06 | For any condition you already have, there's a 90-day waiting period.
+10 | 00:00:55 | 00:00:58 | CUSTOMER | That's fine. I'd like to go ahead.
+11 | 00:00:59 | 00:01:02 | R-06 | Lovely, I'll take your payment details now.
+12 | 00:01:04 | 00:01:05 | CUSTOMER | Here's my card.
+13 | 00:01:25 | 00:01:35 | R-06 | You're all set. Your documents will be emailed to you today, and you have 14 days from receiving them to change your mind and get a full refund.
+14 | 00:01:37 | 00:01:38 | CUSTOMER | Perfect, thank you.
+15 | 00:01:39 | 00:01:42 | R-06 | You're welcome, Clara. Have a good day.

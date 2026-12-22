@@ -1,0 +1,13 @@
+interaction_id: I-0020
+---
+1 | 00:00:00 | 00:00:07 | R-01 | Cedarline, Alicia here. This call is recorded for quality and training. What can I do for you today?
+2 | 00:00:09 | 00:00:12 | CUSTOMER | Hi. I'm getting prices for basic cover.
+3 | 00:00:13 | 00:00:19 | R-01 | Happy to help. Can I take your full name and date of birth for the quote?
+4 | 00:00:21 | 00:00:23 | CUSTOMER | Leah Hollis, September 20, 2000.
+5 | 00:00:24 | 00:00:34 | R-01 | Thanks, Leah. The Standard plan costs $89 a month. There's no minimum term, and there's no cancellation fee; you'd only need to give 30 days' notice.
+6 | 00:00:36 | 00:00:37 | CUSTOMER | What about waiting periods?
+7 | 00:00:38 | 00:00:44 | R-01 | You'd wait 180 days for dental and a full year, 365 days, for pre-existing conditions.
+8 | 00:00:46 | 00:00:52 | CUSTOMER | Thanks, that's clear. I want to compare it with my partner's work plan before I decide.
+9 | 00:00:53 | 00:00:59 | R-01 | Of course. I've noted the quote, so there's no need to start again if you call back.
+10 | 00:01:01 | 00:01:03 | CUSTOMER | Will do. Thanks for your help.
+11 | 00:01:04 | 00:01:07 | R-01 | You're welcome, Leah. Have a good day.

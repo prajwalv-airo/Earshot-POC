@@ -1,0 +1,12 @@
+interaction_id: I-0026
+---
+1 | 00:00:00 | 00:00:07 | R-09 | Hello, Cedarline, you're through to Imani. This call is recorded for quality and training. How can I help?
+2 | 00:00:09 | 00:00:14 | CUSTOMER | Hi. My landlord wants proof that I have health cover. Can you send something?
+3 | 00:00:15 | 00:00:21 | R-09 | I can help with that. Could I have your full name and date of birth first?
+4 | 00:00:23 | 00:00:25 | CUSTOMER | Victor Marsh, June 16, 1971.
+5 | 00:00:26 | 00:00:31 | R-09 | Of course, Victor. I'll do you a letter confirming your cover is active.
+6 | 00:00:33 | 00:00:34 | CUSTOMER | Perfect.
+7 | 00:00:35 | 00:00:42 | R-09 | That's sent to your email now. It shows your name, your plan and that the policy is active.
+8 | 00:00:44 | 00:00:45 | R-09 | Anything else today?
+9 | 00:00:46 | 00:00:48 | CUSTOMER | No, that's all, thank you.
+10 | 00:00:50 | 00:00:53 | R-09 | You're welcome, Victor. Have a good day.

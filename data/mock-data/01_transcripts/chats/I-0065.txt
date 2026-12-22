@@ -1,0 +1,12 @@
+interaction_id: I-0065
+---
+1 | 13:28:33 | 13:28:33 | R-09 | Hi, this is Imani at Cedarline. This chat is recorded for quality and training. What can I do for you?
+2 | 13:29:01 | 13:29:01 | CUSTOMER | Hi. I had a knee problem before I joined. Is that covered yet?
+3 | 13:29:39 | 13:29:39 | R-09 | Sure. Can you give me your full name and date of birth so I can find your policy?
+4 | 13:30:17 | 13:30:17 | CUSTOMER | Mateo Marsh, April 22, 1976.
+5 | 13:31:15 | 13:31:15 | R-09 | Let me check, Mateo. Platinum has a 90-day waiting period for conditions you had before your cover started. Your cover started on March 26, so that period ended months ago.
+6 | 13:32:09 | 13:32:09 | CUSTOMER | Great, so I can get it looked at?
+7 | 13:32:33 | 13:32:33 | R-09 | Yes, it's covered now. I've emailed you how to claim so you have it handy.
+8 | 13:32:59 | 13:32:59 | R-09 | Was there anything else?
+9 | 13:33:31 | 13:33:31 | CUSTOMER | That's it, thanks.
+10 | 13:34:11 | 13:34:11 | R-09 | You're welcome, Mateo. Take care.

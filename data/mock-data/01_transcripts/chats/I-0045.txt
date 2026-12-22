@@ -1,0 +1,12 @@
+interaction_id: I-0045
+---
+1 | 17:33:49 | 17:33:49 | R-12 | Good evening, you're chatting with Luis from Cedarline. This chat is recorded for quality and training. How can I help?
+2 | 17:34:22 | 17:34:22 | CUSTOMER | Hi. I sent in a claim for a GP visit a couple of weeks ago and wanted to check where it is.
+3 | 17:34:59 | 17:34:59 | R-12 | I can help with that. Could I have your full name and date of birth first?
+4 | 17:35:37 | 17:35:37 | CUSTOMER | Nadia Ferreira, November 5, 1971.
+5 | 17:36:28 | 17:36:28 | R-12 | Let me look, Nadia. Good news: it was approved and the payment went out two days ago.
+6 | 17:37:21 | 17:37:21 | CUSTOMER | Oh brilliant, I hadn't checked my account.
+7 | 17:37:48 | 17:37:48 | R-12 | You should see it in your account shortly. I've also emailed you the claim statement so you have a record.
+8 | 17:38:13 | 17:38:13 | R-12 | Anything else today?
+9 | 17:38:46 | 17:38:46 | CUSTOMER | No, that's all, thank you.
+10 | 17:39:26 | 17:39:26 | R-12 | You're welcome, Nadia. Take care.

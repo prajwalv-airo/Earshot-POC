@@ -1,0 +1,17 @@
+interaction_id: I-0037
+---
+1 | 00:00:00 | 00:00:06 | R-03 | Thanks for calling Cedarline, this is Chloe. This call is recorded for quality and training.
+2 | 00:00:08 | 00:00:12 | CUSTOMER | Hello. I'm retiring next month and want good cover in place.
+3 | 00:00:13 | 00:00:19 | R-03 | Of course. Can I take your full name and date of birth for the quote?
+4 | 00:00:21 | 00:00:23 | CUSTOMER | Ruth Ashby, July 19, 1993.
+5 | 00:00:24 | 00:00:29 | R-03 | Thanks, Ruth. It's $229 a month, and you'd commit to at least 12 months.
+6 | 00:00:31 | 00:00:34 | CUSTOMER | Is there a charge for leaving early?
+7 | 00:00:35 | 00:00:45 | R-03 | There's an early cancellation fee of $200 if you cancel before the minimum term ends. We waive it if you cancel within 14 days of getting your documents.
+8 | 00:00:47 | 00:00:50 | CUSTOMER | Is there a wait for anything I already have?
+9 | 00:00:51 | 00:00:54 | R-03 | Conditions you already have come with a 90-day wait.
+10 | 00:00:56 | 00:00:59 | CUSTOMER | That's fine. I'd like to go ahead.
+11 | 00:01:00 | 00:01:03 | R-03 | Lovely, I'll take your payment details now.
+12 | 00:01:05 | 00:01:06 | CUSTOMER | Here's my card.
+13 | 00:01:32 | 00:01:42 | R-03 | That's done. We'll email your policy documents within the hour. If you change your mind within 14 days of getting them, you can cancel for a full refund.
+14 | 00:01:44 | 00:01:45 | CUSTOMER | Perfect, thank you.
+15 | 00:01:46 | 00:01:49 | R-03 | You're welcome, Ruth. Have a good day.

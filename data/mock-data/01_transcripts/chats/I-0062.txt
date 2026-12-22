@@ -1,0 +1,13 @@
+interaction_id: I-0062
+---
+1 | 12:45:33 | 12:45:33 | R-15 | Hi, you're chatting with Olivia from Cedarline. This chat is recorded for quality and training. How can I help?
+2 | 12:46:01 | 12:46:01 | CUSTOMER | Hi. I'm moving in with my partner and we might share a policy.
+3 | 12:46:38 | 12:46:38 | R-15 | Before I go into your account, can I confirm your full name and date of birth?
+4 | 12:47:16 | 12:47:16 | CUSTOMER | Grace Vance, March 1, 1999.
+5 | 12:48:08 | 12:48:08 | R-15 | Thanks, Grace. There's no minimum term on Standard and no cancellation fee. We only need 30 days' notice.
+6 | 12:48:58 | 12:48:58 | CUSTOMER | Okay.
+7 | 12:49:22 | 12:49:22 | R-15 | Would you like to keep yours until you've both decided which plan suits you?
+8 | 12:49:49 | 12:49:49 | CUSTOMER | Yes, I'll keep mine until then.
+9 | 12:50:26 | 12:50:26 | R-15 | Lovely. I've noted that on your account, and nothing changes in the meantime.
+10 | 12:51:05 | 12:51:05 | CUSTOMER | Thanks very much.
+11 | 12:51:52 | 12:51:52 | R-15 | You're welcome, Grace. Take care.

@@ -1,0 +1,12 @@
+interaction_id: I-0077
+---
+1 | 00:00:00 | 00:00:06 | R-08 | Thanks for calling Cedarline, this is Hector. This call is recorded for quality and training.
+2 | 00:00:08 | 00:00:13 | CUSTOMER | Hi. My card has expired, so I need to update the payment card.
+3 | 00:00:14 | 00:00:20 | R-08 | Before I go into your account, can I confirm your full name and date of birth?
+4 | 00:00:22 | 00:00:24 | CUSTOMER | Hannah Sato, February 8, 1955.
+5 | 00:00:25 | 00:00:33 | R-08 | Thanks, Hannah. I can do that for you now. I've sent a secure link to your email for the new card details.
+6 | 00:00:35 | 00:00:37 | CUSTOMER | Okay, I've just filled it in.
+7 | 00:00:38 | 00:00:45 | R-08 | That's saved. Your next premium will come from the new card, and there's nothing else you need to do.
+8 | 00:00:47 | 00:00:50 | R-08 | Is there anything else I can help with?
+9 | 00:00:51 | 00:00:52 | CUSTOMER | No, that's everything. Thanks.
+10 | 00:00:54 | 00:00:57 | R-08 | You're welcome, Hannah. Have a good day.

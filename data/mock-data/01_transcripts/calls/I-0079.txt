@@ -1,0 +1,13 @@
+interaction_id: I-0079
+---
+1 | 00:00:00 | 00:00:07 | R-05 | Hello, Cedarline, you're through to Ella. This call is recorded for quality and training. How can I help?
+2 | 00:00:09 | 00:00:15 | CUSTOMER | Hi. I'm looking for something simple to cover me until my new job's plan starts.
+3 | 00:00:16 | 00:00:22 | R-05 | Happy to help. Can I take your full name and date of birth for the quote?
+4 | 00:00:24 | 00:00:26 | CUSTOMER | Bianca Marsh, March 27, 1999.
+5 | 00:00:27 | 00:00:37 | R-05 | Thanks, Bianca. Standard is $94 a month. There's no minimum term and no cancellation fee. If you want to leave, you just give us 30 days' notice.
+6 | 00:00:39 | 00:00:42 | CUSTOMER | Is there anything I'd have to wait for?
+7 | 00:00:43 | 00:00:51 | R-05 | There are two waits to know about: 180 days before dental cover starts, and 365 days for any condition you already have.
+8 | 00:00:53 | 00:00:59 | CUSTOMER | My new job's plan might start sooner than I thought, so I'll hold off for now.
+9 | 00:01:00 | 00:01:09 | R-05 | That makes sense. I've kept the quote under your name, and you can pick it up with any of us when you're ready.
+10 | 00:01:11 | 00:01:13 | CUSTOMER | Will do. Thanks for your help.
+11 | 00:01:14 | 00:01:17 | R-05 | You're welcome, Bianca. Have a good day.

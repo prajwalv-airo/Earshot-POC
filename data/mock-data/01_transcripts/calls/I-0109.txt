@@ -1,0 +1,15 @@
+interaction_id: I-0109
+---
+1 | 00:00:00 | 00:00:07 | R-01 | Cedarline, Alicia here. This call is recorded for quality and training. What can I do for you today?
+2 | 00:00:09 | 00:00:14 | CUSTOMER | Hi. My daughter said I should get my own policy. Can you help?
+3 | 00:00:15 | 00:00:21 | R-01 | Happy to help. Can I take your full name and date of birth for the quote?
+4 | 00:00:23 | 00:00:25 | CUSTOMER | Ruth Petrov, February 15, 1961.
+5 | 00:00:26 | 00:00:36 | R-01 | Thanks, Ruth. It's $94 a month for Standard. You're not tied in: no minimum term, no cancellation fee, just 30 days' notice if you want to stop.
+6 | 00:00:38 | 00:00:39 | CUSTOMER | What about waiting periods?
+7 | 00:00:40 | 00:00:46 | R-01 | You'd wait 180 days for dental and a full year, 365 days, for pre-existing conditions.
+8 | 00:00:48 | 00:00:51 | CUSTOMER | That all sounds fine. Let's go ahead.
+9 | 00:00:52 | 00:00:55 | R-01 | Great, I'll take your payment details now.
+10 | 00:00:57 | 00:00:58 | CUSTOMER | Sure, here's my card.
+11 | 00:01:35 | 00:01:44 | R-01 | Your policy pack is going out by email this afternoon. You then have 14 days from receiving it to cancel and get a full refund.
+12 | 00:01:46 | 00:01:47 | CUSTOMER | Thanks very much.
+13 | 00:01:48 | 00:01:51 | R-01 | You're welcome, Ruth. Have a good day.

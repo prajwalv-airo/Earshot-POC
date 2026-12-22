@@ -1,0 +1,13 @@
+interaction_id: I-0008
+---
+1 | 00:00:00 | 00:00:06 | R-16 | Thanks for calling Cedarline, this is Pavel. This call is recorded for quality and training.
+2 | 00:00:08 | 00:00:14 | CUSTOMER | Hi, I'd like to cancel my Platinum policy. I'm starting a job that comes with health cover.
+3 | 00:00:15 | 00:00:21 | R-16 | Before I go into your account, can I confirm your full name and date of birth?
+4 | 00:00:23 | 00:00:25 | CUSTOMER | Hassan Quinn, March 28, 1980.
+5 | 00:00:26 | 00:00:36 | R-16 | Thanks, Hassan. Your cover started on June 18, so you're still inside the 12-month minimum term. If you cancel now, the early cancellation fee of $200 applies.
+6 | 00:00:38 | 00:00:39 | CUSTOMER | Right, I see.
+7 | 00:00:40 | 00:00:47 | R-16 | Before you decide, do you know when the job's cover starts? Some employer plans begin after a probation period.
+8 | 00:00:49 | 00:00:55 | CUSTOMER | Actually, it doesn't start until after my probation, so I'd better keep this for now.
+9 | 00:00:56 | 00:01:04 | R-16 | That sounds sensible. I've left your policy exactly as it is and noted our call, so you won't need to explain again.
+10 | 00:01:06 | 00:01:07 | CUSTOMER | Thanks for your help.
+11 | 00:01:08 | 00:01:11 | R-16 | You're welcome, Hassan. Have a good day.

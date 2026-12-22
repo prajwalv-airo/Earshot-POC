@@ -1,0 +1,17 @@
+interaction_id: I-0108
+---
+1 | 00:00:00 | 00:00:06 | R-04 | Thanks for calling Cedarline, this is David. This call is recorded for quality and training.
+2 | 00:00:08 | 00:00:12 | CUSTOMER | Hello. I'd like to sign up for Platinum today if I can.
+3 | 00:00:13 | 00:00:19 | R-04 | Of course. Can I take your full name and date of birth for the quote?
+4 | 00:00:21 | 00:00:23 | CUSTOMER | Julian Vance, January 10, 1979.
+5 | 00:00:24 | 00:00:29 | R-04 | Thanks, Julian. It's $229 a month, and you'd commit to at least 12 months.
+6 | 00:00:31 | 00:00:34 | CUSTOMER | Is there a charge for leaving early?
+7 | 00:00:35 | 00:00:45 | R-04 | There's an early cancellation fee of $200 if you cancel before the minimum term ends. We waive it if you cancel within 14 days of getting your documents.
+8 | 00:00:47 | 00:00:50 | CUSTOMER | Is there a wait for anything I already have?
+9 | 00:00:51 | 00:00:55 | R-04 | For any condition you already have, there's a 90-day waiting period.
+10 | 00:00:57 | 00:01:00 | CUSTOMER | That's fine. I'd like to go ahead.
+11 | 00:01:01 | 00:01:04 | R-04 | Lovely, I'll take your payment details now.
+12 | 00:01:06 | 00:01:07 | CUSTOMER | Here's my card.
+13 | 00:01:42 | 00:01:52 | R-04 | That's done. We'll email your policy documents within the hour. If you change your mind within 14 days of getting them, you can cancel for a full refund.
+14 | 00:01:54 | 00:01:55 | CUSTOMER | Perfect, thank you.
+15 | 00:01:56 | 00:01:59 | R-04 | You're welcome, Julian. Have a good day.

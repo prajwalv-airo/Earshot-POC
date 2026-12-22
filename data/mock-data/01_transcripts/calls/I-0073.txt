@@ -1,0 +1,13 @@
+interaction_id: I-0073
+---
+1 | 00:00:00 | 00:00:07 | R-16 | Cedarline, Pavel here. This call is recorded for quality and training. What can I do for you today?
+2 | 00:00:09 | 00:00:13 | CUSTOMER | Hi. I might be getting cover through my new job.
+3 | 00:00:14 | 00:00:21 | R-16 | Sure. Can you give me your full name and date of birth so I can find your policy?
+4 | 00:00:23 | 00:00:25 | CUSTOMER | Elena Iyer, April 13, 1962.
+5 | 00:00:26 | 00:00:32 | R-16 | Thanks, Elena. Standard has no minimum term and no cancellation fee, so it's simply 30 days' notice.
+6 | 00:00:34 | 00:00:35 | CUSTOMER | Okay.
+7 | 00:00:36 | 00:00:42 | R-16 | Would it make sense to keep this until the new cover has started, so there's no gap?
+8 | 00:00:44 | 00:00:47 | CUSTOMER | Yes, I hadn't thought of that. I'll keep it.
+9 | 00:00:48 | 00:00:53 | R-16 | Great. I've added a note so whoever you speak to next knows the plan.
+10 | 00:00:55 | 00:00:56 | CUSTOMER | Thanks very much.
+11 | 00:00:57 | 00:01:00 | R-16 | You're welcome, Elena. Have a good day.

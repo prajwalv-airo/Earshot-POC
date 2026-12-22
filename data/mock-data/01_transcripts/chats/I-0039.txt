@@ -1,0 +1,13 @@
+interaction_id: I-0039
+---
+1 | 12:51:41 | 12:51:41 | R-15 | Hi, you're chatting with Olivia from Cedarline. This chat is recorded for quality and training. How can I help?
+2 | 12:52:11 | 12:52:11 | CUSTOMER | Hi, I'd like to cancel my Platinum policy. My employer is adding health cover next year.
+3 | 12:52:48 | 12:52:48 | R-15 | I can help with that. Could I have your full name and date of birth first?
+4 | 12:53:26 | 12:53:26 | CUSTOMER | Hannah Lindqvist, February 25, 1961.
+5 | 12:54:22 | 12:54:22 | R-15 | Thanks, Hannah. Your cover started on June 28, so you're still inside the 12-month minimum term. If you cancel now, the early cancellation fee of $200 applies.
+6 | 12:55:13 | 12:55:13 | CUSTOMER | Right, I see.
+7 | 12:55:39 | 12:55:39 | R-15 | Would you like to keep this one until the work cover has actually started, so there's no gap?
+8 | 12:56:08 | 12:56:08 | CUSTOMER | That's a good point. I'll keep this one until then.
+9 | 12:56:46 | 12:56:46 | R-15 | Sounds sensible. I've noted that on your account, and nothing changes on your policy.
+10 | 12:57:26 | 12:57:26 | CUSTOMER | Thanks for your help.
+11 | 12:58:13 | 12:58:13 | R-15 | You're welcome, Hannah. Take care.

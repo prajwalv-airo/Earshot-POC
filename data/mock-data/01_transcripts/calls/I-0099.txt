@@ -1,0 +1,11 @@
+interaction_id: I-0099
+---
+1 | 00:00:00 | 00:00:07 | R-15 | Hello, Cedarline, you're through to Olivia. This call is recorded for quality and training. How can I help?
+2 | 00:00:09 | 00:00:14 | CUSTOMER | Hi. I've joined my wife's work plan, so I don't need this one.
+3 | 00:00:15 | 00:00:21 | R-15 | I can help with that. Could I have your full name and date of birth first?
+4 | 00:00:23 | 00:00:25 | CUSTOMER | Hannah Blake, May 16, 1976.
+5 | 00:00:26 | 00:00:33 | R-15 | Thanks, Hannah. On Standard there's no minimum term and no cancellation fee. You'd just give us 30 days' notice.
+6 | 00:00:35 | 00:00:38 | CUSTOMER | Okay, I'd like to give notice today then.
+7 | 00:00:39 | 00:00:46 | R-15 | Done. Your notice starts today, so your cover ends on December 13. You'll get an email confirming that date.
+8 | 00:00:48 | 00:00:49 | CUSTOMER | Thanks very much.
+9 | 00:00:50 | 00:00:53 | R-15 | You're welcome, Hannah. Have a good day.

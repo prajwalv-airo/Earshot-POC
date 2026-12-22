@@ -1,0 +1,11 @@
+interaction_id: I-0104
+---
+1 | 00:00:00 | 00:00:06 | R-13 | Thanks for calling Cedarline, this is Maya. This call is recorded for quality and training.
+2 | 00:00:08 | 00:00:12 | CUSTOMER | Hi. I'm reviewing all my policies before the new year.
+3 | 00:00:13 | 00:00:19 | R-13 | Before I go into your account, can I confirm your full name and date of birth?
+4 | 00:00:21 | 00:00:23 | CUSTOMER | Silas Quinn, August 23, 1953.
+5 | 00:00:24 | 00:00:31 | R-13 | Thanks, Silas. There's no minimum term on Standard and no cancellation fee. We only need 30 days' notice.
+6 | 00:00:33 | 00:00:38 | CUSTOMER | Then I'll keep it. It's useful to know I can stop it easily.
+7 | 00:00:39 | 00:00:46 | R-13 | Of course. Nothing changes on your policy, and I've emailed you a summary of your cover for your review.
+8 | 00:00:48 | 00:00:49 | CUSTOMER | Thanks very much.
+9 | 00:00:50 | 00:00:53 | R-13 | You're welcome, Silas. Have a good day.

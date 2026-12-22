@@ -1,6 +1,6 @@
 # Earshot — Solution architecture (v0.3, solution design and WBS)
 
-2026-12-22 · UC11 · spec of record. Supersedes v0.2 (2026-12-22). Derived from BRD v1.0, one-pager
+2026-12-22 · UC13 · spec of record. Supersedes v0.2 (2026-12-22). Derived from BRD v1.0, one-pager
 v1.0, solution design v1.0 and WBS v1.0.
 
 **What changed:** v0.3 takes in the solution design and the WBS, and records the decisions made on

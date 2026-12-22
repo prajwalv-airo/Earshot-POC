@@ -1,0 +1,12 @@
+interaction_id: I-0007
+---
+1 | 00:00:00 | 00:00:06 | R-08 | Thanks for calling Cedarline, this is Hector. This call is recorded for quality and training.
+2 | 00:00:08 | 00:00:15 | CUSTOMER | Hi. I'd like to change the date my premium comes out. I get paid on the 15th now.
+3 | 00:00:16 | 00:00:22 | R-08 | Before I go into your account, can I confirm your full name and date of birth?
+4 | 00:00:24 | 00:00:26 | CUSTOMER | Tobias Hargrove, November 3, 1978.
+5 | 00:00:27 | 00:00:33 | R-08 | Thanks, Tobias, that's easy to sort. I've moved your direct debit to the 15th, starting next month.
+6 | 00:00:35 | 00:00:37 | CUSTOMER | Great. What happens with this month's?
+7 | 00:00:38 | 00:00:46 | R-08 | This month's comes out on the usual date, so nothing is taken twice. You'll get an email confirming the new date today.
+8 | 00:00:48 | 00:00:51 | R-08 | Is there anything else I can help with?
+9 | 00:00:52 | 00:00:53 | CUSTOMER | No, that's everything. Thanks.
+10 | 00:00:55 | 00:00:58 | R-08 | You're welcome, Tobias. Have a good day.

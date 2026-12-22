@@ -1,0 +1,11 @@
+interaction_id: I-0064
+---
+1 | 00:00:00 | 00:00:07 | R-14 | Hello, Cedarline, you're through to Nate. This call is recorded for quality and training. How can I help?
+2 | 00:00:09 | 00:00:13 | CUSTOMER | Hi. I'm going through my bills and wondered how cancelling works.
+3 | 00:00:14 | 00:00:20 | R-14 | I can help with that. Could I have your full name and date of birth first?
+4 | 00:00:22 | 00:00:24 | CUSTOMER | Wesley Sato, February 24, 1979.
+5 | 00:00:25 | 00:00:32 | R-14 | Thanks, Wesley. On Standard there's no minimum term and no cancellation fee. You'd just give us 30 days' notice.
+6 | 00:00:34 | 00:00:38 | CUSTOMER | Okay, good to know. I'll keep it for now then.
+7 | 00:00:39 | 00:00:45 | R-14 | That's fine. I've left everything as it is, and you can call us whenever you like.
+8 | 00:00:47 | 00:00:48 | CUSTOMER | Thanks very much.
+9 | 00:00:49 | 00:00:52 | R-14 | You're welcome, Wesley. Have a good day.

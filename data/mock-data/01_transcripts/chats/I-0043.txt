@@ -1,0 +1,12 @@
+interaction_id: I-0043
+---
+1 | 15:05:02 | 15:05:02 | R-07 | Hi, you're chatting with Grace from Cedarline. This chat is recorded for quality and training. How can I help?
+2 | 15:05:33 | 15:05:33 | CUSTOMER | Hi. I'd like to change the date my premium comes out. I get paid on the 15th now.
+3 | 15:06:10 | 15:06:10 | R-07 | I can help with that. Could I have your full name and date of birth first?
+4 | 15:06:48 | 15:06:48 | CUSTOMER | Bianca Okafor, December 27, 1956.
+5 | 15:07:39 | 15:07:39 | R-07 | Thanks, Bianca, that's easy to sort. I've moved your direct debit to the 15th, starting next month.
+6 | 15:08:32 | 15:08:32 | CUSTOMER | Great. What happens with this month's?
+7 | 15:09:00 | 15:09:00 | R-07 | This month's comes out on the usual date, so nothing is taken twice. You'll get an email confirming the new date today.
+8 | 15:09:25 | 15:09:25 | R-07 | Anything else today?
+9 | 15:09:58 | 15:09:58 | CUSTOMER | No, that's all, thank you.
+10 | 15:10:38 | 15:10:38 | R-07 | You're welcome, Bianca. Take care.

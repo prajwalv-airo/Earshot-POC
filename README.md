@@ -1,4 +1,4 @@
-# UC11 POC — Earshot
+# UC13 POC — Earshot
 
 Full-coverage QA and compliance scoring for a contact centre. Earshot reviews every call and chat,
 not a sample: it works out what each interaction obliged the rep to say and do, checks whether
@@ -25,7 +25,7 @@ still need Shubham's sign-off.
 
 | Service | Port | Why |
 | --- | --- | --- |
-| Backend | 8011 | 8000 = Overturn, 8001 = ClaimGuard, 8002 = Sentinel, 8003 = Verity, 8008 = FirstFix; 8011 = UC11 |
+| Backend | 8011 | 8000 = Overturn, 8001 = ClaimGuard, 8002 = Sentinel, 8003 = Verity, 8008 = FirstFix; 8011 = UC13 |
 | Frontend (Vite) | 3011 | Proxies `/api` to 8011 |
 | PostgreSQL | 5441 | `docker-compose.postgres.yml` |
 

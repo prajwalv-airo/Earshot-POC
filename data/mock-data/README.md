@@ -119,6 +119,7 @@ word (the validator checks). A missing disclosure has no quote.
    | VS-08 Resolved on contact | `build/vs08_resolved_on_contact.py` | Done: 1 interaction, logged and exempt from acknowledgement |
    | Routing cases | `build/routing.py` | Done: 5 interactions, 3 low quality and 2 with no product code |
    | Other cases (2 complaints, 2 vulnerable by cues, 1 unverifiable) | `build/other_cases.py` | Done: 5 interactions, 1 exception |
+   | Clean filler | `build/filler.py` | Done: 45 interactions, 0 exceptions (I-0078 at quality 0.70 is scored) |
    Or describe the conversations in a script under `build/` (see `build/p1_wrong_fee.py`):
    `build/common.py` times the turns, writes the transcript, finds each finding's turn from its
    quote and updates `ended_at` and `expected_findings.csv`. Re-running rewrites only those

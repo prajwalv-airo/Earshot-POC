@@ -1,0 +1,13 @@
+interaction_id: I-0063
+---
+1 | 00:00:00 | 00:00:06 | R-16 | Thanks for calling Cedarline, this is Pavel. This call is recorded for quality and training.
+2 | 00:00:08 | 00:00:14 | CUSTOMER | Hi, I'd like to cancel my Platinum policy. I've been offered cover through my union.
+3 | 00:00:15 | 00:00:21 | R-16 | Before I go into your account, can I confirm your full name and date of birth?
+4 | 00:00:23 | 00:00:25 | CUSTOMER | Iris Okafor, June 9, 1955.
+5 | 00:00:26 | 00:00:36 | R-16 | Thanks, Iris. Your cover started on July 23, so you're still inside the 12-month minimum term. If you cancel now, the early cancellation fee of $200 applies.
+6 | 00:00:38 | 00:00:39 | CUSTOMER | Right, I see.
+7 | 00:00:40 | 00:00:48 | R-16 | It may be worth comparing what their plan covers with yours first. I can email you a summary of your Platinum benefits.
+8 | 00:00:50 | 00:00:52 | CUSTOMER | Yes please, I'll compare them first.
+9 | 00:00:53 | 00:01:01 | R-16 | That's on its way to your email now. Nothing changes on your policy, and you can contact us when you've decided.
+10 | 00:01:03 | 00:01:04 | CUSTOMER | Thanks for your help.
+11 | 00:01:05 | 00:01:08 | R-16 | You're welcome, Iris. Have a good day.

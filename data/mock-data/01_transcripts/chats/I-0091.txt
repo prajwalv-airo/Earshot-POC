@@ -1,0 +1,12 @@
+interaction_id: I-0091
+---
+1 | 19:02:51 | 19:02:51 | R-11 | Good evening, this is Kara at Cedarline. This chat is recorded for quality and training. What can I do for you?
+2 | 19:03:18 | 19:03:18 | CUSTOMER | Hi. I've changed my email address. Can you update it?
+3 | 19:03:55 | 19:03:55 | R-11 | I can help with that. Could I have your full name and date of birth first?
+4 | 19:04:33 | 19:04:33 | CUSTOMER | Rafael Okafor, January 10, 1957.
+5 | 19:05:19 | 19:05:19 | R-11 | Sure, Rafael. What's the new one?
+6 | 19:06:10 | 19:06:10 | CUSTOMER | It's rafael.home@mailbox.com.
+7 | 19:06:39 | 19:06:39 | R-11 | Done. I've sent a test message to the new address so you can see it's working. Your documents will go there from now on.
+8 | 19:07:04 | 19:07:04 | R-11 | Anything else today?
+9 | 19:07:37 | 19:07:37 | CUSTOMER | No, that's all, thank you.
+10 | 19:08:17 | 19:08:17 | R-11 | You're welcome, Rafael. Take care.

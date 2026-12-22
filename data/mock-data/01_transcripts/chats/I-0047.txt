@@ -1,0 +1,12 @@
+interaction_id: I-0047
+---
+1 | 18:57:16 | 18:57:16 | R-10 | Good evening, this is Jonah at Cedarline. This chat is recorded for quality and training. What can I do for you?
+2 | 18:57:47 | 18:57:47 | CUSTOMER | Hi. I'd like to change the date my premium comes out. I get paid on the 15th now.
+3 | 18:58:25 | 18:58:25 | R-10 | Sure. Can you give me your full name and date of birth so I can find your policy?
+4 | 18:59:03 | 18:59:03 | CUSTOMER | Silas Adams, February 15, 1974.
+5 | 18:59:54 | 18:59:54 | R-10 | Thanks, Silas, that's easy to sort. I've moved your direct debit to the 15th, starting next month.
+6 | 19:00:47 | 19:00:47 | CUSTOMER | Great. What happens with this month's?
+7 | 19:01:15 | 19:01:15 | R-10 | This month's comes out on the usual date, so nothing is taken twice. You'll get an email confirming the new date today.
+8 | 19:01:41 | 19:01:41 | R-10 | Was there anything else?
+9 | 19:02:13 | 19:02:13 | CUSTOMER | That's it, thanks.
+10 | 19:02:53 | 19:02:53 | R-10 | You're welcome, Silas. Take care.

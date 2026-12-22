@@ -4,7 +4,7 @@ from fastapi import FastAPI
 
 from app.api.routes import router
 
-app = FastAPI(title="Earshot (UC11)", version="0.1.0")
+app = FastAPI(title="Earshot (UC13)", version="0.1.0")
 app.include_router(router, prefix="/api")
 
 

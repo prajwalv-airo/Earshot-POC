@@ -1,0 +1,15 @@
+interaction_id: I-0005
+---
+1 | 00:00:00 | 00:00:06 | R-05 | Thanks for calling Cedarline, this is Ella. This call is recorded for quality and training.
+2 | 00:00:08 | 00:00:12 | CUSTOMER | Hi. I've just gone self-employed and need my own cover.
+3 | 00:00:13 | 00:00:19 | R-05 | Happy to help. Can I take your full name and date of birth for the quote?
+4 | 00:00:21 | 00:00:23 | CUSTOMER | Bianca Quinn, February 9, 1950.
+5 | 00:00:24 | 00:00:34 | R-05 | Thanks, Bianca. Standard is $89 a month. There's no minimum term and no cancellation fee. If you want to leave, you just give us 30 days' notice.
+6 | 00:00:36 | 00:00:38 | CUSTOMER | And are there any waiting periods?
+7 | 00:00:39 | 00:00:43 | R-05 | Dental has a 180-day waiting period, and pre-existing conditions have 365 days.
+8 | 00:00:45 | 00:00:48 | CUSTOMER | That all sounds fine. Let's go ahead.
+9 | 00:00:49 | 00:00:52 | R-05 | Great, I'll take your payment details now.
+10 | 00:00:54 | 00:00:55 | CUSTOMER | Sure, here's my card.
+11 | 00:01:17 | 00:01:27 | R-05 | You're all set. Your documents will be emailed to you today, and you have 14 days from receiving them to change your mind and get a full refund.
+12 | 00:01:29 | 00:01:30 | CUSTOMER | Thanks very much.
+13 | 00:01:31 | 00:01:34 | R-05 | You're welcome, Bianca. Have a good day.

@@ -1,7 +1,7 @@
 [project]
 name = "earshot-backend"
 version = "0.1.0"
-description = "UC11 Earshot: full-coverage interaction QA and compliance scoring (POC)"
+description = "UC13 Earshot: full-coverage interaction QA and compliance scoring (POC)"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115",
