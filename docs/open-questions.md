@@ -47,9 +47,6 @@ Found while writing [architecture.md](architecture.md) from the BRD. Each has an
   record and the solution design is one of its sources (Saif, 22 Dec). *Still open:* Shubham to
   agree where our answers differ: OQ-01, OQ-06, OQ-07, OQ-25, OQ-26, OQ-27, OQ-28 and OQ-33.
   *Owner:* Shubham.
-- **OQ-23. Quality score normalisation.** The rubric says "weighted sum of item scores normalised to
-  0-100" but not how a 1 to 5 score becomes a share of a weight. *Assume:* a hard item earns its
-  full weight on a pass and 0 on a fail; a judgement item earns weight x score / 5. *Owner:* us.
 - **OQ-24. Boundaries the BRD does not state.** The last day a vulnerability marker applies, and
   whether HISTORY_WINDOW and CLUSTER_WINDOW include their end day. *Assume:* inclusive ends; a
   marker applies through its `expires_on` date. *Owner:* us.
@@ -119,6 +116,10 @@ answer that differs from the solution design or the WBS (OQ-21).
   approve a packet. It is optional when confirming or rejecting a low-confidence complaint. An
   escalated exception stays open and out of coaching packets, and can later be confirmed or
   dismissed.
+- **OQ-23. Quality score normalisation.** `rubric.yaml` decides (Prajwal, 22 Dec). A judgement item
+  earns weight x (score - 1) / 4, so 1 earns nothing and 5 the full weight; a hard item earns its full
+  weight on a pass, or when it does not apply, and 0 on a fail. This replaces our earlier assumption
+  of weight x score / 5. The answer key already used it.
 - **OQ-25. Frontend framework.** React + Vite. WBS 10.2 says Next.js; the design says "React /
   Next.js". **Shubham to agree.**
 - **OQ-26. Batch size.** 112 interactions, as agreed at the 21 Dec standup. The WBS (03.5, 13.7)
@@ -140,3 +141,17 @@ answer that differs from the solution design or the WBS (OQ-21).
   `data/mock-data/`, and audit records live in PostgreSQL. Azure hosting and a separate Earshot
   database on the shared PostgreSQL server are in. The design has both services (section 5.1).
   **Shubham to agree.**
+- **OQ-37. Is a contact with no obligation row routed?** Only when the matrix does not cover it: a
+  product it does not know, or a sale with no row of its own (BR-003). Servicing, and retention on
+  Standard, have no row because nothing is owed, so they are scored (Prajwal, 22 Dec). This matches the
+  answer key; reading BR-003 as "no row, so route" would send 46 of the 107 interactions that pass
+  ingest to the QA analyst.
+- **OQ-38. Which words count in HR-02 and HR-03?** The rubric does not list them. The phrases for
+  account detail, identity questions and hold announcements in `services/sv02_hard_rules.py` are
+  accepted for the POC (Prajwal, 22 Dec). They are part of the QA practitioner's review
+  (`rubric-review`). The mock data has no failed hard rule, so only our own test cases exercise the failures.
+- **OQ-39. Can a cluster change from one daily run to the next?** Yes. Clusters are rebuilt daily
+  (OQ-16) and each failure joins one (OQ-07). On Tuesday 10 Nov five wrong claims, two about the Gold
+  fee and three about the Platinum waiting period, share only the sales queue and form one cluster.
+  From Wednesday they form the two expected ones, which keep their IDs. We keep this, because BR-012
+  makes any five a cluster (Prajwal, 22 Dec). A day-by-day demo will show it.
