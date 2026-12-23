@@ -40,6 +40,8 @@ NEGATIVES = [
     "I-0045",
     "I-0111",
 ]
+# the rest of the P3 chats, so that all eleven are recorded
+OTHER_P3 = ["I-0024", "I-0046", "I-0066", "I-0088", "I-0110", "I-0112"]
 
 
 def expected(iid: str) -> dict[str, str]:
@@ -62,7 +64,7 @@ def results():
     if not RECORDING:
         patch.setattr(settings, "llm_mode", "replay")
     rows = interactions()
-    ids = POSITIVES + NEGATIVES
+    ids = POSITIVES + NEGATIVES + OTHER_P3
     with ThreadPoolExecutor(2 if RECORDING else 1) as pool:
         out = pool.map(lambda i: assess_vulnerability(rows[i], transcript(rows[i])), ids)
         yield dict(zip(ids, out, strict=True))
@@ -86,3 +88,7 @@ def test_at_most_one_of_twenty_is_falsely_vulnerable(results):
     assert [i for i in NEGATIVES if results[i].status == "not_assessed"] == []
     false = [i for i in NEGATIVES if results[i].status == "vulnerable"]
     assert len(false) <= 1, false
+
+
+def test_the_other_p3_chats_are_not_vulnerable(results):
+    assert {i: results[i].status for i in OTHER_P3} == dict.fromkeys(OTHER_P3, "not_vulnerable")
