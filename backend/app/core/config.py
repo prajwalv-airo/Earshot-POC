@@ -14,8 +14,9 @@ class Settings(BaseSettings):
     replay_dir: Path = REPO_ROOT / "data" / "replay"
     database_url: str = "postgresql://poc:poc@localhost:5441/poc"
 
-    # replay: pinned outputs only, no model calls (NFR-002). live: call Azure OpenAI.
-    llm_mode: str = "replay"
+    # live: Azure OpenAI (app and demo). record: live, saving replies to replay_dir.
+    # replay: saved replies only, no model calls (tests and CI). See app/core/replay.py.
+    llm_mode: str = "live"
     azure_openai_endpoint: str = ""
     azure_openai_api_key: str = ""
     azure_openai_api_version: str = "2024-10-21"

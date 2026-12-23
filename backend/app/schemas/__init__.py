@@ -25,8 +25,18 @@ from app.schemas.results import (
     TreatmentStep,
     VulnerabilityResult,
 )
+from app.schemas.tools import (
+    ChangeHistoryResult,
+    CustomerContextResult,
+    DatedTermsResult,
+    PolicyResult,
+)
 
 __all__ = [
+    "ChangeHistoryResult",
+    "CustomerContextResult",
+    "DatedTermsResult",
+    "PolicyResult",
     "Attribution",
     "ClaimResult",
     "Cluster",

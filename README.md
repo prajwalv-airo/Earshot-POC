@@ -58,7 +58,7 @@ data/mock-data/      fictional mock data + answer key (the reference for expecte
   03_structured/     reps, products, change logs, training, interactions, customers, case log (read by tools)
   04_config/         parameters.yaml, rubric, obligation matrix, severity table
   05_answer_key/     expected results; never loaded by the app, never shown to a model
-data/replay/         pinned agent and model-call outputs for replay
+data/replay/         recorded model replies so agent tests run without a model
 data/uploads/        local uploads (gitignored)
 contracts/           API contracts shared with the frontend
 docs/                design docs and open questions
@@ -67,8 +67,8 @@ doc-internal/        BRD, one-pager, solution design, WBS, standup notes (local 
 
 ## Conventions
 
-- Every number, status or verdict the UI shows comes from deterministic code or a pinned, reviewed
-  agent output. Never from an unchecked model call.
+- Every number, status or verdict the UI shows comes from deterministic code or from a model
+  output that code has checked against its evidence. Never from an unchecked model call.
 - Tools and services never call an LLM. Agents and model calls live in `backend/app/graphs/`.
 - Same input, same output: no clock or randomness inside a service. Complaint windows are judged
   as of `EVALUATION_DATE` in `parameters.yaml`, never today's date.
