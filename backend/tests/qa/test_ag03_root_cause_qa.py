@@ -2,6 +2,7 @@
 guards when the model gets things wrong."""
 
 import re
+from datetime import timedelta
 
 import pytest
 from langchain_core.messages import AIMessage
@@ -151,3 +152,15 @@ def test_no_submit_or_an_invalid_submit_is_not_assessed_never_not_attributable(r
 )
 def test_a_lookup_that_missed_the_history_does_not_become_not_attributable(narrow, seen):
     assert_not_assessed(run("CL-P1a", narrow, submit(None, item(seen))))
+
+
+@pytest.mark.parametrize(
+    ("days_back", "status"),
+    [(7, "not_assessed"), (180, "not_attributable")],
+)
+def test_no_cause_needs_the_look_back_to_have_been_searched(days_back, status):
+    # CL-P2: a week before the first occurrence misses KA-212 v4; six months is enough
+    first = cluster("CL-P2").first_occurrence
+    search = lookup((first - timedelta(days=days_back)).isoformat(), first.isoformat())
+    got = run("CL-P2", search, submit(None, item("SC-04")))
+    assert got.status == status
