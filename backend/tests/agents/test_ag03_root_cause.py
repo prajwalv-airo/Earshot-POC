@@ -9,7 +9,7 @@ from app.graphs.agents.ag03_root_cause import UNASSESSED, attribute_cause
 from app.schemas.batch import Cluster
 
 P1 = clusters()["CL-P1a"]  # first occurrence 10 Nov
-LOOKUP = call("change_history", start="2026-10-01", end="2026-11-13")
+LOOKUP = call("change_history", start="2026-05-01", end="2026-11-13")
 
 
 def item(ref, accepted=False):
@@ -39,6 +39,20 @@ def test_no_cause_is_not_attributable():
     assert (a.status, a.cause_ref, a.cause_dated) == ("not_attributable", None, None)
 
 
+@pytest.mark.parametrize(
+    "window",
+    [
+        {"start": "2026-10-01", "end": "2026-11-13"},  # too short
+        {"start": "2026-05-01", "end": "2026-11-09"},  # stops before the first occurrence
+        {"start": "2026-05-01", "end": "2026-11-13", "product": "GLD"},  # filtered
+    ],
+)
+def test_no_cause_from_a_narrow_search_is_not_assessed(window):
+    a = run(call("change_history", **window), submit(None, item("SC-01")))
+    assert a.status == "not_assessed"
+    assert "searched" in a.reason
+
+
 def test_a_change_the_run_did_not_retrieve_is_not_listed():
     a = run(LOOKUP, submit(None, item("SC-04"), item("SC-99")))
     assert "SC-99" not in [e.ref for e in a.examined]
@@ -49,7 +63,7 @@ def test_a_change_the_run_did_not_retrieve_is_not_listed():
     "answer",
     [
         submit("SC-99", item("SC-99", True)),  # never retrieved
-        submit("KA-212 v4", item("KA-212 v4", True)),  # real, but outside this run's window
+        submit("KA-130 v6", item("KA-130 v6", True)),  # real, but outside this run's window
         submit("SC-02", item("SC-02", True)),  # 12 Nov, after the first occurrence (BR-013)
         submit("SC-03", item("SC-03")),  # named but rejected
         submit("SC-03", item("KA-130 v7")),  # named but not listed

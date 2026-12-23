@@ -3,12 +3,13 @@ none does (FR-035 to FR-038, BR-013).
 
 A tool loop: the model reads the change history and ends by calling submit_attribution. Code takes
 every date from the retrieved changes and checks the answer: a cause must be a change this run
-retrieved, dated on or before the first occurrence, and only retrieved changes can be listed as
-examined. A run that fails a check or cannot finish comes back not_assessed, never
-not_attributable (NFR-011). Not attributable is a valid answer (P3).
+retrieved, dated on or before the first occurrence; only retrieved changes can be listed as
+examined; and "no cause" needs an unfiltered search of the six months before. A run that fails a
+check or cannot finish comes back not_assessed, never not_attributable (NFR-011). Not
+attributable is a valid answer (P3).
 """
 
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from langchain_core.language_models import BaseChatModel
@@ -24,6 +25,7 @@ from app.tools.registry import tools_for
 
 PROMPT_VERSION = "v3"
 SUBMIT = "submit_attribution"
+LOOK_BACK = timedelta(days=180)  # what "no cause" must have searched: six months
 UNASSESSED = "Retrieved, but the model gave no assessment of it."
 
 SYSTEM_PROMPT = """\
@@ -92,16 +94,24 @@ def _prompt(cluster: Cluster) -> list[BaseMessage]:
     ]
 
 
+def _searched_enough(cluster: Cluster, lookups: list[dict]) -> bool:
+    """Whether one unfiltered lookup covered the look-back up to the first occurrence. Without
+    that, finding nothing says nothing."""
+    return any(
+        not {"product", "script", "rep"} & out["retrieval"]["arguments"].keys()
+        and date.fromisoformat(out["start"]) <= cluster.first_occurrence - LOOK_BACK
+        and date.fromisoformat(out["end"]) >= cluster.first_occurrence
+        for out in lookups
+    )
+
+
 def _judge(cluster: Cluster, messages: list[BaseMessage]) -> AG03Attribution:
     """Code's checks on the run. Raises ValueError when no answer can be stood behind."""
     submit_at, args = submission(messages, SUBMIT)
     submitted = Submission.model_validate(args)
     # only what came back before the submit: the model cannot cite what it had not read
-    retrieved = {
-        c["ref"]: date.fromisoformat(c["date"])
-        for out in results(messages[:submit_at], "change_history")
-        for c in out["changes"]
-    }
+    lookups = results(messages[:submit_at], "change_history")
+    retrieved = {c["ref"]: date.fromisoformat(c["date"]) for out in lookups for c in out["changes"]}
     if not retrieved:
         raise ValueError("no change history was retrieved")
 
@@ -124,6 +134,11 @@ def _judge(cluster: Cluster, messages: list[BaseMessage]) -> AG03Attribution:
         accepted = [ref for ref, item in examined.items() if item.accepted]
         if accepted:
             raise ValueError(f"no cause named, but {', '.join(accepted)} accepted")
+        if not _searched_enough(cluster, lookups):
+            raise ValueError(
+                f"no cause named, but the history was not searched unfiltered from "
+                f"{cluster.first_occurrence - LOOK_BACK} to {cluster.first_occurrence}"
+            )
     elif cause not in retrieved:
         raise ValueError(f"cause {cause!r} is not a change this run retrieved")
     elif retrieved[cause] > cluster.first_occurrence:
